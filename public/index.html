@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sybursoft – Personalised comedy games starring your family</title>
+<meta name="description" content="A one-of-a-kind comedy adventure game starring your family, your friends and your in-jokes. Plays on any phone. Try our free sample games.">
+<meta property="og:title" content="Star in your own video game – Sybursoft">
+<meta property="og:description" content="Personalised comedy adventures starring your family, your friends and your in-jokes. Try a free sample game.">
+<meta property="og:image" content="img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#12203a">
+<style>
+  :root{--night:#0b1426;--navy:#12203a;--panel:#1c2c4c;--gold:#f4c95d;--cream:#fdf6e3;--red:#c8323c;--muted:#b4bed7}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:#0b1426}
+  body{margin:0;color:var(--cream);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.55;
+       background:radial-gradient(ellipse 120% 900px at 50% -10%,#2b4170 0%,var(--navy) 55%,var(--night) 100%) no-repeat,var(--night);min-height:100vh}
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
+     radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.2px 1.2px at 32% 72%,#fff7 50%,transparent 51%),
+     radial-gradient(1.6px 1.6px at 58% 30%,#fff9 50%,transparent 51%),radial-gradient(1.2px 1.2px at 78% 64%,#fff6 50%,transparent 51%),
+     radial-gradient(1.4px 1.4px at 90% 12%,#fff8 50%,transparent 51%),radial-gradient(1.1px 1.1px at 44% 90%,#fff6 50%,transparent 51%),
+     radial-gradient(1.3px 1.3px at 6% 52%,#fff7 50%,transparent 51%),radial-gradient(1.2px 1.2px at 68% 86%,#fff6 50%,transparent 51%);
+     background-size:420px 420px}
+  main,header,footer{position:relative;z-index:1}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--gold);line-height:1.15;margin:0}
+  header{padding:22px 0 0}
+  .brand{font-weight:800;letter-spacing:.35em;color:var(--muted);font-size:13px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 50px}
+  .hero h1{font-size:clamp(38px,6vw,64px);text-shadow:0 3px 0 #00000080}
+  .hero p.lead{font-size:clamp(17px,2.2vw,20px);margin:18px 0 26px;color:var(--cream)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;border-radius:999px;padding:13px 26px;font-weight:700;font-size:17px;border:0;cursor:pointer}
+  .btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 #7d1d24}
+  .btn.red:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+  .btn.ghost:hover{background:#f4c95d1a}
+  .btn.soon{background:#3a4f7a;color:var(--muted);cursor:default}
+  .phone{border-radius:34px;padding:12px;background:#0c0e16;border:3px solid #5a6482;box-shadow:0 30px 60px #0009;max-width:360px;margin:0 auto}
+  .phone img{display:block;width:100%;border-radius:22px}
+  section{padding:46px 0}
+  .sec-title{text-align:center;font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+  .sec-sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 34px}
+  .games{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:900px;margin:0 auto}
+  .card{background:linear-gradient(180deg,#1f3156,#16243f);border:2px solid #34497a;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .card .pic{aspect-ratio:4/3;overflow:hidden;background:#000}
+  .card .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:24px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);background:#fdf6e3;border-radius:6px;padding:2px 8px;align-self:flex-start}
+  .card p{margin:0;color:#dfe4f2;font-size:15.5px;flex:1}
+  .card .btn{align-self:flex-start;margin-top:6px;padding:10px 22px;font-size:16px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{background:var(--panel);border-radius:16px;padding:22px 18px;text-align:center;border:1px solid #34497a}
+  .step .n{width:58px;height:58px;border-radius:50%;background:var(--red);border:3px solid var(--gold);display:grid;place-items:center;margin:0 auto 12px;font:700 26px Georgia,serif}
+  .step h3{font-size:20px;margin-bottom:6px}
+  .step p{margin:0;color:#dfe4f2;font-size:15px}
+  .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+  video{width:100%;max-width:340px;border-radius:22px;border:3px solid #5a6482;display:block;margin:0 auto;box-shadow:0 20px 50px #0009;background:#000}
+  ul.ticks{list-style:none;padding:0;margin:18px 0 26px}
+  ul.ticks li{padding:7px 0 7px 38px;position:relative;font-size:17px}
+  ul.ticks li::before{content:"✓";position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+  .note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:26px}
+  footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid #24365c;margin-top:20px}
+  footer .brand{display:block;margin-bottom:6px}
+  @media (max-width:860px){
+    .hero,.split{grid-template-columns:1fr}
+    .hero{text-align:center;padding-top:20px}
+    .btns{justify-content:center}
+    .games{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<header><div class="wrap"><span class="brand">SYBURSOFT</span></div></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Star in your own video game</h1>
+      <p class="lead">A one-of-a-kind comedy adventure starring your family, your friends and all your in-jokes. Set in the places they know, ending with your own personal message. It plays on any phone, with nothing to download.</p>
+      <div class="btns">
+        <a class="btn red" href="#samples">Play a free sample</a>
+        <a class="btn ghost etsy-link" href="https://etsy.me/4lzIJ0T" target="_blank" rel="noopener">Order yours on Etsy</a>
+      </div>
+    </div>
+    <div class="phone"><img src="img/zoo-hero.jpg" alt="Maisie and her friends at the zoo, from a sample birthday game, with characters labelled by name"></div>
+  </div>
+
+  <section id="order">
+    <div class="wrap split">
+      <video src="img/promo.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video>
+      <div>
+        <h2 style="font-size:clamp(28px,4vw,40px)">A gift they'll play again and again</h2>
+        <ul class="ticks">
+          <li>A one-of-a-kind comedy adventure</li>
+          <li>Your people as the characters, quirks and all</li>
+          <li>Real places they know</li>
+          <li>Music, sound effects and hints</li>
+          <li>Your own message at the end</li>
+          <li>Perfect for birthdays, anniversaries, proposals, thank yous, retirements and leaving dos, and Christmas too</li>
+        </ul>
+        <div class="btns" style="justify-content:flex-start">
+          <a class="btn red etsy-link" id="etsyBtn" href="https://etsy.me/4lzIJ0T" target="_blank" rel="noopener">Order yours on Etsy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="samples">
+    <div class="wrap">
+      <h2 class="sec-title">Try a sample game</h2>
+      <p class="sec-sub">Sample games we've made, with made-up names and places. Tap a character to talk, pick things up, solve the puzzles. Best with the sound on.</p>
+      <div class="games">
+        <article class="card">
+          <div class="pic"><img src="img/maisie7.jpg" alt="Maisie and her friends at the zoo, with a giraffe, a monkey and a penguin"></div>
+          <div class="body">
+            <span class="tag">Birthday · kids</span>
+            <h3>Maisie's Zoo-per Birthday!</h3>
+            <p>It's Maisie's 7th, and she's off to the zoo with her best friends. A monkey pinches Dad's car keys, a penguin won't stop following Noah, and there's a wobbly jelly waiting at home.</p>
+            <a class="btn red" href="maisies-7th/">▶ Play</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pic"><img src="img/tap-shack.jpg" alt="Santa crashes into the Tap Shack pub"></div>
+          <div class="body">
+            <span class="tag">Christmas · family</span>
+            <h3>Tap Shack Friday</h3>
+            <p>Christmas Day falls on a Friday, so Jackie &amp; Phil hit their local early. Then Santa crashes through the roof, and the whole family have to get him airborne by midnight.</p>
+            <a class="btn red" href="tap-shack-friday/">▶ Play</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pic"><img src="img/lord.jpg" alt="The village street in Little Bramford"></div>
+          <div class="body">
+            <span class="tag">Christmas · retro</span>
+            <h3>Lord for a Night</h3>
+            <p>Nigel the bus driver told his date he's Lord Ashcombe of Mallowby Hall. She arrives at eight. He has two hours, a piggy bank and a garden gnome to pull it off.</p>
+            <a class="btn red" href="lord-for-a-night/">▶ Play</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pic"><img src="img/cleared.jpg" alt="A ghost and a glowing red nose inside a ruined tower"></div>
+          <div class="body">
+            <span class="tag">Christmas · couples</span>
+            <h3>Cleared for Christmas</h3>
+            <p>A retired pilot, his very posh wife and their little dog go ghost hunting in a foggy Welsh village, and find a crash-landed Santa who needs a captain.</p>
+            <a class="btn red" href="cleared-for-christmas/">▶ Play</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">Every name, place and in-joke in these samples is made up. Yours would star your own people.</p>
+      <div class="btns" style="justify-content:center;margin-top:18px"><a class="btn red etsy-link" href="https://etsy.me/4lzIJ0T" target="_blank" rel="noopener">Order your own game on Etsy</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sec-title">How it works</h2>
+      <p class="sec-sub">You tell us about the people. We do the rest.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Order</h3><p>Place your order on Etsy. Our order form downloads straight away. <a href="example.html" style="color:var(--gold)">See an example order</a></p></div>
+        <div class="step"><div class="n">2</div><h3>Tell us</h3><p>Fill in the PDF: who's who, their quirks, the places, the family jokes.</p></div>
+        <div class="step"><div class="n">3</div><h3>We build</h3><p>Tell us the story you want, or let us dream one up around your characters.</p></div>
+        <div class="step"><div class="n">4</div><h3>Play!</h3><p>You get a link that plays on any phone, tablet or computer.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="brand">SYBURSOFT</span>
+  Personalised comedy games
+</footer>
+
+<script>
+  /* Paste your Etsy listing address between the quotes below once it's live. */
+  const ETSY_URL = "https://etsy.me/4lzIJ0T";
+
+  document.querySelectorAll('.etsy-link').forEach(a => {
+    if (ETSY_URL) { a.href = ETSY_URL; a.target = "_blank"; a.rel = "noopener"; }
+    else if (a.id === 'etsyBtn') { a.textContent = "Coming soon to Etsy"; a.classList.remove('red'); a.classList.add('soon'); a.removeAttribute('href'); }
+  });
+</script>
+</body>
+</html>

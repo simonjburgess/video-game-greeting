@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1b1530">
+<title>Lord for a Night</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; background:#1b1530; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; font-family:'VT323', monospace; }
+  #wrap { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; overflow-y:auto; }
+  #top { width:100%; max-width:640px; display:flex; justify-content:space-between; align-items:center; padding:8px 12px 4px; font-size:20px; color:#ffd860; }
+  #top span { white-space:nowrap; }
+  @media (max-width:430px) { #top { font-size:15px; padding:8px 6px 4px; } #top button { font-size:14px; padding:2px 5px; margin-left:3px !important; } }
+  @media (max-width:375px) { #hintBtn .lbl, #newBtn .lbl { display:none; } }
+  #top button { margin-left:6px; white-space:nowrap; background:none; border:1px solid #6a5a9a; color:#cbbcff; font-family:inherit; font-size:18px; border-radius:6px; padding:2px 8px; }
+  #view { width:100%; max-width:640px; position:relative; }
+  canvas { width:100%; display:block; image-rendering:pixelated; touch-action:manipulation; }
+  #msg { width:100%; max-width:640px; min-height:84px; background:#0e0b1c; border-top:2px solid #3a2f6a; border-bottom:2px solid #3a2f6a; padding:8px 12px; font-size:22px; line-height:1.05; color:#e8e4ff; }
+  #msg .who { color:#ffd860; }
+  #sentence { width:100%; max-width:640px; text-align:center; font-size:22px; color:#9fe8ff; padding:4px; min-height:30px; }
+  #verbs { width:100%; max-width:640px; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; padding:0 10px; }
+  .verb { background:#2a2150; border:2px solid #4a3d85; color:#d8d0ff; font-family:'Press Start 2P', monospace; font-size:10px; padding:12px 0; border-radius:8px; }
+  .verb.on { background:#ffd860; color:#1b1530; border-color:#ffd860; }
+  #inv { width:100%; max-width:640px; display:flex; flex-wrap:wrap; gap:6px; padding:8px 10px calc(10px + env(safe-area-inset-bottom)); min-height:76px; }
+  .item { flex:none; width:64px; height:60px; background:#221a42; border:2px solid #3a2f6a; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:15px; color:#cbbcff; line-height:1; text-align:center; }
+  .item .ic { font-size:26px; margin-bottom:2px; }
+  .item.on { border-color:#ffd860; background:#3a2f1a; }
+  .item.new { border-color:#7fffb0; animation:pop .5s ease 2; }
+  @keyframes pop { 50% { transform:scale(1.18); } }
+  #end { overflow:hidden; justify-content:space-evenly !important; padding:2vh 14px calc(2vh + env(safe-area-inset-bottom)) !important; gap:0; }
+  #endc { width:min(94vw, 46vh * 1.78, 520px); border-radius:10px; border:2px solid #3a2f6a; image-rendering:pixelated; flex:none; }
+  #end p { margin:0; max-width:480px; }
+  #end #endText { font-size:min(19px, 2.35vh); line-height:1.12; color:#e8e4ff; }
+  #end #endScore { font-size:min(19px, 2.4vh); color:#ffd860; }
+  #end #endGreet { font-size:min(24px, 3vh); line-height:1.1; color:#ff8a8a; }
+  #end #endGreet span { font-size:min(21px, 2.7vh); color:#ffd860; }
+  #endFoot { display:flex; align-items:center; gap:14px; }
+  #endFoot .big { margin:0; padding:12px 16px; font-size:11px; }
+  #endFoot span { font-size:17px; color:#8a80b0; }
+  #title, #end { position:fixed; inset:0; background:radial-gradient(ellipse at 50% 35%, #3a2a6a, #120e24 70%); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; z-index:5; }
+  #title { justify-content:safe center; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  #title h1 { font-family:'Press Start 2P', monospace; font-size:26px; line-height:1.4; color:#ffd860; margin:0 0 14px; text-shadow:0 4px 0 #6a3a10; }
+  #title p, #end p { font-size:24px; max-width:420px; color:#e0d8ff; margin:8px 0; }
+  .big { margin-top:18px; background:#ffd860; color:#1b1530; border:none; font-family:'Press Start 2P', monospace; font-size:13px; padding:16px 22px; border-radius:10px; }
+  .small { margin-top:10px; background:none; border:1px solid #6a5a9a; color:#cbbcff; font-family:inherit; font-size:20px; padding:6px 14px; border-radius:8px; }
+  .credit { position:absolute; bottom:18px; font-size:18px; color:#8a80b0; }
+  .hidden { display:none !important; }
+  @media (max-height:760px){ #title p { font-size:17px; margin:4px 0; } #title h1 { font-size:18px; margin-bottom:6px; } #title .big { margin-top:10px; } }
+  @media (max-height:600px){ #title p { font-size:15px; } #title h1 { font-size:16px; } }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Lord">
+
+</head>
+<body>
+<div id="wrap">
+  <div id="top"><span id="score">★ 0/115</span><span id="clock">6:00pm</span><button id="musBtn">🎵</button><button id="hintBtn">💡<span class="lbl"> Hint</span></button><button id="newBtn">New<span class="lbl"> game</span></button></div>
+  <div id="view"><canvas id="c" width="640" height="360"></canvas></div>
+  <div id="sentence">Walk to…</div>
+  <div id="msg"></div>
+  <div id="verbs">
+    <button class="verb on" data-v="walk">WALK</button>
+    <button class="verb" data-v="look">LOOK</button>
+    <button class="verb" data-v="take">TAKE</button>
+    <button class="verb" data-v="use">USE</button>
+    <button class="verb" data-v="talk">TALK</button>
+  </div>
+  <div id="inv"></div>
+</div>
+
+<div id="title">
+  <h1>LORD<br>FOR A<br>NIGHT</h1>
+  <p>Nigel Fudge drives the number 42 bus. On a dating app, he may have mentioned that he is <b>Lord Ashcombe</b> of <b>Mallowby Hall</b>.</p>
+  <p>It's <b>Christmas Eve</b>. His date, Penelope, arrives at the Hall at <b>eight o'clock</b>.</p>
+  <p>He is not Lord Ashcombe. He does not own Mallowby Hall.</p>
+  <button class="big" id="startBtn">START</button>
+  <p style="font-size:15px;opacity:.75;max-width:420px;margin-top:14px">🎁 A sample personalised game. Every name and place in it is made up — yours would star your own people and places.</p>
+  <button class="small hidden" id="contBtn">Carry on where I left off</button>
+  <div class="credit">A game by Sybursoft</div>
+</div>
+<div id="end" class="hidden">
+  <canvas id="endc" width="640" height="360"></canvas>
+  <p id="endText"></p>
+  <p id="endScore"></p>
+  <p id="endGreet">🎄 Merry Christmas to all the Mallowby Hall volunteers! 🎄<br><span>from Mike B</span></p>
+  <div id="endFoot"><button class="big" id="againBtn">PLAY AGAIN</button><span>A game by Sybursoft</span></div>
+</div>
+</div>
+
+<script>
+(() => { // keep the game's names private so browser add-ons can't clash with them
+// ================= Items =================
+const ITEMS = {
+  coins: { name: 'Coins', ic: '🪙', look: s => 'Coins from the piggy bank: ' + money(s.pence) + '.' },
+  umbrella: { name: 'Umbrella', ic: '☂️', look: 'A large golf umbrella with a curved hook handle. Won in a raffle.' },
+  gnome: { name: 'Gerald', ic: '<svg width="26" height="30" viewBox="0 0 14 32"><polygon points="1,12 7,0 13,12" fill="#e02020"/><rect x="3" y="12" width="8" height="6" fill="#f1c7a3"/><rect x="2" y="15" width="10" height="5" fill="#fff"/><rect x="1" y="18" width="12" height="10" fill="#3a60c0"/><rect x="0" y="28" width="14" height="4" fill="#5a3a20"/></svg>', look: 'Gerald the garden gnome. A gift from Aunt Brenda. Nigel has never liked Gerald.' },
+  jacket: { name: 'Dinner jacket', ic: '🤵', look: 'A dinner jacket with a velvet bow tie. Smells faintly of mothballs and ambition.', wear: true },
+  monocle: { name: 'Monocle', ic: '🧐', look: 'A monocle on a little gold chain. Instantly posher.', wear: true },
+  pint: { name: 'Pint', ic: '🍺', look: 'A pint of Shepherd\'s Folly Ale, brewed for Mallowby. Not for Nigel; he\'s driving the bus tomorrow.' },
+  matches: { name: 'Matches', ic: '🔥', look: 'A book of matches from The Admiral Ashcombe.' },
+  keys: { name: 'Keys', ic: '🗝️', look: 'A big ring of old keys with a tag: "HALL — DO NOT LOSE".' },
+  ropes: { name: 'Ropes', ic: '🪢', look: 'Red velvet visitor ropes and their brass posts. Surprisingly heavy.' },
+  sign: { name: 'Sign', ic: '🪧', look: 'A sign: "GIFT SHOP & TEA ROOM THIS WAY". Not very lordly.' },
+  scones: { name: 'Scones', ic: '🥯', look: 'A plate of tea-room scones, with jam and cream. Cream first? Jam first? A matter for later.' }
+};
+function money(p) { return p >= 100 ? '£' + (p / 100).toFixed(2) : p + 'p'; }
+
+// ================= State =================
+function freshState() {
+  return { scene: 'bedsit', x: 60, face: 1, inv: [], pence: 0, score: 0, got: {}, f: {}, wearing: [] };
+}
+let S = freshState();
+let verb = 'walk', selItem = null, walking = null, busy = false, t = 0;
+const MAX = 115;
+function award(key, n) { if (S.got[key]) return; S.got[key] = true; S.score += n; ding(); updateTop(); }
+function has(i) { return S.inv.includes(i); }
+let justGot = null;
+function give(i) { if (!has(i)) S.inv.push(i); justGot = i; renderInv(); setTimeout(() => { justGot = null; renderInv(); }, 1600); }
+function drop(i) { S.inv = S.inv.filter(x => x !== i); if (selItem === i) selItem = null; renderInv(); }
+function say(text, who) { document.getElementById('msg').innerHTML = (who ? '<span class="who">' + who + ':</span> ' : '') + text; }
+function updateTop() {
+  document.getElementById('score').textContent = '★ ' + S.score + '/' + MAX;
+  const steps = Object.keys(S.got).length, mins = Math.min(119, steps * 7);
+  document.getElementById('clock').textContent = (6 + Math.floor(mins / 60)) + ':' + String(mins % 60).padStart(2, '0') + 'pm';
+  try { localStorage.setItem('lordnight-sample.save', JSON.stringify(S)); } catch (e) {}
+}
+
+// ================= Sound =================
+let ax = null;
+function audio() { if (!ax) { try { ax = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ax && ax.state === 'suspended') ax.resume(); return ax; }
+function tone(f, d, when, type, vol) { const a = audio(); if (!a) return; const s = a.currentTime + (when || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.setValueAtTime(vol || 0.05, s); g.gain.exponentialRampToValueAtTime(0.0001, s + d); o.connect(g).connect(a.destination); o.start(s); o.stop(s + d + 0.02); }
+function ding() { tone(784, 0.12); tone(1046, 0.2, 0.1); }
+function bong() { tone(110, 2.5, 0, 'sine', 0.3); tone(165, 2.2, 0, 'sine', 0.15); tone(220, 1.8, 0, 'triangle', 0.08); }
+
+// ================= Drawing helpers =================
+const cv = document.getElementById('c'); let g = cv.getContext('2d');
+function R(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+function C(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+function T(s, x, y, c, size, outline, maxW) { g.font = 'bold ' + (size || 10) + 'px "Trebuchet MS", Arial, sans-serif'; g.textAlign = 'center'; if (outline) { g.lineWidth = 2; g.strokeStyle = outline; g.strokeText(s, x, y, maxW); } g.fillStyle = c; if (maxW) g.fillText(s, x, y, maxW); else g.fillText(s, x, y); }
+function person(x, y, o) {
+  // y = feet. o: {coat, trousers, hair, skin, hat, apron, h, bow, face}
+  const h = o.h || 40, s = h / 40, f = o.face || 1;
+  g.save(); g.translate(x, y); g.scale(f * s, s);
+  R(-5, -14, 4, 14, o.trousers || '#334'); R(1, -14, 4, 14, o.trousers || '#334');
+  if (o.walk) { const k = Math.sin(t * 12) * 2; R(-5 + k, -2, 5, 2, '#111'); R(1 - k, -2, 5, 2, '#111'); } else { R(-6, -2, 6, 2, '#111'); R(0, -2, 6, 2, '#111'); }
+  R(-7, -30, 14, 17, o.coat || '#856'); if (o.apron) R(-5, -26, 10, 14, o.apron);
+  if (o.shirt) { R(-2, -30, 4, 9, o.shirt); } if (o.bow) R(-3, -29, 6, 2, o.bow);
+  R(-9, -29, 3, 13, o.coat || '#856'); R(6, -29, 3, 13, o.coat || '#856');
+  C(-7.5, -15, 2, o.skin || '#f1c7a3'); C(7.5, -15, 2, o.skin || '#f1c7a3');
+  R(-5, -40, 10, 10, o.skin || '#f1c7a3');
+  R(-5, -41, 10, 3, o.hair || '#a5532a'); R(-6, -40, 2, 5, o.hair || '#a5532a');
+  R(2, -37, 2, 2, '#222'); R(1, -32, 4, 1, '#a55');
+  if (o.monocle) { g.strokeStyle = '#ffd860'; g.lineWidth = 0.8; g.beginPath(); g.arc(3, -36, 2, 0, 7); g.stroke(); }
+  if (o.hat) { R(-6, -44, 12, 4, o.hat); R(-7, -41, 15, 1, o.hat); }
+  if (o.specs) { R(0, -37, 6, 1, '#222'); }
+  g.restore();
+}
+// ---------- Christmas decorations ----------
+const FLAKES = Array.from({ length: 70 }, (_, i) => ({ x: (i * 97) % 320, y: (i * 53) % 180, s: 0.6 + (i % 3) * 0.5, v: 10 + (i % 5) * 4 }));
+function snow() { g.fillStyle = 'rgba(255,255,255,.85)'; for (const f of FLAKES) { const y = (f.y + t * f.v) % 180, x = (f.x + Math.sin(t + f.y) * 6 + 320) % 320; g.fillRect(x, y, f.s * 1.4, f.s * 1.4); } }
+function lights(x1, x2, y, sag) {
+  g.strokeStyle = '#1a3a1a'; g.lineWidth = 1; g.beginPath(); g.moveTo(x1, y); g.quadraticCurveTo((x1 + x2) / 2, y + (sag || 6), x2, y); g.stroke();
+  const cols = ['#ff4040', '#ffd040', '#40ff80', '#40c0ff', '#ff60ff'];
+  for (let x = x1 + 4, i = 0; x < x2; x += 8, i++) { const k = (x - x1) / (x2 - x1), yy = y + (sag || 6) * 4 * k * (1 - k) * 0.5 * 2; const on = Math.floor(t * 3 + i) % 3 !== 0; C(x, yy + 2, 1.8, on ? cols[i % 5] : '#444'); }
+}
+function wreath(x, y, r) { g.strokeStyle = '#1f6a2a'; g.lineWidth = r * 0.6; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); for (let i = 0; i < 6; i++) C(x + Math.cos(i) * r, y + Math.sin(i) * r, 1.2, '#e02020'); R(x - 2, y + r - 1, 4, 3, '#e02020'); }
+function xtree(x, y, h) {
+  R(x - 2, y - h * 0.15, 4, h * 0.15, '#5a3a20'); R(x - 6, y - 4, 12, 4, '#a02020');
+  for (let i = 0; i < 3; i++) { const top = y - h * 0.15 - (i + 1) * h * 0.27, w = h * (0.42 - i * 0.1); g.fillStyle = '#1f6a2a'; g.beginPath(); g.moveTo(x - w, top + h * 0.33); g.lineTo(x, top - h * 0.05); g.lineTo(x + w, top + h * 0.33); g.fill(); }
+  const cols = ['#ff4040', '#ffd040', '#40c0ff', '#ff60ff', '#ffffff'];
+  for (let i = 0; i < 12; i++) { const a = (i * 2.4) % 1, row = i % 4; const yy = y - h * 0.2 - row * h * 0.18, ww = h * (0.32 - row * 0.06); C(x + (a - 0.5) * 2 * ww, yy, 1.6, cols[(i + Math.floor(t * 2)) % 5]); }
+  g.fillStyle = '#ffd860'; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 2 : 5, an = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(x + Math.cos(an) * r, y - h * 1.0 + Math.sin(an) * r); } g.fill();
+}
+function garland(x1, x2, y) { for (let x = x1; x < x2; x += 20) { g.strokeStyle = '#2a7a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 10, y + 8, x + 20, y); g.stroke(); C(x + 10, y + 7, 1.8, '#e02020'); C(x, y, 2.2, '#ffd860'); } }
+function fireplace(x, y) {
+  // stone surround, mantel with stockings, roaring fire and a warm glow
+  const glow = g.createRadialGradient(x + 22, y + 30, 4, x + 22, y + 30, 70); glow.addColorStop(0, 'rgba(255,170,60,' + (0.35 + Math.sin(t * 9) * 0.05) + ')'); glow.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = glow; g.fillRect(x - 50, y - 40, 150, 120);
+  R(x - 6, y, 56, 42, '#b8a890'); R(x - 10, y - 4, 64, 6, '#8a7a60'); R(x + 4, y + 10, 36, 32, '#1a1008');
+  for (let i = 0; i < 7; i++) { const fx = x + 8 + i * 4.5, fh = 12 + Math.sin(t * 14 + i * 1.7) * 5 + Math.sin(t * 7 + i) * 3; g.fillStyle = i % 2 ? '#ff7a10' : '#ffb020'; g.beginPath(); g.moveTo(fx - 4, y + 40); g.quadraticCurveTo(fx, y + 40 - fh * 1.6, fx + 4, y + 40); g.fill(); g.fillStyle = '#fff0a0'; g.beginPath(); g.moveTo(fx - 1.5, y + 40); g.quadraticCurveTo(fx, y + 40 - fh * 0.7, fx + 1.5, y + 40); g.fill(); }
+  R(x + 8, y + 38, 28, 4, '#4a2a10');
+  for (const [sx, c] of [[x, '#d02020'], [x + 18, '#20a040'], [x + 36, '#d02020']]) { R(sx, y + 2, 7, 9, c); R(sx + 3, y + 8, 6, 4, c); R(sx, y + 2, 7, 2, '#fff'); }
+}
+function paperHat(x, y, c) { g.fillStyle = c; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x - 6, y - 4); g.lineTo(x - 3, y - 2); g.lineTo(x, y - 5); g.lineTo(x + 3, y - 2); g.lineTo(x + 6, y - 4); g.lineTo(x + 6, y); g.fill(); }
+function nigelLook() {
+  const smart = S.wearing.includes('jacket');
+  return { coat: smart ? '#151520' : '#8a6a3a', trousers: smart ? '#151520' : '#3a4a6a', shirt: smart ? '#fff' : '#c8c0a0', bow: smart ? '#a01030' : null, hair: '#c8642a', monocle: S.wearing.includes('monocle'), face: S.face, walk: !!walking, h: 44 };
+}
+
+// ================= Scenes =================
+const SC = {};
+SC.bedsit = {
+  name: "Nigel's Bedsit", floor: 168, min: 20, max: 300,
+  draw() {
+    R(0, 0, 320, 180, '#5a4a6a'); for (let x = 0; x < 320; x += 16) R(x, 0, 8, 130, '#56466a');
+    R(0, 130, 320, 50, '#6a5038'); for (let x = 0; x < 320; x += 24) R(x, 130, 1, 50, '#5a4430');
+    R(30, 40, 50, 40, '#8ab8e8'); R(30, 59, 50, 2, '#5a4a6a'); R(54, 40, 2, 40, '#5a4a6a'); R(28, 38, 54, 3, '#3a2a4a');
+    R(100, 112, 80, 26, '#c04050'); R(100, 104, 80, 10, '#e8e0f0'); R(96, 100, 6, 40, '#4a3020'); R(178, 106, 6, 34, '#4a3020');
+    R(200, 116, 30, 24, '#4a3020'); R(202, 112, 26, 4, '#6a5030');
+    if (!S.f.piggy) { C(208, 106, 6, '#ff9ac0'); R(206, 100, 2, 2, '#ff9ac0'); R(202, 110, 2, 3, '#ff9ac0'); R(212, 110, 2, 3, '#ff9ac0'); }
+    R(220, 104, 6, 8, '#222'); R(221, 105, 4, 5, '#6af');
+    R(250, 46, 22, 30, '#cde'); R(248, 44, 26, 2, '#a98'); R(248, 76, 26, 2, '#a98');
+    if (!has('umbrella') && !S.f.umbrellaTaken) { R(285, 96, 3, 42, '#223'); g.strokeStyle = '#223'; g.lineWidth = 3; g.beginPath(); g.arc(282, 96, 4, Math.PI, 0); g.stroke(); }
+    if (!has('gnome') && !S.f.gnomeTaken) { const gx = 80, gy = 150; R(gx, gy - 4, 14, 4, '#5a3a20'); R(gx + 1, gy - 14, 12, 10, '#3a60c0'); R(gx + 3, gy - 20, 8, 6, '#f1c7a3'); R(gx + 2, gy - 17, 10, 5, '#fff'); R(gx + 5, gy - 19, 1, 1, '#222'); R(gx + 8, gy - 19, 1, 1, '#222'); g.fillStyle = '#e02020'; g.beginPath(); g.moveTo(gx + 1, gy - 20); g.lineTo(gx + 7, gy - 32); g.lineTo(gx + 13, gy - 20); g.fill(); }
+    R(296, 70, 22, 70, '#7a5030'); C(300, 106, 1.5, '#ffd860'); wreath(307, 86, 6);
+    garland(0, 320, 4); for (let i = 0; i < 8; i++) R(34 + (i * 13) % 44, 44 + (i * 7 + Math.floor(t * 20)) % 34, 1.5, 1.5, '#fff');
+    R(108, 14, 64, 34, '#3a2a1a'); R(111, 17, 58, 28, '#f4e4b0'); T('HOME SWEET', 140, 29, '#8a1a10', 9, null, 54); T('HOME', 140, 40, '#8a1a10', 9, null, 54);
+  },
+  spots: [
+    { id: 'piggy', name: 'piggy bank', r: [200, 98, 16, 16], x: 200, show: () => !S.f.piggy,
+      look: 'A pink piggy bank. Nigel\'s savings for a rainy day. It is, figuratively, raining.',
+      take: () => { S.f.piggy = true; S.pence = 340; give('coins'); award('piggy', 5); say('Nigel shakes out every last coin. £3.40. Rainy-day fund: deployed.'); } },
+    { id: 'phone', name: 'phone', r: [218, 102, 10, 12], x: 210,
+      look: () => say('A message from Penelope: "Can\'t wait to spend Christmas Eve at Mallowby, Lord Ashcombe! See you at 8. P x"', 'Phone'),
+      take: 'Nigel picks it up, reads Penelope\'s message again, goes a bit pale, and puts it down.' },
+    { id: 'umbrella', name: 'umbrella', r: [276, 90, 14, 50], x: 270, show: () => !S.f.umbrellaTaken,
+      look: 'A golf umbrella with a lovely curved hook handle.',
+      take: () => { S.f.umbrellaTaken = true; give('umbrella'); award('umbrella', 5); say('Nigel takes the umbrella. You never know.'); } },
+    { id: 'gnome', name: 'Gerald the gnome', r: [76, 116, 22, 36], x: 100, show: () => !S.f.gnomeTaken,
+      look: 'Gerald the gnome. Gerald has watched Nigel eat beans on toast every night for six years. Gerald judges.',
+      take: () => { S.f.gnomeTaken = true; give('gnome'); award('gnome', 5); say('Nigel takes Gerald and pops him in his pocket. Gerald\'s expression doesn\'t change.'); } },
+    { id: 'mirror', name: 'mirror', r: [248, 44, 26, 34], x: 260,
+      look: () => say(S.wearing.includes('jacket') ? (S.wearing.includes('monocle') ? 'Lord Ashcombe of Mallowby. Distinguished. Possibly even… dashing.' : 'Not bad at all. Something is missing, though. A real Ashcombe would look more distinguished.') : 'A tall man in a bus-company anorak looks back. He does not look like a lord.') },
+    { id: 'bed', name: 'bed', r: [96, 100, 88, 40], x: 140, look: 'Nigel\'s bed. No time for a lie-down. Penelope arrives at eight.', take: 'He\'s not taking the bed to a stately home.' },
+    { id: 'window', name: 'window', r: [30, 40, 50, 40], x: 55, look: 'A view of the bins behind the chip shop. Lovely.' },
+    { id: 'door', name: 'door to street', r: [296, 70, 22, 70], x: 300, exit: 'street', ex: 30 }
+  ]
+};
+SC.street = {
+  name: 'Little Bramford', floor: 170, min: 10, max: 310,
+  draw() {
+    R(0, 0, 320, 180, '#f4a868'); const gr = g.createLinearGradient(0, 0, 0, 90); gr.addColorStop(0, '#5a6ad0'); gr.addColorStop(1, '#f4a868'); g.fillStyle = gr; g.fillRect(0, 0, 320, 90);
+    C(270, 40, 14, '#ffe0a0');
+    R(0, 48, 60, 3, '#fff'); R(66, 58, 90, 3, '#fff'); R(164, 38, 100, 3, '#fff'); R(0, 147, 320, 4, '#f4f4ff');
+    R(0, 150, 320, 30, '#8a8a90'); R(0, 148, 320, 3, '#bbb');
+    // bedsit door/shop
+    R(0, 50, 60, 100, '#a06048'); R(10, 100, 20, 48, '#4a3020'); R(4, 86, 32, 12, '#f0ead8'); T('FLAT 2', 20, 95, '#222', 9, null, 28); R(34, 70, 20, 16, '#203048');
+    // charity shop
+    R(66, 60, 90, 90, '#3a8a6a'); R(66, 60, 90, 26, '#f4eee0'); R(66, 60, 90, 2, '#2a6a4a'); R(66, 84, 90, 2, '#2a6a4a'); T('HEART OF BRAMFORD', 111, 71, '#1a4a3a', 9, null, 84); T('CHARITY SHOP', 111, 82, '#c02040', 9, null, 84);
+    R(74, 90, 40, 40, '#c8e8e0'); R(120, 100, 26, 48, '#2a5a4a'); R(80, 102, 10, 22, '#222'); R(94, 104, 8, 18, '#a33');
+    // pub
+    R(164, 40, 100, 110, '#6a4030'); R(164, 40, 100, 6, '#3a2010'); R(196, 106, 30, 42, '#3a2010'); R(172, 74, 20, 24, '#ffd890'); R(234, 74, 20, 24, '#ffd890');
+    R(188, 44, 72, 28, '#1a1008'); R(190, 46, 68, 24, '#2a4a7a'); R(190, 46, 68, 1, '#ffd860'); R(190, 69, 68, 1, '#ffd860'); T('THE ADMIRAL', 224, 56, '#ffe080', 10, null, 62); T('ASHCOMBE', 224, 67, '#ffe080', 10, null, 62);
+    // bus stop
+    R(282, 100, 3, 50, '#666'); R(274, 92, 20, 12, '#c02020'); T('42', 284, 101.5, '#fff', 10);
+    R(298, 112, 2, 34, '#555'); R(246, 108, 72, 14, '#1f5a34'); R(246, 108, 72, 1, '#fff'); R(246, 121, 72, 1, '#fff'); T('MALLOWBY →', 282, 118.5, '#fff', 9, null, 66);
+    lights(66, 156, 92, 5); lights(164, 264, 80, 6); lights(0, 60, 52, 4); wreath(211, 120, 7); xtree(84, 128, 30); snow();
+  },
+  spots: [
+    { id: 'flat', name: "Nigel's flat", r: [10, 100, 20, 48], x: 22, exit: 'bedsit', ex: 290 },
+    { id: 'charity', name: 'charity shop', r: [120, 100, 26, 48], x: 132, exit: 'charity', ex: 30, look: 'The Heart of Bramford charity shop. Open late on Fridays for "evening browsers".' },
+    { id: 'pub', name: 'The Admiral Ashcombe', r: [196, 106, 30, 42], x: 210, exit: 'pub', ex: 30, look: 'The Admiral Ashcombe. The village pub, named after Mallowby\'s famous sailor. Nigel\'s second home. First home, some would say.' },
+    { id: 'busstop', name: 'bus stop', r: [272, 90, 24, 60], x: 270, look: 'The stop for the number 42. Nigel\'s bus. Not tonight, though. Tonight he is a LORD.' },
+    { id: 'east', name: 'road to Mallowby Hall', r: [298, 110, 22, 40], x: 310, exit: 'bridge', ex: 20 }
+  ]
+};
+SC.charity = {
+  name: 'Heart of Bramford Charity Shop', floor: 168, min: 10, max: 300,
+  draw() {
+    R(0, 0, 320, 180, '#e8dcc0'); R(0, 132, 320, 48, '#a88a6a');
+    R(150, 60, 130, 6, '#888'); for (let i = 0; i < 9; i++) R(156 + i * 14, 66, 10, 50, ['#a33', '#36a', '#3a6', '#d92', '#555', '#a6a', '#c84', '#269', '#8a4'][i]);
+    if (!S.f.jacketGot) { R(268, 66, 12, 52, '#151520'); R(272, 68, 4, 6, '#fff'); R(271, 69, 6, 2, '#a01030'); R(264, 56, 22, 12, '#ffd860'); T('£5', 275, 66, '#222', 8); }
+    R(30, 110, 70, 30, '#7a5a3a'); R(30, 106, 70, 6, '#9a7a5a'); R(34, 114, 62, 22, '#f4eee0'); T('BARGAIN BIN', 65, 124, '#8a1a10', 10, null, 56); T('40p EACH', 65, 134, '#222', 9, null, 56);
+    R(110, 96, 30, 44, '#6a4a2a');
+    person(124, 132, { coat: '#d88aa8', trousers: '#6a4a6a', hair: '#ddd', specs: true, h: 34, face: 1 });
+    R(0, 60, 6, 80, '#5a3a20');
+    garland(0, 320, 6); lights(150, 290, 30, 8); xtree(205, 132, 34);
+  },
+  spots: [
+    { id: 'mavis', name: 'Mavis', r: [110, 90, 30, 46], x: 150,
+      look: 'Mavis has volunteered here since 1987. She knows the price of everything and the value of everything else.',
+      talk: () => { if (S.f.jacketGot) say('"Have a lovely evening, dear. Bring Gerald\'s photo next week; I\'m putting him in the window."', 'Mavis'); else say('"That dinner jacket? Five pounds, dear. Or… we\'re very short of donations. Bring me something unusual and we\'ll call it a swap."', 'Mavis'); },
+      use: { gnome: () => { drop('gnome'); S.f.jacketGot = true; give('jacket'); award('jacket', 10); say('"Ooh, a gnome with ATTITUDE. He\'ll sell in an hour." Mavis hands Nigel the dinner jacket. Gerald is gone. Nigel feels oddly free.', 'Mavis'); },
+             coins: () => say('"Five pounds for the jacket, dear, and that\'s only ' + money(S.pence) + '. Got anything to donate instead?"', 'Mavis') } },
+    { id: 'jacket', name: 'dinner jacket', r: [264, 58, 22, 60], x: 260, show: () => !S.f.jacketGot, look: 'A dinner jacket and velvet bow tie. £5. Perfect for a lord. Or a magician.', take: () => say('"Ah-ah! Five pounds first, dear."', 'Mavis') },
+    { id: 'bin', name: 'bargain bin', r: [30, 104, 70, 36], x: 66,
+      look: () => say(S.f.monocle ? 'Odd socks, a half-finished jigsaw of a cow and an egg cup shaped like a pig.' : 'Odd socks, a jigsaw of a cow, and… a MONOCLE. 40p.'),
+      take: () => { if (S.f.monocle) return say('Nothing else Nigel needs. Even the cow jigsaw.'); if (S.pence < 40) return say('"Forty pence for the monocle, dear."', 'Mavis'); S.pence -= 40; S.f.monocle = true; give('monocle'); if (S.pence <= 0) drop('coins'); award('monocle', 5); say('Nigel pays 40p for the monocle. "Very distinguished," says Mavis, not looking up.'); },
+      use: { coins: () => SC.charity.spots[2].take() } },
+    { id: 'out', name: 'door to street', r: [0, 60, 12, 80], x: 10, exit: 'street', ex: 140 }
+  ]
+};
+SC.pub = {
+  name: 'The Admiral Ashcombe', floor: 168, min: 10, max: 300,
+  draw() {
+    R(0, 0, 320, 180, '#5a3420'); R(0, 0, 320, 20, '#3a2010'); for (let x = 0; x < 320; x += 40) R(x, 0, 6, 132, '#3a2010');
+    R(0, 132, 320, 48, '#4a2a18');
+    R(150, 100, 160, 40, '#7a4a28'); R(150, 96, 160, 6, '#a06a38');
+    for (let i = 0; i < 4; i++) { R(170 + i * 30, 70, 4, 26, '#ccc'); R(166 + i * 30, 66, 12, 6, '#8a2'); }
+    R(40, 40, 30, 30, '#222'); C(55, 55, 13, '#e8d8a0'); C(55, 55, 9, '#2a6a2a'); C(55, 55, 4, '#a22'); C(55, 55, 1.5, '#2a6a2a');
+    person(260, 98, { coat: '#fff', trousers: '#333', hair: '#222', h: 30, face: -1 });
+    if (!S.f.clive) person(96, 158, { coat: '#556b3a', trousers: '#4a4a3a', hair: '#ddd', h: 38, face: 1, hat: '#3a3a2a' });
+    R(80, 136, 36, 4, '#6a4028'); R(84, 140, 4, 20, '#6a4028'); R(108, 140, 4, 20, '#6a4028');
+    R(0, 50, 8, 90, '#2a1810');
+    for (let x = 10; x < 320; x += 40) { g.strokeStyle = ['#e02020', '#20a040', '#ffd040'][x / 40 % 3 | 0]; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 24); g.quadraticCurveTo(x + 20, 38, x + 40, 24); g.stroke(); }
+    lights(150, 310, 92, 4); fireplace(16, 92);
+    // the book of matches, drawn last so nothing covers it
+    if (!S.f.matches) { R(153, 79, 16, 12, '#fff'); R(154, 80, 14, 10, '#c02020'); R(154, 84, 14, 2, '#ffd860'); R(156, 81, 3, 2, '#fff'); R(155, 90, 12, 2, '#7a4a28'); }
+  },
+  spots: [
+    { id: 'barry', name: 'Barry the landlord', r: [248, 60, 26, 40], x: 240,
+      look: 'Barry. Landlord of The Admiral Ashcombe. Moustache like a yard brush.',
+      talk: () => say(S.f.pint ? '"Go on, Nige, take it to Arthur before he dies of thirst."' : '"Evening, Nige. You look like a man with a plan. Pint of Shepherd\'s Folly? Three quid."', 'Barry'),
+      use: { coins: () => { if (S.f.pint) return say('"You\'ve had your pint, Nige."', 'Barry'); if (S.pence < 300) return say('"Three quid, Nige. You\'ve only got ' + money(S.pence) + '."', 'Barry'); S.pence -= 300; S.f.pint = true; give('pint'); if (S.pence <= 0) drop('coins'); award('pint', 5); say('Barry pulls a pint of Shepherd\'s Folly Ale. Nigel hands over £3 in coppers. Barry sighs and counts every one.'); } } },
+    { id: 'clive', name: 'Arthur', r: [84, 112, 24, 48], x: 120, show: () => !S.f.clive,
+      look: 'Old Arthur. Rumour says he was once a butler to a duke. Rumour mostly comes from Arthur.',
+      talk: () => say(S.f.pint ? '"Is that pint for me, young Nigel?"' : '"Forty years in service, I was. Forty years! Dry work, all that buttling. Very dry. My throat\'s like the Sahara just remembering it."', 'Arthur'),
+      use: { pint: () => { drop('pint'); S.f.clive = true; award('clive', 10); say('"A lord needs a butler, you say? For one night? For a pint?" Arthur drains it in one. "Mallowby Hall, eight o\'clock. I\'ll bring my white gloves." He marches out.', 'Arthur'); } } },
+    { id: 'matches', name: 'book of matches', r: [150, 76, 22, 18], x: 165, show: () => !S.f.matches,
+      look: 'A book of matches with The Admiral Ashcombe logo: a little sailing ship.',
+      take: () => { S.f.matches = true; give('matches'); award('matches', 5); say('Nigel pockets the matches. Barry pretends not to see.'); } },
+    { id: 'darts', name: 'dartboard', r: [40, 40, 30, 30], x: 60, look: 'The dartboard. Nigel once scored 180. He has never spoken of anything else since.', take: 'Barry: "Oi. Darts stay here."' },
+    { id: 'out', name: 'door to street', r: [0, 50, 12, 90], x: 10, exit: 'street', ex: 210 }
+  ]
+};
+SC.bridge = {
+  name: 'Bramford Bridge', floor: 128, min: 10, max: 310,
+  draw() {
+    const gr = g.createLinearGradient(0, 0, 0, 120); gr.addColorStop(0, '#1a1a4a'); gr.addColorStop(1, '#6a5a8a'); g.fillStyle = gr; g.fillRect(0, 0, 320, 180);
+    C(250, 28, 10, '#fff8d0');
+    // far bank: Mallowby's trees and the Hall's lit windows
+    for (let x = 0; x < 320; x += 18) { g.fillStyle = '#16301e'; g.beginPath(); g.moveTo(x, 96); g.lineTo(x + 9, 70 + (x % 36) / 3); g.lineTo(x + 18, 96); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x + 6, 80 + (x % 36) / 3); g.lineTo(x + 9, 72 + (x % 36) / 3); g.lineTo(x + 12, 80 + (x % 36) / 3); g.fill(); }
+    R(196, 74, 88, 22, '#cfc0a0'); for (const x of [200, 210, 262, 272]) R(x, 80, 6, 8, '#ffd060'); g.fillStyle = '#e8e0cc'; g.beginPath(); g.moveTo(222, 70); g.lineTo(240, 60); g.lineTo(258, 70); g.fill(); R(222, 70, 36, 3, '#d8ccb0'); for (let i = 0; i < 5; i++) R(224 + i * 8, 73, 3, 23, '#f2ead6');
+    // the river Sow
+    R(0, 132, 320, 48, '#1c3450');
+    for (let i = 0; i < 14; i++) { const y = 140 + (i % 5) * 8, x = ((i * 53) + t * 18) % 340 - 20; R(x, y, 14, 1, 'rgba(200,220,255,.35)'); }
+    // snowy banks
+    g.fillStyle = '#e8eef8'; g.beginPath(); g.moveTo(0, 124); g.lineTo(34, 124); g.lineTo(52, 180); g.lineTo(0, 180); g.fill();
+    g.beginPath(); g.moveTo(320, 124); g.lineTo(286, 124); g.lineTo(268, 180); g.lineTo(320, 180); g.fill();
+    // the packhorse bridge: a long run of low stone arches with a narrow deck
+    R(30, 128, 260, 8, '#8a7a68'); R(30, 120, 260, 3, '#a89880'); R(30, 126, 260, 2, '#7a6a58');
+    for (let i = 0; i < 6; i++) { const x = 38 + i * 42; R(x, 136, 38, 24, '#8a7a68'); g.fillStyle = '#1c3450'; g.beginPath(); g.arc(x + 19, 160, 15, Math.PI, 0); g.fill(); R(x + 4, 156, 30, 8, '#1c3450'); g.fillStyle = 'rgba(138,122,104,.35)'; g.beginPath(); g.arc(x + 19, 168, 15, 0, Math.PI); g.fill(); }
+    for (let i = 0; i < 26; i++) R(30 + i * 10, 120, 1, 6, '#6a5a48');
+    R(30, 119, 260, 2, '#fff');
+    // a swan on the water
+    const sx = 140 + Math.sin(t * 0.4) * 40; R(sx, 168, 12, 4, '#fff'); R(sx + 10, 162, 2, 7, '#fff'); R(sx + 11, 161, 3, 2, '#e08020');
+    lights(30, 290, 116, 3); snow();
+  },
+  spots: [
+    { id: 'bridge', name: 'Bramford Bridge', r: [30, 116, 260, 22], x: 160, look: 'Bramford Bridge, the old packhorse bridge to Mallowby. Lots of low stone arches and a deck only just wide enough for a packhorse. Or a nervous bus driver in a dinner jacket.', take: 'Nigel cannot take a bridge. Not even a small one.' },
+    { id: 'river', name: 'River Sow', r: [50, 140, 220, 40], x: 160, look: 'The River Sow, dark and icy cold. Not a night for a paddle.', take: 'Nigel scoops up a handful of freezing river water and immediately regrets it.', talk: 'Nigel says "Evening" to the river. The river gurgles back.' },
+    { id: 'swan', name: 'swan', r: [118, 156, 56, 20], x: 160, look: 'A swan gliding along the Sow, looking far more aristocratic than Nigel.', talk: 'Nigel bows to the swan. The swan does not bow back.', take: 'Nigel decides not to argue with a swan.' },
+    { id: 'hallview', name: 'Mallowby Hall', r: [196, 70, 88, 28], x: 260, look: 'Across the river, the windows of Mallowby Hall glow through the trees.' },
+    { id: 'west', name: 'road back to Little Bramford', r: [0, 100, 20, 30], x: 10, exit: 'street', ex: 290 },
+    { id: 'east', name: 'path to the Hall gates', r: [300, 100, 20, 30], x: 310, exit: 'gates', ex: 20 }
+  ]
+};
+SC.gates = {
+  name: 'Gates of Mallowby Hall', floor: 170, min: 10, max: 310,
+  draw() {
+    const gr = g.createLinearGradient(0, 0, 0, 120); gr.addColorStop(0, '#2a2a6a'); gr.addColorStop(1, '#c87a68'); g.fillStyle = gr; g.fillRect(0, 0, 320, 180);
+    C(60, 30, 10, '#fff8d0');
+    R(0, 120, 320, 60, '#4a7a3a'); R(0, 150, 320, 30, '#a89878');
+    R(132, 44, 186, 72, '#e6dcc4'); R(132, 40, 186, 5, '#cfc2a4'); R(132, 39, 186, 2, '#fff');
+    for (const x of [140, 160, 280, 300]) { R(x, 52, 10, 16, '#ffd060'); R(x, 80, 10, 16, '#ffd060'); R(x, 52, 10, 1, '#8a7a60'); R(x, 80, 10, 1, '#8a7a60'); }
+    // the portico: a triangular pediment on a row of tall columns
+    g.fillStyle = '#efe6d0'; g.beginPath(); g.moveTo(178, 34); g.lineTo(225, 12); g.lineTo(272, 34); g.fill();
+    g.strokeStyle = '#bfb090'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(182, 33); g.lineTo(225, 14.5); g.lineTo(268, 33); g.closePath(); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(176, 34); g.lineTo(225, 10); g.lineTo(274, 34); g.lineTo(274, 32); g.lineTo(225, 8); g.lineTo(176, 32); g.fill();
+    R(176, 34, 98, 7, '#d8ccb0'); R(176, 40, 98, 2, '#bfb090');
+    R(186, 46, 78, 64, '#7a6a58'); R(214, 82, 22, 28, '#5a3a20'); R(216, 84, 18, 24, '#6a4628'); C(230, 96, 1, '#ffd860'); wreath(225, 76, 6);
+    for (let i = 0; i < 6; i++) { const x = 180 + i * 17; R(x, 42, 9, 3, '#e6dcc4'); R(x + 1, 45, 7, 62, '#f2ead6'); R(x + 2, 45, 1, 62, '#fff'); R(x + 6, 45, 1, 62, '#cfc2a4'); R(x, 107, 9, 3, '#e6dcc4'); }
+    R(172, 110, 106, 3, '#cfc2a4'); R(168, 113, 114, 3, '#bfb090'); R(164, 116, 122, 3, '#afa080');
+    // gatehouse
+    R(20, 80, 70, 70, '#b8a888'); g.fillStyle = '#7a5a40'; g.beginPath(); g.moveTo(16, 82); g.lineTo(55, 60); g.lineTo(94, 82); g.fill();
+    R(34, 100, 26, 20, '#ffd890'); R(34, 100, 26, 2, '#7a6a50'); R(32, 100, 2, 20, '#7a6a50'); R(60, 100, 2, 20, '#7a6a50'); R(34, 118, 26, 2, '#7a6a50'); g.fillStyle = 'rgba(200,230,255,.55)'; g.beginPath(); g.moveTo(62, 100); g.lineTo(72, 96); g.lineTo(72, 124); g.lineTo(62, 120); g.fill(); R(70, 96, 2, 28, '#7a6a50');
+    person(42, 124, { coat: '#6a6a7a', h: 18, hair: '#bbb', face: 1 });
+    if (!has('keys') && (!S.f.keysTaken || S.f.gates)) { R(52, 102, 6, 2, '#555'); g.strokeStyle = '#ffd860'; g.lineWidth = 1.5; g.beginPath(); g.arc(55, 108, 3.5, 0, 7); g.stroke(); R(55, 110, 1.5, 5, '#ffd860'); R(57, 109, 1.5, 4, '#ffd860'); }
+    T('z z z', 42, 98, '#fff', 8);
+    // gates
+    R(110, 70, 8, 82, '#555'); R(302, 70, 8, 82, '#555');
+    if (!S.f.gates) { for (let x = 120; x < 300; x += 8) R(x, 80, 2, 70, '#222'); R(118, 90, 184, 3, '#222'); R(118, 130, 184, 3, '#222'); R(205, 106, 10, 10, '#a80'); }
+    else { for (let x = 120; x < 150; x += 8) R(x, 80, 2, 70, '#222'); for (let x = 272; x < 300; x += 8) R(x, 80, 2, 70, '#222'); }
+    R(0, 120, 320, 4, '#f4f4ff'); R(16, 80, 78, 3, '#fff'); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(150, 40); g.lineTo(225, 16); g.lineTo(300, 40); g.lineTo(300, 44); g.lineTo(150, 44); g.fill();
+    wreath(210, 100, 8); lights(110, 310, 74, 6); snow();
+    R(96, 50, 4, 30, '#444'); R(78, 46, 82, 24, '#1a1a1a'); R(80, 48, 78, 20, '#f4eee0'); T('MALLOWBY HALL', 119, 57.5, '#1a3a2a', 9, null, 72); T('CLOSED FOR THE NIGHT', 119, 66, '#b01010', 8, null, 72);
+  },
+  spots: [
+    { id: 'gatehouse', name: 'gatehouse window', r: [30, 96, 34, 26], x: 60,
+      look: () => say(S.f.keysTaken ? 'Mr Grimble the caretaker, still fast asleep in front of the snooker.' : 'Mr Grimble the caretaker, fast asleep in front of the snooker. The window\'s open. A ring of keys hangs on a hook just inside… just out of reach.'),
+      talk: 'Nigel whispers "Mr Grimble?" Mr Grimble snores like a tractor. Best let him sleep.',
+      take: () => say(S.f.keysTaken ? 'Nothing else to take. Let Mr Grimble sleep.' : 'Nigel reaches through the open window for the keys. His fingers wiggle a good foot short.'),
+      use: { umbrella: () => fishKeys() } },
+    { id: 'keys', name: 'keys on the hook', r: [48, 98, 14, 20], x: 66, show: () => !S.f.keysTaken,
+      look: 'A ring of big old keys. The Hall keys, surely. Just too far to reach through the window.',
+      take: 'Nigel stretches through the window. His fingers wiggle a good foot short. Grimble mutters "…pot the red…" in his sleep.',
+      use: { umbrella: () => fishKeys() } },
+    { id: 'lodge', name: 'gatehouse', r: [18, 62, 76, 88], x: 66,
+      look: 'The caretaker\'s gatehouse. The window is open, and inside Mr Grimble is snoring in front of the snooker.',
+      take: 'Nigel can\'t take a whole gatehouse.', talk: 'Mr Grimble snores like a tractor. Best let him sleep.',
+      use: { umbrella: () => fishKeys() } },
+    { id: 'gate', name: 'iron gates', r: [118, 74, 184, 78], x: 200,
+      look: () => say(S.f.gates ? 'The gates stand open. Mallowby awaits its "lord".' : 'Tall iron gates, firmly padlocked.'),
+      use: { keys: () => { if (S.f.gates) return say('Already open.'); S.f.gates = true; drop('keys'); award('gates', 10); say('The third key fits! The padlock drops and the gates groan open. Nigel hangs the keys back on their hook. Probably wise. Nigel feels very Ashcombe-ish indeed.'); } },
+      walkThrough: () => S.f.gates },
+    { id: 'hall', name: 'Mallowby Hall', r: [132, 8, 186, 80], x: 200, look: 'Mallowby Hall, home of the Ashcombes, with its grand pillared portico across the front. The middle of the house was built around 1695. Nigel has told Penelope that he "mostly uses the east wing".' },
+    { id: 'west', name: 'path back to the Bramford Bridge', r: [0, 130, 14, 30], x: 10, exit: 'bridge', ex: 300 },
+    { id: 'in', name: 'Hall front door', r: [208, 78, 34, 70], x: 222, show: () => S.f.gates, exit: 'lobby', ex: 30 }
+  ]
+};
+SC.lobby = {
+  name: 'The Entrance Hall', floor: 168, min: 10, max: 305,
+  draw() {
+    R(0, 0, 320, 180, '#7a2a30'); for (let x = 0; x < 320; x += 20) R(x, 0, 2, 132, '#6a2028');
+    R(0, 132, 320, 48, '#3a2a20'); for (let x = 0; x < 320; x += 20) for (let y = 132; y < 180; y += 12) R(x + ((y / 12) % 2) * 10, y, 10, 6, '#4a3a2a');
+    R(120, 26, 60, 72, '#c8a040'); R(124, 30, 52, 64, '#3a4a3a'); person(150, 92, { coat: '#3a3a5a', trousers: '#3a3a5a', shirt: '#fff', hair: '#eee', h: 56, face: 1 });
+    R(112, 99, 76, 19, '#c8a040'); R(113, 100, 74, 17, '#2a1a0a'); T('SIR HUGO ASHCOMBE', 150, 108, '#ffe080', 9, null, 70); T('c.1702–1771', 150, 116, '#ffe080', 8, null, 70);
+    R(220, 40, 70, 92, '#5a3020'); for (let i = 0; i < 8; i++) R(220 + i * 8, 132 - i * 11, 70 - i * 8, 3, '#8a5a30');
+    R(262, 58, 2, 18, '#555'); R(230, 38, 66, 22, '#f0e8d0'); R(230, 38, 66, 2, '#8a6a40'); R(230, 58, 66, 2, '#8a6a40'); T('TO THE COUNTESS\'S', 263, 47, '#3a2a1a', 9, null, 60); T('APARTMENTS ↑', 263, 56, '#3a2a1a', 9, null, 60);
+    if (!S.f.ropes) { for (const x of [40, 80, 196]) { R(x, 120, 3, 28, '#c8a040'); C(x + 1.5, 120, 3, '#c8a040'); } g.strokeStyle = '#c02030'; g.lineWidth = 2; g.beginPath(); g.moveTo(42, 122); g.quadraticCurveTo(62, 132, 82, 122); g.stroke(); }
+    if (!S.f.sign) { R(276, 132, 3, 30, '#555'); R(248, 110, 60, 24, '#1f5a34'); R(248, 110, 60, 1, '#fff'); R(248, 133, 60, 1, '#fff'); T('GIFT SHOP →', 278, 120, '#fff', 9, null, 54); T('TEA ROOM →', 278, 130, '#fff', 9, null, 54); }
+    R(300, 60, 20, 80, '#3a2010');
+    R(0, 60, 10, 90, '#3a2010');
+    garland(0, 320, 12); fireplace(26, 92); xtree(214, 134, 64); for (let i = 0; i < 3; i++) R(200 + i * 10, 128, 8, 7, ['#e02020', '#2060e0', '#ffd040'][i]);
+  },
+  spots: [
+    { id: 'fire', name: 'roaring fire', r: [18, 86, 64, 50], x: 60, look: 'A roaring log fire, crackling away beneath three stockings. Lovely and toasty. Nigel warms his hands and feels very lordly.', take: 'Nigel is not putting a burning log in his pocket.', use: { matches: () => say('The fire is already roaring away nicely.') } },
+    { id: 'tree', name: 'Christmas tree', r: [190, 66, 48, 70], x: 205, look: 'A magnificent Christmas tree, covered in twinkling lights and baubles, with presents underneath. Mallowby does Christmas properly.', take: 'Even Nigel can' + "'" + 't fit a twelve-foot tree in his pocket.' },
+    { id: 'portrait', name: 'portrait of Sir Hugo Ashcombe', r: [120, 26, 60, 84], x: 150, look: () => say(S.wearing.includes('monocle') ? 'Sir Hugo Ashcombe, Nigel\'s "ancestor". A great traveller and a man of taste. Nigel adjusts his monocle. If anything, he looks posher than Sir Hugo.' : 'Sir Hugo Ashcombe, Nigel\'s "ancestor". A great traveller and a man of taste. Nigel feels he needs something to look that distinguished. Something round. Something… monocle-shaped.') },
+    { id: 'ropes', name: 'visitor ropes', r: [36, 114, 50, 36], x: 60, show: () => !S.f.ropes,
+      look: 'Red velvet ropes. A real lord wouldn\'t rope off his own hallway.',
+      take: () => { S.f.ropes = true; award('ropes', 5); say('Nigel unclips the ropes and tucks them behind a suit of armour. Instantly less "museum", more "home".'); } },
+    { id: 'sign', name: 'gift shop sign', r: [246, 108, 64, 54], x: 240, show: () => !S.f.sign,
+      look: '"GIFT SHOP → TEA ROOM →". A real lord does not have a gift shop. Officially.',
+      take: () => { S.f.sign = true; award('sign', 5); say('Nigel hides the sign in a cupboard under the stairs. Nothing to see here.'); } },
+    { id: 'patsign', name: 'sign to the Countess\'s Apartments', r: [230, 38, 66, 22], x: 250, look: 'A sign pointing up the stairs: "To the Countess\'s Apartments". Nigel decides not to go up there. He has enough explaining to do already.', take: 'Nigel leaves that sign where it is. Some things at Mallowby are best not tampered with.' },
+    { id: 'stairs', name: 'grand staircase', r: [220, 40, 70, 92], x: 230, look: 'The grand staircase. Nigel imagines sweeping down it while Penelope gasps. He also imagines tripping.' },
+    { id: 'out', name: 'front door', r: [0, 60, 12, 90], x: 10, exit: 'gates', ex: 210 },
+    { id: 'dining', name: 'door to the dining room', r: [298, 60, 22, 80], x: 300, exit: 'dining', ex: 30 }
+  ]
+};
+SC.dining = {
+  name: 'The State Dining Room', floor: 170, min: 10, max: 305,
+  draw() {
+    R(0, 0, 320, 180, '#2a3a5a'); for (let x = 10; x < 320; x += 50) { R(x, 20, 30, 70, '#1a2440'); R(x + 2, 22, 26, 66, '#3a5a8a'); }
+    R(0, 132, 320, 48, '#5a3a28'); R(6, 136, 308, 44, '#d4a830'); R(9, 139, 302, 41, '#b01c24'); for (let x = 20; x < 310; x += 24) for (let y = 147; y < 180; y += 14) { R(x, y, 4, 4, '#d8404a'); R(x + 12, y + 7, 3, 3, '#8a1018'); }
+    C(160, 16, 10, '#ffd860'); R(158, 0, 4, 10, '#c8a040');
+    R(70, 110, 180, 10, '#6a3a20'); R(70, 120, 180, 4, '#fff'); R(80, 124, 6, 26, '#4a2a18'); R(234, 124, 6, 26, '#4a2a18');
+    for (const x of [110, 210]) { R(x - 2, 96, 4, 14, '#ffd860'); R(x - 4, 108, 8, 3, '#c8a040'); if (S.f.candles) { C(x, 93, 3 + Math.sin(t * 15 + x) * 0.6, '#ffb030'); C(x, 94, 1.5, '#fff'); } }
+    if (S.f.table) { C(160, 106, 10, '#fff'); for (let i = 0; i < 5; i++) C(154 + i * 3, 103, 2.5, '#d8a860'); C(130, 108, 5, '#fff'); C(190, 108, 5, '#fff'); }
+    // tea room hatch
+    R(270, 70, 40, 34, '#a07040'); R(274, 74, 32, 26, '#e8d0a0'); R(266, 56, 48, 14, '#f4eee0'); T('TEA ROOM', 290, 66, '#6a3a10', 10, null, 44);
+    if (!S.f.scones) { C(290, 92, 7, '#fff'); for (let i = 0; i < 3; i++) C(286 + i * 4, 89, 2.5, '#d8a860'); }
+    // gong
+    R(20, 80, 4, 70, '#3a2010'); R(52, 80, 4, 70, '#3a2010'); R(20, 78, 36, 4, '#3a2010'); C(38, 108, 13, '#c8a040'); C(38, 108, 9, '#a88030');
+    garland(0, 320, 4); for (let x = 12; x < 320; x += 50) wreath(x + 15, 30, 5);
+    if (S.f.table) { for (const cx of [100, 220]) { R(cx - 8, 106, 16, 4, '#e02020'); R(cx - 3, 105, 6, 6, '#ffd040'); } }
+    if (S.f.clive) person(250, 160, { coat: '#111', trousers: '#111', shirt: '#fff', bow: '#111', hair: '#ddd', h: 40, face: -1 });
+  },
+  spots: [
+    { id: 'table', name: 'dining table', r: [70, 104, 180, 20], x: 160,
+      look: () => say(S.f.table ? 'Scones, jam and cream on the finest Mallowby china. A feast fit for a lord. A lord on a budget.' : 'A table for twenty-four. Completely empty. Penelope will expect dinner.'),
+      use: { scones: () => { drop('scones'); S.f.table = true; award('table', 5); say('Nigel arranges the scones on the best china. Jam first. He\'s not an animal.'); } } },
+    { id: 'candles', name: 'candlesticks', r: [100, 90, 120, 22], x: 160,
+      look: () => say(S.f.candles ? 'Candles flicker romantically.' : 'Two silver candlesticks with fresh candles. Unlit.'),
+      use: { matches: () => { if (S.f.candles) return say('They\'re already lit.'); S.f.candles = true; drop('matches'); award('candles', 5); say('Nigel lights the candles. The room glows. Even Nigel looks quite handsome in this light.'); } } },
+    { id: 'scones', name: 'scones', r: [278, 82, 24, 16], x: 280, show: () => !S.f.scones,
+      look: 'Tomorrow\'s tea-room scones, with jam and cream. Sorry, tomorrow\'s visitors.',
+      take: () => { S.f.scones = true; give('scones'); award('scones', 5); say('Nigel takes the scones and leaves an IOU: "2 dozen scones. Lord F."'); } },
+    { id: 'gong', name: 'dinner gong', r: [22, 92, 32, 32], x: 50,
+      look: 'A huge brass dinner gong. Ring it to announce dinner.',
+      use: { any: () => ringGong() }, take: () => ringGong(), talk: () => ringGong() },
+    { id: 'clive', name: 'Arthur the butler', r: [238, 118, 24, 44], x: 230, show: () => S.f.clive,
+      look: 'Arthur, in white gloves, standing very straight. "Forty years, sir," he whispers. "Forty years."', talk: () => say('"When the young lady arrives, sir, I shall announce you as Lord Ashcombe of Mallowby. Ring the gong when you are ready."', 'Arthur') },
+    { id: 'out', name: 'door to entrance hall', r: [0, 60, 12, 90], x: 12, exit: 'lobby', ex: 290 }
+  ]
+};
+function fishKeys() {
+  if (S.f.keysTaken) return say('Nigel already has the keys.');
+  S.f.keysTaken = true; drop('umbrella'); give('keys'); award('keys', 10);
+  say('Nigel pokes the umbrella through the open window, hooks the key ring with the curved handle and fishes it out, slowly, slowly… Got them! He leaves the umbrella by the gatehouse door. Mr Grimble sleeps on.');
+}
+function ringGong() {
+  bong();
+  const missing = [];
+  if (!S.wearing.includes('jacket')) missing.push('Nigel is still in his bus anorak');
+  if (!S.f.clive) missing.push('a lord surely has a butler');
+  if (!S.f.ropes || !S.f.sign) missing.push('the hall still looks like a museum');
+  if (!S.f.table) missing.push('the table is bare');
+  if (!S.f.candles) missing.push('the candles aren\'t lit');
+  if (missing.length) return say('BONNNGGG! Nigel looks around in a panic. Not ready yet: ' + missing.join('; ') + '.');
+  award('ending', 10);
+  setTimeout(showEnd, 2200);
+  say('BONNNGGG! The door creaks. Arthur clears his throat: "Miss Penelope Pargeter… Lord Ashcombe of Mallowby." Penelope steps in…');
+}
+// the happy couple at supper
+function seated(x, o, bite) {
+  // upper body behind the table (table top is at y = 110)
+  const f = o.face;
+  g.save(); g.translate(x, 112); g.scale(f * 1.55, 1.55);
+  R(-9, -4, 18, 4, '#4a2a18');                        // chair seat edge
+  R(-8, -24, 16, 22, o.coat);                         // body
+  if (o.shirt) R(-2, -24, 4, 9, o.shirt); if (o.bow) R(-3, -23, 6, 2, o.bow);
+  if (o.badge) R(3, -20, 4, 3, o.badge);
+  R(-5, -35, 10, 11, o.skin || '#f1c7a3');            // face
+  R(-5, -36, 10, 3, o.hair); R(-6, -35, 2, o.long ? 12 : 5, o.hair); if (o.long) R(4, -35, 2, 12, o.hair);
+  R(2, -32, 2, 2, '#222'); R(1, -27, 4, 1, '#a55');
+  if (o.monocle) { g.strokeStyle = '#ffd860'; g.lineWidth = 0.8; g.beginPath(); g.arc(3, -31, 2, 0, 7); g.stroke(); }
+  // arm lifting a scone to the mouth and back down
+  const up = Math.max(0, Math.sin(bite));
+  R(6, -20, 3, 12 - up * 6, o.coat);
+  C(9, -8 - up * 18, 3, '#d8a860'); C(9, -9 - up * 18, 1.5, '#fff');
+  g.restore();
+}
+let endAnim = null;
+function drawEndScene() {
+  const ec = document.getElementById('endc'); if (!ec) return;
+  const saveG = g; g = ec.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0);
+  const keep = [S.f.candles, S.f.table]; S.f.candles = false; S.f.table = false; SC.dining.draw(); S.f.candles = keep[0]; S.f.table = keep[1];
+  // cover the gong side with a cosy dresser so the couple are the focus
+  garland(0, 320, 4); xtree(296, 150, 60);
+  seated(128, { face: 1, coat: '#151520', shirt: '#fff', bow: '#a01030', hair: '#c8642a', monocle: S.wearing.includes('monocle') }, t * 2.2);
+  seated(192, { face: -1, coat: '#2f7a5a', hair: '#6a3a1a', long: true, badge: '#ffd860' }, t * 2.2 + 2.3);
+  // re-draw the table front so it sits in front of them
+  R(70, 110, 180, 10, '#6a3a20'); R(70, 120, 180, 4, '#fff');
+  C(160, 106, 10, '#fff'); for (let i = 0; i < 5; i++) C(154 + i * 3, 103, 2.5, '#d8a860');
+  for (const x of [88, 232]) { R(x - 2, 96, 4, 14, '#ffd860'); R(x - 4, 108, 8, 3, '#c8a040'); C(x, 93, 3 + Math.sin(t * 15 + x) * 0.6, '#ffb030'); C(x, 94, 1.5, '#fff'); }
+  C(130, 108, 5, '#fff'); C(190, 108, 5, '#fff');
+  paperHat(128, 112 - 36 * 1.55 - 1, '#ffd040'); paperHat(192, 112 - 36 * 1.55 - 1, '#e02020');
+  for (const cx of [100, 220]) { R(cx - 8, 106, 16, 4, '#e02020'); R(cx - 3, 105, 6, 6, '#ffd040'); }
+  for (const f of FLAKES.slice(0, 25)) { const y = (f.y + t * f.v) % 90; g.fillStyle = 'rgba(255,255,255,.7)'; for (let w = 0; w < 6; w++) { const wx = 10 + w * 50; if ((f.x % 50) < 30) g.fillRect(wx + f.x % 26, 22 + y * 0.7, 1.2, 1.2); } }
+  // little hearts drifting up between them
+  for (let i = 0; i < 3; i++) { const k = (t * 0.5 + i / 3) % 1; g.globalAlpha = 1 - k; T('♥', 160 + Math.sin(k * 6 + i) * 8, 70 - k * 45, '#ff6a8a', 12); }
+  g.globalAlpha = 1;
+  R(30, 156, 260, 20, 'rgba(0,0,0,.5)'); T('MERRY CHRISTMAS, MALLOWBY HALL VOLUNTEERS!', 160, 170, '#ffd860', 10, null, 252);
+  g = saveG;
+}
+function jingle() { const N = [392, 349, 330, 294, 262, 294, 330, 262, 294, 330, 349, 294, 330, 294, 262, 247, 262]; const d = [0.45, 0.15, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.15, 0.15, 0.15, 0.15, 0.45, 0.15, 0.3, 0.3, 0.6]; let w = 0; N.forEach((f, i) => { tone(f, d[i] * 0.95, w, 'square', 0.05); w += d[i]; }); for (let i = 0; i < 12; i++) tone(2400 + (i % 3) * 300, 0.05, i * 0.09, 'triangle', 0.03); }
+// ================= Room music (all traditional, public-domain carols) =================
+// Each tune: [title, beats per minute, "note:beats ..."]  ("R" = rest)
+const TUNES = {
+  bedsit:  ['Jingle Bells', 150, 'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1 F4:1 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4'],
+  street:  ['O Christmas Tree', 96, 'D4:1 G4:.75 G4:.25 G4:1.5 A4:.5 B4:.75 B4:.25 B4:1.5 B4:.5 A4:.5 B4:.5 C5:1 F#4:1 A4:1 G4:2 D4:1 G4:.75 G4:.25 G4:1.5 A4:.5 B4:.75 B4:.25 B4:1.5 B4:.5 A4:.5 B4:.5 C5:1 F#4:1 A4:1 G4:3'],
+  charity: ['Good King Wenceslas', 120, 'G4:1 G4:1 G4:1 A4:1 G4:1 G4:1 D4:2 E4:1 D4:1 E4:1 F#4:1 G4:2 G4:2 G4:1 G4:1 G4:1 A4:1 G4:1 G4:1 D4:2 E4:1 D4:1 E4:1 F#4:1 G4:2 G4:2 D5:1 C5:1 B4:1 A4:1 B4:1 A4:1 G4:2 E4:1 D4:1 E4:1 F#4:1 G4:2 G4:2 D4:1 D4:1 E4:1 F#4:1 G4:1 G4:1 A4:2 D5:1 C5:1 B4:1 A4:1 G4:2 C5:2 G4:4'],
+  pub:     ['We Wish You a Merry Christmas', 150, 'D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3'],
+  bridge:  ['Hark! The Herald Angels Sing', 112, 'D4:1 G4:1 G4:1.5 F#4:.5 G4:1 B4:1 B4:1 A4:1 D5:1 D5:1 D5:1.5 C5:.5 B4:1 A4:1 B4:2 D4:1 G4:1 G4:1.5 F#4:.5 G4:1 B4:1 B4:1 A4:1 D5:1 A4:1 A4:1.5 F#4:.5 F#4:1 E4:1 D4:2'],
+  gates:   ['The First Nowell', 120, 'E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2'],
+  lobby:   ['O Come, All Ye Faithful', 108, 'G4:1 G4:2 D4:1 G4:1 A4:2 D4:2 B4:1 A4:1 B4:1 C5:1 B4:2 A4:1 G4:1 G4:2 F#4:1 E4:1 F#4:1 G4:1 A4:1 B4:1 F#4:1.5 E4:.5 D4:2'],
+  dining:  ['Silent Night', 88, 'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6']
+};
+const NOTE = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
+function hz(n) { const m = n.match(/^([A-G])(#|b)?(\d)$/); return 440 * Math.pow(2, (NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] - 4) * 12) / 12); }
+let musicOn = true; try { musicOn = localStorage.getItem('lordnight-sample.music') !== 'off'; } catch (e) {}
+let musicNow = null, musicOsc = [], musicTimer = null, musicBus = null;
+function stopMusic() {
+  clearTimeout(musicTimer); musicTimer = null; musicNow = null;
+  const a = ax, bus = musicBus; musicBus = null;
+  if (a && bus) { const now = a.currentTime; bus.gain.cancelScheduledValues(now); bus.gain.setValueAtTime(bus.gain.value, now); bus.gain.linearRampToValueAtTime(0, now + 0.2); setTimeout(() => { try { bus.disconnect(); } catch (e) {} }, 300); }
+  setTimeout(((list) => () => list.forEach(o => { try { o.stop(); } catch (e) {} }))(musicOsc), 300);
+  musicOsc = [];
+}
+function playTune(id) {
+  const a = audio(); if (!a || !TUNES[id]) return;
+  const [, bpm, notes] = TUNES[id], beat = 60 / bpm; let w = a.currentTime + 0.4;
+  if (!musicBus) { musicBus = a.createGain(); musicBus.gain.value = 1; musicBus.connect(a.destination); }
+  const bus = musicBus;
+  musicOsc = musicOsc.filter(o => o._end > a.currentTime);
+  for (const tok of notes.split(' ')) {
+    const [n, b] = tok.split(':'), d = +b * beat;
+    if (n !== 'R') {
+      const o = a.createOscillator(), gn = a.createGain(), len = Math.max(0.12, d * 0.9);
+      o.type = 'triangle'; o.frequency.value = hz(n);
+      gn.gain.setValueAtTime(0.0001, w); gn.gain.linearRampToValueAtTime(0.06, w + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, w + len);
+      o.connect(gn).connect(bus); o.start(w); o.stop(w + len + 0.05); o._end = w + len + 0.05;
+      musicOsc.push(o);
+    }
+    w += d;
+  }
+  // play it again after a short pause, as long as we're still in the same room
+  musicTimer = setTimeout(() => { if (musicNow === id && musicOn && !document.hidden) playTune(id); }, (w - a.currentTime + 2.5) * 1000);
+}
+function music(id) {
+  if (!musicOn) { stopMusic(); return; }
+  if (musicNow === id) return;
+  stopMusic(); musicNow = id; playTune(id);
+}
+function updateMusBtn() { const b = document.getElementById('musBtn'); if (b) { b.textContent = musicOn ? '🎵' : '🔇'; b.title = musicOn ? 'Music on (tap to turn off)' : 'Music off (tap to turn on)'; } }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopMusic();
+  else if (S && S.scene && document.getElementById('title').classList.contains('hidden') && document.getElementById('end').classList.contains('hidden')) music(S.scene);
+});
+function showEnd() {
+  stopMusic();
+  jingle();
+  const posh = S.wearing.includes('monocle');
+  document.getElementById('endText').innerHTML = 'Penelope takes in the candles, the scones, Arthur the butler and Nigel in his dinner jacket' + (posh ? ' and monocle' : '') + '. "Nigel," she says, "I\'m a Mallowby Hall volunteer guide. That\'s Sir Hugo Ashcombe. He never married and had no children, so he\'s nobody\'s great-great-grandad." Nigel goes the colour of the carpet. Then she laughs. "Nobody has ever gone to this much trouble for me. Pass the scones, and pull a cracker with me!"';
+  document.getElementById('endScore').textContent = 'THE END · You scored ' + S.score + ' of ' + MAX + (S.score === MAX ? ', a perfect lord!' : '. Can you find every point?');
+  document.getElementById('end').classList.remove('hidden');
+  try { localStorage.removeItem('lordnight-sample.save'); } catch (e) {}
+}
+
+// ================= Interaction =================
+const sentence = document.getElementById('sentence');
+const VERBTXT = { walk: 'Walk to', look: 'Look at', take: 'Take', use: 'Use', talk: 'Talk to' };
+function updateSentence(target) {
+  let s = VERBTXT[verb];
+  if (verb === 'use' && selItem) s += ' ' + ITEMS[selItem].name.toLowerCase() + ' with';
+  sentence.textContent = s + (target ? ' ' + target : '…');
+}
+document.querySelectorAll('.verb').forEach(b => b.onclick = () => { audio(); verb = b.dataset.v; selItem = null; document.querySelectorAll('.verb').forEach(x => x.classList.toggle('on', x === b)); renderInv(); updateSentence(); });
+function renderInv() {
+  const el = document.getElementById('inv'); el.innerHTML = '';
+  if (!S.inv.length) { el.innerHTML = '<div style="color:#6a5a9a;font-size:18px;padding:18px 6px">Your pockets are empty.</div>'; return; }
+  for (const id of S.inv) {
+    const d = document.createElement('div'); d.className = 'item' + (selItem === id ? ' on' : '') + (justGot === id ? ' new' : '');
+    d.innerHTML = '<span class="ic">' + ITEMS[id].ic + '</span>' + ITEMS[id].name + (id === 'coins' ? '<br>' + money(S.pence) : '') + (S.wearing.includes(id) ? '<br><span style="color:#7fffb0">worn</span>' : '');
+    d.onclick = () => clickItem(id);
+    el.appendChild(d);
+  }
+}
+function clickItem(id) {
+  audio();
+  const it = ITEMS[id];
+  if (verb === 'look' || verb === 'walk' || verb === 'take') { say(typeof it.look === 'function' ? it.look(S) : it.look); return; }
+  if (verb === 'talk') { say(id === 'gnome' ? 'Nigel tells Gerald his plan. Gerald seems unconvinced.' : 'Nigel talks to the ' + it.name.toLowerCase() + '. It doesn\'t reply.'); return; }
+  if (verb === 'use') {
+    if (selItem && selItem !== id) { say('Nigel tries to use the ' + ITEMS[selItem].name.toLowerCase() + ' with the ' + it.name.toLowerCase() + '. Nothing useful happens.'); selItem = null; renderInv(); updateSentence(); return; }
+    if (it.wear) {
+      if (S.wearing.includes(id)) { say('Nigel is already wearing it.'); return; }
+      S.wearing.push(id); award('wear_' + id, 5); renderInv();
+      say(id === 'jacket' ? 'Nigel slips on the dinner jacket and clips on the bow tie. Lord Ashcombe has arrived.' : 'Nigel screws in the monocle. It falls out. He screws it in again. It stays. Magnificent.');
+      return;
+    }
+    selItem = selItem === id ? null : id; renderInv(); updateSentence();
+    if (selItem) say('Use the ' + it.name.toLowerCase() + ' with what? Tap something in the picture.');
+  }
+}
+const SHORT = { bedsit: 'Home', street: 'Little Bramford', charity: 'Charity shop', pub: 'Pub', bridge: 'Bramford Bridge', gates: 'Hall gates', lobby: 'Entrance Hall', dining: 'Dining Room' };
+// every way out gets a big, clearly labelled button in the bottom corner
+function exitButtons() {
+  const out = [];
+  for (const s of SC[S.scene].spots) {
+    if (!s.exit || (s.show && !s.show())) continue;
+    const left = s.r[0] <= 20, right = s.r[0] + s.r[2] >= 300;
+    if (!left && !right) continue;
+    const label = left ? '◀ ' + SHORT[s.exit] : SHORT[s.exit] + ' ▶';
+    g.font = 'bold 9px "Trebuchet MS", Arial, sans-serif';
+    const w = Math.ceil(g.measureText(label).width) + 12;
+    out.push({ ...s, id: s.id + '_btn', btn: true, label, side: left ? 'l' : 'r', r: left ? [2, 158, w, 18] : [318 - w, 158, w, 18] });
+  }
+  return out;
+}
+function drawExitButtons() {
+  for (const b of exitButtons()) {
+    const [x, y, w, h] = b.r;
+    g.fillStyle = 'rgba(10,8,30,.78)'; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 7) : g.rect(x, y, w, h); g.fill();
+    g.strokeStyle = '#ffd860'; g.lineWidth = 1; g.stroke();
+    T(b.label, x + w / 2, y + 12.5, '#ffd860', 9);
+  }
+  // the Hall door, once the gates are open
+  if (S.scene === 'gates' && S.f.gates) { const p = 0.6 + 0.4 * Math.sin(t * 4); g.globalAlpha = p; T('▲ GO IN', 225, 78, '#ffd860', 9, 'rgba(0,0,0,.8)'); g.globalAlpha = 1; }
+}
+function spotsHere() { return SC[S.scene].spots.filter(s => !s.show || s.show()).concat(exitButtons()); }
+function spotAt(x, y) { let best = null, area = 1e9; for (const s of spotsHere()) { const r = s.r, pad = s.btn ? 6 : 3; if (x >= r[0] - pad && x <= r[0] + r[2] + pad && y >= r[1] - pad && y <= r[1] + r[3] + pad) { if (s.btn) return s; if (r[2] * r[3] < area) { best = s; area = r[2] * r[3]; } } } return best; }
+cv.addEventListener('click', e => {
+  audio();
+  if (busy) return;
+  const rc = cv.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * 320, y = (e.clientY - rc.top) / rc.height * 180;
+  const sp = spotAt(x, y);
+  const sc = SC[S.scene];
+  if (!sp) {
+    // tapping the far edge of the floor heads through that side's exit
+    const edge = x < 16 ? 'l' : x > 304 ? 'r' : null;
+    const ex = edge && exitButtons().find(b => b.side === edge);
+    if (ex) { updateSentence(ex.name); return walkTo(ex.x, () => goScene(ex.exit, ex.ex)); }
+    walkTo(Math.max(sc.min, Math.min(sc.max, x)), null); updateSentence(); return;
+  }
+  updateSentence(sp.name);
+  if (sp.btn) return walkTo(sp.x, () => act(sp));
+  walkTo(sp.x, () => act(sp));
+});
+function act(sp) {
+  const v = verb;
+  if (sp.btn) { selItem = null; renderInv(); return goScene(sp.exit, sp.ex); }
+  if (v === 'walk' || (sp.exit && v !== 'look')) {
+    if (sp.exit) { if (sp.id === 'in' && !S.f.gates) return say('The gates are locked.'); return goScene(sp.exit, sp.ex); }
+    if (sp.id === 'gate' && S.f.gates) return goScene('lobby', 30);
+    return;
+  }
+  if (v === 'look') { const l = sp.look; if (!l) return say(sp.exit ? 'The way to ' + SC[sp.exit].name + '.' : 'Nothing special.'); return typeof l === 'function' ? l() : say(l); }
+  if (v === 'take') { const tk = sp.take; if (!tk) return say(['Nigel can\'t take that.', 'That\'s not his to take. Probably.', 'It won\'t fit in his pockets.'][Math.floor(Math.random() * 3)]); return typeof tk === 'function' ? tk() : say(tk); }
+  if (v === 'talk') { const tl = sp.talk; if (!tl) return say('Nigel says hello to the ' + sp.name + '. The ' + sp.name + ' says nothing back.'); return typeof tl === 'function' ? tl() : say(tl); }
+  if (v === 'use') {
+    const u = sp.use || {};
+    if (selItem) { const fn = u[selItem] || u.any; if (fn) { const it = selItem; selItem = null; renderInv(); updateSentence(); return fn(it); } const it = selItem; selItem = null; renderInv(); updateSentence(); return say('Nigel tries the ' + ITEMS[it].name.toLowerCase() + ' on the ' + sp.name + '. That doesn\'t work.'); }
+    if (u.any) return u.any();
+    return say('Use it how? Pick something from your pockets first, then tap the ' + sp.name + '.');
+  }
+}
+function walkTo(x, then) { walking = { x, then }; }
+function goScene(id, x) { music(id); S.scene = id; S.x = x; walking = null; fadeT = 0.35; say(SC[id].name + '.'); updateTop(); }
+
+// ================= Loop =================
+let last = performance.now(), fadeT = 0;
+function frame(now) {
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; t += dt;
+  if (walking) {
+    const d = walking.x - S.x, step = 70 * dt;
+    if (Math.abs(d) <= step) { S.x = walking.x; const w = walking; walking = null; if (w.then) w.then(); }
+    else { S.x += Math.sign(d) * step; S.face = Math.sign(d); }
+  }
+  const sc = SC[S.scene];
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  sc.draw();
+  person(S.x, sc.floor, nigelLook());
+  drawExitButtons();
+  R(0, 0, 320, 11, 'rgba(0,0,0,.45)'); T(sc.name, 160, 8, '#ffd860', 10);
+  if (fadeT > 0) { fadeT -= dt; R(0, 0, 320, 180, 'rgba(0,0,0,' + Math.max(0, fadeT / 0.35) + ')'); }
+  if (!document.getElementById('end').classList.contains('hidden')) drawEndScene();
+  requestAnimationFrame(frame);
+}
+
+// ================= Hints =================
+const HINTS = [
+  [() => !S.f.piggy, 'Nigel will need some money. Is there anything pink and full of coins in the bedsit?', 'Tap TAKE, then tap the piggy bank on the bedside table.'],
+  [() => !S.f.umbrellaTaken, 'Something by the door could come in handy later, for reaching things.', 'Tap TAKE, then tap the umbrella by the door.'],
+  [() => !S.f.gnomeTaken, 'The charity shop is short of donations. Is there anything in the bedsit Nigel wouldn\'t miss?', 'Tap TAKE, then tap Gerald the gnome, the little chap in the red hat standing on the floor to the left of the bed.'],
+  [() => !S.f.jacketGot, 'A lord needs proper clothes. The charity shop on the high street has just the thing, but Mavis wants a swap.', 'Go to the charity shop. Tap USE, tap the gnome in your pockets, then tap Mavis.'],
+  [() => !S.wearing.includes('jacket'), 'Nigel has a dinner jacket, but he\'s still in his bus anorak.', 'Tap USE, then tap the dinner jacket in your pockets to put it on.'],
+  [() => !S.f.pint, 'Old Arthur in the pub used to be a butler, and he looks very thirsty.', 'Go to The Admiral Ashcombe pub. Tap USE, tap the coins, then tap Barry to buy a pint.'],
+  [() => !S.f.clive, 'Every lord needs a butler. Who has a pint coming his way?', 'In the pub, tap USE, tap the pint, then tap Arthur.'],
+  [() => !S.f.matches, 'Dinner by candlelight needs a light. Look along the bar in the pub.', 'In the pub, tap TAKE, then tap the red book of matches at the left-hand end of the bar.'],
+  [() => !S.f.keysTaken, 'The Hall gates are locked. The caretaker is asleep, and his keys are just out of reach. Something with a hook would do it.', 'At the gates, tap USE, tap the umbrella in your pockets, then tap the open window of the little gatehouse on the left.'],
+  [() => !S.f.gates, 'You have the caretaker\'s keys. What needs unlocking?', 'Tap USE, tap the keys, then tap the iron gates.'],
+  [() => !S.f.ropes || !S.f.sign, 'The Entrance Hall looks like a museum. A real lord\'s home wouldn\'t have visitor ropes and signs.', 'In the Entrance Hall, tap TAKE and tap the red ropes, then TAKE the gift shop sign.'],
+  [() => !S.f.scones, 'Penelope will want something to eat. Is there a tea room nearby?', 'In the dining room, tap TAKE, then tap the scones in the tea room hatch.'],
+  [() => !S.f.table, 'You have the food. Where should it go?', 'In the dining room, tap USE, tap the scones, then tap the table.'],
+  [() => !S.f.candles, 'The dining room needs a bit of romance. Those candles aren\'t lit.', 'Tap USE, tap the matches, then tap the candlesticks.'],
+  [() => !S.f.monocle, 'Everything is ready! For bonus points, Nigel could look even more distinguished than his "ancestor". Try the charity shop\'s bargain bin.', 'In the charity shop, tap TAKE, then tap the bargain bin to buy the monocle for 40p.'],
+  [() => !S.wearing.includes('monocle'), 'You bought a monocle. It does no good in your pocket.', 'Tap USE, then tap the monocle in your pockets to wear it.'],
+  [() => true, 'Everything is ready. Time to announce dinner!', 'In the dining room, tap USE, then tap the big brass dinner gong.']
+];
+let lastHint = -1, hintLevel = 0;
+document.getElementById('hintBtn').onclick = () => {
+  audio();
+  const i = HINTS.findIndex(h => h[0]());
+  if (i === lastHint) hintLevel = Math.min(1, hintLevel + 1); else { lastHint = i; hintLevel = 0; }
+  say(HINTS[i][1 + hintLevel] + (hintLevel === 0 ? ' <span style="color:#8a80b0">(Tap Hint again for the answer.)</span>' : ''), '💡 Hint');
+};
+
+// ================= Start =================
+function begin(load) {
+  S = freshState();
+  if (load) { try { const s = JSON.parse(localStorage.getItem('lordnight-sample.save')); if (s && s.scene) S = Object.assign(freshState(), s); } catch (e) {} }
+  verb = 'walk'; selItem = null; walking = null;
+  document.querySelectorAll('.verb').forEach(x => x.classList.toggle('on', x.dataset.v === 'walk'));
+  document.getElementById('title').classList.add('hidden'); document.getElementById('end').classList.add('hidden');
+  renderInv(); updateTop(); updateSentence();
+  music(S.scene);
+  say(load ? 'Back to it. The clock is ticking…' : 'Six o\'clock on Christmas Eve. Penelope arrives at Mallowby Hall at eight. Nigel looks around his bedsit and gulps. Tap a word below, then tap something in the picture. To go somewhere else, tap the gold buttons in the bottom corners.');
+}
+document.getElementById('startBtn').onclick = () => { audio(); begin(false); };
+document.getElementById('contBtn').onclick = () => { audio(); begin(true); };
+document.getElementById('againBtn').onclick = () => { audio(); begin(false); };
+document.getElementById('musBtn').onclick = () => { musicOn = !musicOn; try { localStorage.setItem('lordnight-sample.music', musicOn ? 'on' : 'off'); } catch (e) {} updateMusBtn(); if (musicOn) { musicNow = null; music(S.scene); } else stopMusic(); };
+updateMusBtn();
+document.getElementById('newBtn').onclick = () => { stopMusic(); document.getElementById('title').classList.remove('hidden'); };
+try { if (localStorage.getItem('lordnight-sample.save')) document.getElementById('contBtn').classList.remove('hidden'); } catch (e) {}
+requestAnimationFrame(frame);
+
+})();
+</script>
+<div id="sybVer" style="position:fixed;left:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:9999;font:9px 'Press Start 2P',monospace;color:#ffd23b;background:rgba(0,0,0,.55);border:1px solid #666;border-radius:6px;padding:4px 6px;pointer-events:none;letter-spacing:1px">V1</div><a href="../" id="homeLink" style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;background:rgba(15,20,40,.85);color:#f4c95d;border:1px solid #f4c95d;border-radius:999px;padding:6px 12px;font:600 13px/1 Verdana,Arial,sans-serif;text-decoration:none;box-shadow:0 2px 8px #0008">🏠 All games</a>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{});}</script>
+</body>
+</html>

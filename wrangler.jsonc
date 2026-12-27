@@ -1,0 +1,9 @@
+{
+  // Sybursoft personalised greeting games samples site: https://video-game-greeting.sybursoft.com
+  // "name" must match the Worker's name in Cloudflare.
+  "name": "video-game-greetings",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public" }
+}

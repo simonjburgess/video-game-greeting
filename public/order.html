@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order form · Sybursoft personalised games</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<style>
+  :root{
+    --navy:#1b2a4a; --red:#c8323c; --gold:#f2b632; --cream:#fbf7ef;
+    --ink:#1f2430; --muted:#5f6778; --line:#d9dce3; --ok:#2e7d4f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:22px 18px 26px;text-align:center}
+  header .brand{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+  header h1{margin:6px 0 6px;font-size:26px;line-height:1.2}
+  header p{margin:0 auto;max-width:520px;color:#dfe5f2;font-size:16px}
+  main{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+  .intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:16px}
+  .intro b{color:var(--navy)}
+  section.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+  section.card h2{margin:0 0 4px;font-size:20px;color:var(--navy);display:flex;gap:10px;align-items:center}
+  section.card h2 .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--red);color:#fff;
+    font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+  .note{color:var(--muted);font-size:15px;margin:0 0 12px}
+  .warn{color:var(--red);font-weight:600;font-size:15px;margin:10px 0 0}
+  label{display:block;font-weight:600;margin:14px 0 5px;font-size:16px}
+  label .opt{font-weight:400;color:var(--muted);font-size:14px}
+  label .req{color:var(--red)}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:1px}
+  select{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=text],input[type=email],input[type=date],textarea{
+    width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:92px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,42,74,.15)}
+  .invalid{border-color:var(--red)!important;background:#fff6f6!important}
+  .group{border:1.5px dashed var(--line);border-radius:12px;padding:4px 12px 12px;margin:12px 0;position:relative}
+  .group h3{margin:10px 0 0;font-size:17px;color:var(--navy)}
+  .remove{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--red);
+    font:inherit;font-size:15px;padding:6px;cursor:pointer}
+  .addbtn{display:block;width:100%;padding:13px;border-radius:10px;border:2px solid var(--navy);
+    background:#fff;color:var(--navy);font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px}
+  .addbtn[disabled]{opacity:.4}
+  .choice{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);
+    border-radius:10px;margin:8px 0;font-weight:500;cursor:pointer}
+  .choice input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+  .choice.sel{border-color:var(--navy);background:#f3f5fa}
+  .submit{display:block;width:100%;padding:17px;border:none;border-radius:12px;background:var(--red);
+    color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer;margin-top:8px}
+  .submit[disabled]{opacity:.6}
+  .saved{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+  .errorbox{display:none;background:#fff2f2;border:1.5px solid var(--red);border-radius:12px;padding:14px;margin-top:14px}
+  .errorbox button{margin-top:10px}
+  .done{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 18px}
+  .done .tick{font-size:54px;line-height:1}
+  .done h2{color:var(--navy);margin:10px 0 6px}
+  .botcheck{display:none}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 14px 30px}
+  footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">SYBURSOFT</div>
+  <h1>Your game order form</h1>
+  <p>Tell us about the people, places and jokes, and we'll turn them into a funny little video game.</p>
+</header>
+
+<main>
+<div id="formWrap">
+  <div class="intro">
+    Takes about <b>10–15 minutes</b>. Fill in as much or as little as you like. The more you tell us, the funnier the game.
+    Your answers are <b>saved on this phone as you go</b>, so you can stop and come back later.
+    Boxes marked <span style="color:var(--red)">*</span> are needed.
+    <br><br>💡 <b>The more detail you give, the funnier and more true to life the game will be.</b> Not sure what to write? <a href="example.html" style="color:var(--red);font-weight:700">See an example order and the game we made from it →</a>
+  </div>
+
+<form id="orderForm" novalidate>
+  <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+
+  <section class="card">
+    <h2><span class="n">1</span>Your order</h2>
+    <label for="order_no">Etsy order number <span class="req">*</span>
+      <span class="hint">In your Etsy purchase email or under Purchases in the Etsy app, e.g. 3456789012</span></label>
+    <input type="text" id="order_no" name="Etsy order number" inputmode="numeric" required>
+    <label for="buyer_name">Your name <span class="req">*</span></label>
+    <input type="text" id="buyer_name" name="Your name" autocomplete="name" required>
+    <label for="buyer_email">Your email <span class="opt">(optional)</span>
+      <span class="hint">Only if you'd like us to email you as well as message you on Etsy</span></label>
+    <input type="email" id="buyer_email" name="Your email" autocomplete="email">
+    <label for="needed_by">When do you need the game by? <span class="opt">(optional)</span></label>
+    <input type="text" id="needed_by" name="Needed by" placeholder="e.g. 23 December">
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>The gift</h2>
+    <label for="g_for">Who is the game for? <span class="req">*</span>
+      <span class="hint">e.g. "Mum and Dad", "Uncle Dave", "the Smith family"</span></label>
+    <input type="text" id="g_for" name="Game is for" required>
+    <label for="g_occasion">What's the occasion? <span class="req">*</span></label>
+    <select id="g_occasion" name="Occasion" required><option value="">Choose one…</option><optgroup label="Celebrations"><option>Christmas</option><option>Birthday</option><option>Milestone birthday (18th, 21st, 30th, 40th, 50th…)</option><option>Anniversary</option><option>Congratulations</option><option>Graduation or exam results</option><option>Good luck (driving test, exams, new school…)</option><option>Moving house / new home</option><option>Going travelling / bon voyage</option><option>New Year</option></optgroup><optgroup label="Love"><option>Valentine's Day</option><option>Will you go out with me?</option><option>Proposal: will you marry me?</option><option>Engagement</option><option>Wedding, hen or stag do</option></optgroup><optgroup label="Family"><option>New baby</option><option>Baby news: we're expecting!</option><option>Mother's Day</option><option>Father's Day</option><option>Grandparents' Day</option></optgroup><optgroup label="Work"><option>Retirement</option><option>Leaving do / new job</option><option>Promotion or work celebration</option><option>Thank you to a team or colleague</option><option>Office Christmas party</option></optgroup><optgroup label="Friends"><option>Just good friends / thinking of you</option><option>Thank you</option><option>Sorry!</option><option>Get well soon</option></optgroup><optgroup label="Festivals"><option>Easter</option><option>Halloween</option><option>Eid</option><option>Diwali</option><option>Hanukkah</option><option>Chinese New Year</option></optgroup><option>Something else</option></select>
+    <div id="occOtherWrap" style="display:none">
+      <label for="g_occasion_other">What's the occasion? <span class="req">*</span></label>
+      <input type="text" id="g_occasion_other" name="Occasion (other)">
+    </div>
+    <div id="questionWrap" style="display:none">
+      <label for="g_question">The big question, word for word <span class="opt">(optional)</span>
+        <span class="hint">The game ends by asking it, e.g. "Sophie, will you marry me?" Tell us if it's a secret and who'll be there when they play.</span></label>
+      <textarea id="g_question" name="The big question"></textarea>
+    </div>
+    <label for="g_occasion_more">Anything about the occasion we should know? <span class="opt">(optional)</span>
+      <span class="hint">e.g. "her 40th", "retiring after 32 years at the council", "proposing on the beach on Saturday"</span></label>
+    <input type="text" id="g_occasion_more" name="Occasion details">
+    <label for="g_from">Who is it from? <span class="req">*</span>
+      <span class="hint">As you'd like it on the card, e.g. "Love from Sarah, Tom and the kids"</span></label>
+    <input type="text" id="g_from" name="From" required>
+    <label for="g_message">Your message for the card at the end <span class="opt">(optional)</span></label>
+    <textarea id="g_message" name="Card message"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>Where is the story set?</h2>
+    <p class="note">So the jokes, the weather and the way people talk feel right. A Christmas in Australia is hot and sunny!</p>
+    <label for="w_town">Town or area <span class="req">*</span>
+      <span class="hint">e.g. "New York", "London", "Glasgow", "Bondi, Sydney", "a village in Cornwall"</span></label>
+    <input type="text" id="w_town" name="Town or area" required>
+    <label for="w_country">Country <span class="req">*</span></label>
+    <select id="w_country" name="Country" required><option value="">Choose one…</option><option>England</option><option>Scotland</option><option>Wales</option><option>Northern Ireland</option><option>Ireland</option><option>Australia</option><option>New Zealand</option><option>USA</option><option>Canada</option><option>South Africa</option><option>France</option><option>Spain</option><option>Germany</option><option>Netherlands</option><option>India</option><option>Somewhere else</option></select>
+    <div id="countryOtherWrap" style="display:none">
+      <label for="w_country_other">Which country? <span class="req">*</span></label>
+      <input type="text" id="w_country_other" name="Country (other)">
+    </div>
+    <label for="w_words">Local words, sayings or accents <span class="opt">(optional)</span>
+      <span class="hint">e.g. "they call rugby league 'footy'", "Dad has a strong Geordie accent", "says 'wee' and 'aye' a lot"</span></label>
+    <textarea id="w_words" name="Local words"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span>The star</h2>
+    <p class="note">The main character, the one the player controls. Usually the person the game is for.</p>
+    <label for="s_name">Name in the game <span class="req">*</span>
+      <span class="hint">What everyone calls them: "Dad", "Big Steve", "Nanny Pat"</span></label>
+    <input type="text" id="s_name" name="Star: name" required>
+    <label for="s_age">Is the star a child, a teenager or an adult? <span class="req">*</span>
+      <span class="hint">So we keep the jokes right for their age</span></label>
+    <select id="s_age" name="Star: age group" required><option value="">Choose one…</option><option>Child (under 13)</option><option>Teenager (13–17)</option><option>Adult</option><option>Older adult (60+)</option></select>
+    <label for="s_look">What do they look like? <span class="opt">(optional)</span>
+      <span class="hint">Hair, beard, glasses, height, the clothes they're always in</span></label>
+    <textarea id="s_look" name="Star: looks"></textarea>
+    <label for="s_like">What are they like? <span class="opt">(optional)</span>
+      <span class="hint">Habits, hobbies, catchphrases, the things they always say or do</span></label>
+    <textarea id="s_like" name="Star: personality"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">5</span>A sidekick <span class="opt" style="font-size:14px;font-weight:400;color:var(--muted)">(optional)</span></h2>
+    <p class="note">Someone (or a pet!) who helps the star along the way.</p>
+    <label for="k_name">Name</label>
+    <input type="text" id="k_name" name="Sidekick: name">
+    <label for="k_who">Who or what are they? <span class="hint">e.g. "his wife", "the dog, a scruffy terrier"</span></label>
+    <input type="text" id="k_who" name="Sidekick: who">
+    <label for="k_like">Looks and quirks</label>
+    <textarea id="k_like" name="Sidekick: looks and quirks"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">6</span>The rest of the cast</h2>
+    <p class="note">Family, friends, neighbours and pets who pop up in the game. Up to 8.</p>
+    <div id="castList"></div>
+    <button type="button" class="addbtn" id="addCast">+ Add a person or pet</button>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">7</span>The places</h2>
+    <p class="note">Your game has <b>up to 4 scenes</b>. Pick the places that matter most to them: their house, the local pub, the town centre, a holiday spot… If you list more than 4, we'll pick the ones that work best.</p>
+    <div id="placeList"></div>
+    <button type="button" class="addbtn" id="addPlace">+ Add a place</button>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">8</span>In-jokes and funny stories</h2>
+    <p class="note">The best bit! Running jokes, family legends, embarrassing (but kind) moments, things they're famous for.</p>
+    <label for="jokes">Your in-jokes <span class="opt">(optional)</span></label>
+    <textarea id="jokes" name="In-jokes" style="min-height:130px"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">9</span>The story</h2>
+    <p class="note">We build the story around your occasion. Pick <b>Christmas</b> and expect Santa and his reindeer to turn up; a <b>birthday</b> might bring a cake disaster or a surprise party; a <b>retirement</b> might be a last chaotic day at work. If there's anything you'd like <b>included</b>, or <b>kept out</b> (no Santa, please!), just tell us below.</p>
+    <label class="choice" id="ch_surprise"><input type="radio" name="Story choice" value="Surprise us: you make up the story" checked>
+      <span><b>Surprise us</b><br><span class="hint">Leave it to us and we'll dream up a story to fit your characters</span></span></label>
+    <label class="choice" id="ch_own"><input type="radio" name="Story choice" value="I have a story in mind">
+      <span><b>I have a story in mind</b><br><span class="hint">Tell us what you'd like to happen</span></span></label>
+    <div id="ownStory" style="display:none">
+      <label for="story">Your story idea</label>
+      <textarea id="story" name="Story idea" style="min-height:120px"></textarea>
+    </div>
+    <label for="must">Anything that MUST happen? <span class="opt">(optional)</span>
+      <span class="hint">e.g. "Grandad has to save the day", "the dog must be the hero"</span></label>
+    <textarea id="must" name="Must happen"></textarea>
+    <p class="warn">Want something bigger, with more than 4 scenes, more characters or extra puzzles? Please message us on Etsy and we'll give you a price.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">10</span>Things to leave out</h2>
+    <p class="note">Anything we should <b>not</b> mention: sore points, touchy subjects, people who shouldn't appear. We'll stick to this.</p>
+    <p class="note">💡 <b>Be as honest as you like when you describe people earlier on.</b> It helps us draw them and get them right. For example, you might describe Auntie Pat as "big and round, with a booming laugh". If she wouldn't want that said in the game, just tell us here, e.g. "Don't mention Pat's size". We'll use it only as background and never make it a joke.</p>
+    <label for="leave_out">Please leave out… <span class="opt">(optional)</span>
+      <span class="hint">e.g. "Don't mention Pat's size", "No jokes about Dad's hair", "Leave out his ex"</span></label>
+    <textarea id="leave_out" name="Leave out"></textarea>
+    <label for="humour">How cheeky can the jokes be? <span class="req">*</span></label>
+    <select id="humour" name="How cheeky" required><option value="">Choose one…</option><option>Gentle: nice and friendly</option><option>Cheeky: some good-natured teasing</option><option>Roast them! (still kind, nothing rude)</option></select>
+    <label for="anything">Anything else we should know? <span class="opt">(optional)</span></label>
+    <textarea id="anything" name="Anything else"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">11</span>Nearly done</h2>
+    <label class="choice" id="ch_consent"><input type="checkbox" id="consent" name="Consent" value="Yes">
+      <span>I'm happy for the names and details above to be used to make this game, and I'm sure the people in it won't mind. <span class="req">*</span></span></label>
+    <button type="submit" class="submit" id="sendBtn">Send my order</button>
+    <div class="saved" id="savedNote">&nbsp;</div>
+    <div class="errorbox" id="errorBox">
+      <b>Sorry, that didn't send.</b> Please check your signal and try again. If it still won't go,
+      tap below to copy your answers, then paste them into an Etsy message to us.
+      <button type="button" class="addbtn" id="copyBtn">Copy my answers</button>
+    </div>
+  </section>
+</form>
+</div>
+
+<div class="done" id="doneBox">
+  <div class="tick">🎉</div>
+  <h2>Thank you, we've got it!</h2>
+  <p>Your order is on its way to us. We'll start building your game and send you the link by Etsy message when it's ready.</p>
+  <p class="note">Thought of something else? Just send us an Etsy message.</p>
+</div>
+</main>
+
+<footer>Made by Sybursoft · <a href="/">See our sample games</a><br>Everything you tell us is used only to make your game.</footer>
+
+<script>
+(function(){
+  // ====== SETTINGS ======
+  // Web3Forms access key (web3forms.com) - sends orders to Si by email.
+  var ACCESS_KEY = "fad64519-929d-4fb5-9ad5-71d2d578f48a";
+  var MAX_CAST = 8, MAX_PLACES = 4, STORE = "sybursoft-order-draft-v1";
+  // ======================
+
+  var form = document.getElementById('orderForm');
+  var castList = document.getElementById('castList');
+  var placeList = document.getElementById('placeList');
+  var addCast = document.getElementById('addCast');
+  var addPlace = document.getElementById('addPlace');
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function castBlock(d){
+    d=d||{};
+    var g=document.createElement('div'); g.className='group cast';
+    g.innerHTML='<h3></h3><button type="button" class="remove">Remove</button>'+
+      '<label>Name</label><input type="text" data-k="name" value="'+esc(d.name||'')+'">'+
+      '<label>Who are they? <span class="hint">e.g. "his sister", "next-door neighbour", "the cat"</span></label>'+
+      '<input type="text" data-k="who" value="'+esc(d.who||'')+'">'+
+      '<label>Looks and quirks <span class="hint">What they look like, what they always say or do</span></label>'+
+      '<textarea data-k="quirks">'+esc(d.quirks||'')+'</textarea>';
+    return g;
+  }
+  function placeBlock(d){
+    d=d||{};
+    var g=document.createElement('div'); g.className='group place';
+    g.innerHTML='<h3></h3><button type="button" class="remove">Remove</button>'+
+      '<label>Place <span class="hint">e.g. "Their kitchen", "The Red Lion pub, London"</span></label>'+
+      '<input type="text" data-k="name" value="'+esc(d.name||'')+'">'+
+      '<label>What\'s it like? Anything that happens there?</label>'+
+      '<textarea data-k="about">'+esc(d.about||'')+'</textarea>';
+    return g;
+  }
+  function renumber(){
+    var c=castList.querySelectorAll('.cast'), p=placeList.querySelectorAll('.place');
+    c.forEach(function(g,i){g.querySelector('h3').textContent='Person or pet '+(i+1);});
+    p.forEach(function(g,i){g.querySelector('h3').textContent='Place '+(i+1);});
+    addCast.disabled=c.length>=MAX_CAST; addPlace.disabled=p.length>=MAX_PLACES;
+    addCast.textContent=c.length>=MAX_CAST?'That\'s the maximum of 8':'+ Add a person or pet';
+    addPlace.textContent=p.length>=MAX_PLACES?'That\'s the maximum of 4':'+ Add a place';
+    c.forEach(function(g){g.querySelector('.remove').style.display=c.length>1?'':'none';});
+    p.forEach(function(g){g.querySelector('.remove').style.display=p.length>1?'':'none';});
+  }
+  function addTo(list,block,focus){
+    list.appendChild(block); renumber();
+    block.querySelector('.remove').onclick=function(){block.remove();renumber();save();};
+    if(focus) block.querySelector('input').focus();
+  }
+  addCast.onclick=function(){addTo(castList,castBlock(),true);save();};
+  addPlace.onclick=function(){addTo(placeList,placeBlock(),true);save();};
+
+  // story choice + highlighted choices
+  function refreshChoices(){
+    document.querySelectorAll('.choice').forEach(function(l){l.classList.toggle('sel',l.querySelector('input').checked);});
+    document.getElementById('ownStory').style.display=
+      document.querySelector('#ch_own input').checked?'':'none';
+  }
+  form.addEventListener('change',refreshChoices);
+  var LOVEQ=["Will you go out with me?","Proposal: will you marry me?","Valentine's Day"];
+  function refreshExtras(){
+    var o=document.getElementById('g_occasion').value, c=document.getElementById('w_country').value;
+    var oo=document.getElementById('g_occasion_other'), co=document.getElementById('w_country_other');
+    document.getElementById('occOtherWrap').style.display=o==='Something else'?'':'none'; oo.required=(o==='Something else');
+    document.getElementById('questionWrap').style.display=LOVEQ.indexOf(o)>=0?'':'none';
+    document.getElementById('countryOtherWrap').style.display=c==='Somewhere else'?'':'none'; co.required=(c==='Somewhere else');
+  }
+  form.addEventListener('change',refreshExtras);
+
+  // ---- draft saving (on this device only) ----
+  function collect(){
+    var d={fields:{},cast:[],places:[]};
+    form.querySelectorAll('input[id],textarea[id],select[id]').forEach(function(el){
+      d.fields[el.id]= el.type==='checkbox'?el.checked:el.value;});
+    d.story=(form.querySelector('input[name="Story choice"]:checked')||{}).value;
+    castList.querySelectorAll('.cast').forEach(function(g){var o={};g.querySelectorAll('[data-k]').forEach(function(e){o[e.dataset.k]=e.value;});d.cast.push(o);});
+    placeList.querySelectorAll('.place').forEach(function(g){var o={};g.querySelectorAll('[data-k]').forEach(function(e){o[e.dataset.k]=e.value;});d.places.push(o);});
+    return d;
+  }
+  var t;
+  function save(){
+    clearTimeout(t);
+    t=setTimeout(function(){
+      try{localStorage.setItem(STORE,JSON.stringify(collect()));
+        document.getElementById('savedNote').textContent='✓ Your answers are saved on this phone';}catch(e){}
+    },400);
+  }
+  form.addEventListener('input',save); form.addEventListener('change',save);
+
+  var draft=null;
+  try{draft=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
+  if(draft){
+    Object.keys(draft.fields||{}).forEach(function(id){var el=document.getElementById(id);if(!el)return;
+      if(el.type==='checkbox')el.checked=!!draft.fields[id]; else el.value=draft.fields[id];});
+    if(draft.story) form.querySelectorAll('input[name="Story choice"]').forEach(function(r){r.checked=(r.value===draft.story);});
+  }
+  ((draft&&draft.cast&&draft.cast.length)?draft.cast:[{}]).slice(0,MAX_CAST).forEach(function(c){addTo(castList,castBlock(c));});
+  ((draft&&draft.places&&draft.places.length)?draft.places:[{}]).slice(0,MAX_PLACES).forEach(function(p){addTo(placeList,placeBlock(p));});
+  refreshChoices(); refreshExtras();
+
+  // ---- build a tidy, readable order for the email ----
+  function line(label,val){val=(val||'').trim();return val?label+': '+val+'\n':'';}
+  function v(id){return document.getElementById(id).value;}
+  function buildText(){
+    var d=collect(), s='';
+    s+='=== YOUR ORDER ===\n'+line('Etsy order number',v('order_no'))+line('Buyer',v('buyer_name'))+line('Email',v('buyer_email'))+line('Needed by',v('needed_by'));
+    var occ=v('g_occasion')==='Something else'?v('g_occasion_other'):v('g_occasion');
+    var ctry=v('w_country')==='Somewhere else'?v('w_country_other'):v('w_country');
+    s+='\n=== THE GIFT ===\n'+line('For',v('g_for'))+line('Occasion',occ)+line('Occasion details',v('g_occasion_more'))+line('The big question',document.getElementById('questionWrap').style.display===''?v('g_question'):'')+line('From',v('g_from'))+line('Card message',v('g_message'));
+    s+='\n=== WHERE IT IS SET ===\n'+line('Town or area',v('w_town'))+line('Country',ctry)+line('Local words',v('w_words'));
+    s+='\n=== THE STAR ===\n'+line('Name',v('s_name'))+line('Age group',v('s_age'))+line('Looks',v('s_look'))+line('Personality',v('s_like'));
+    var k=line('Name',v('k_name'))+line('Who',v('k_who'))+line('Looks and quirks',v('k_like'));
+    s+='\n=== SIDEKICK ===\n'+(k||'(none)\n');
+    s+='\n=== CAST ===\n'; var n=0;
+    d.cast.forEach(function(c){var b=line('Who',c.who)+line('Looks and quirks',c.quirks);
+      if((c.name||'').trim()||b){n++;s+=(n)+'. '+((c.name||'').trim()||'(no name)')+'\n'+b.replace(/^/gm,'   ').replace(/   $/,'');}});
+    if(!n)s+='(none)\n';
+    s+='\n=== PLACES ===\n'; n=0;
+    d.places.forEach(function(p){var b=line('About',p.about);
+      if((p.name||'').trim()||b){n++;s+=(n)+'. '+((p.name||'').trim()||'(no name)')+'\n'+b.replace(/^/gm,'   ').replace(/   $/,'');}});
+    if(!n)s+='(none)\n';
+    s+='\n=== IN-JOKES ===\n'+((v('jokes').trim()||'(none)'))+'\n';
+    s+='\n=== STORY ===\n'+line('Choice',d.story)+line('Story idea',d.story==='I have a story in mind'?v('story'):'')+line('Must happen',v('must'));
+    s+='\n=== LEAVE OUT ===\n'+((v('leave_out').trim()||'(nothing)'))+'\n';
+    s+='\n=== HOW CHEEKY ===\n'+(v('humour')||'(not said)')+'\n';
+    s+='\n=== ANYTHING ELSE ===\n'+((v('anything').trim()||'(nothing)'))+'\n';
+    s+='\nConsent given: '+(document.getElementById('consent').checked?'Yes':'No')+'\n';
+    return s;
+  }
+
+  // ---- check + send ----
+  function check(){
+    var bad=[];
+    form.querySelectorAll('[required]').forEach(function(el){var ok=el.value.trim()!=='';el.classList.toggle('invalid',!ok);if(!ok)bad.push(el);});
+    var c=document.getElementById('consent'); var cl=document.getElementById('ch_consent');
+    cl.classList.toggle('invalid',!c.checked); if(!c.checked)bad.push(cl);
+    form.addEventListener('input',function(e){if(e.target.value&&e.target.value.trim())e.target.classList.remove('invalid');});
+    c.addEventListener('change',function(){if(c.checked)cl.classList.remove('invalid');});
+    if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){if(bad[0].focus)bad[0].focus({preventScroll:true});},350);
+      document.getElementById('savedNote').innerHTML='<span style="color:var(--red)">Please fill in the boxes marked in red</span>';}
+    return !bad.length;
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.querySelector('.botcheck').checked) return;
+    if(!check()) return;
+    var btn=document.getElementById('sendBtn'); btn.disabled=true; btn.textContent='Sending…';
+    document.getElementById('errorBox').style.display='none';
+    var payload={
+      access_key:ACCESS_KEY,
+      subject:'New game order – Etsy #'+v('order_no').trim()+' – '+v('g_for').trim(),
+      from_name:'Sybursoft order form',
+      'Etsy order number':v('order_no').trim(),
+      'Buyer':v('buyer_name').trim(),
+      'Game is for':v('g_for').trim(),
+      'Occasion':(v('g_occasion')==='Something else'?v('g_occasion_other'):v('g_occasion')),
+      'Where':v('w_town').trim()+', '+(v('w_country')==='Somewhere else'?v('w_country_other'):v('w_country')),
+      'Order':buildText()
+    };
+    if(v('buyer_email').trim()) payload.replyto=v('buyer_email').trim();
+    fetch('https://api.web3forms.com/submit',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.success,j:j};});})
+    .then(function(res){
+      if(!res.ok) throw new Error((res.j&&res.j.message)||'failed');
+      try{localStorage.removeItem(STORE);}catch(e){}
+      document.getElementById('formWrap').style.display='none';
+      document.getElementById('doneBox').style.display='block';
+      window.scrollTo(0,0);
+    })
+    .catch(function(){
+      btn.disabled=false; btn.textContent='Try again';
+      document.getElementById('errorBox').style.display='block';
+    });
+  });
+
+  document.getElementById('copyBtn').onclick=function(){
+    var txt=buildText(), b=this;
+    function done(){b.textContent='✓ Copied – now paste into an Etsy message';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);}else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+  };
+})();
+</script>
+</body>
+</html>

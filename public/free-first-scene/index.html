@@ -71,13 +71,13 @@
 </header>
 <main>
 <div id="formWrap">
-  <div class="intro"><b>Free, and there's nothing to buy.</b> It takes a few minutes. We'll build a real first scene starring them and send you the link in an Etsy message, usually within 2 working days.<br><br>It has a PREVIEW stamp, stays online for 7 days and ends on a cliffhanger. If you don't love it, there's nothing to pay.<br><br><b>This is just a taster.</b> If you order the full game, you'll fill in a much more detailed form, with more people, places, jokes and your own storyline. The full game can carry on from this scene or be a completely different story. It's up to you.<br><br>We can only make a few each week, so it's one per person.</div>
+  <div class="intro"><b>Free, and there's nothing to buy.</b> It takes a few minutes. We'll build a real first scene starring them and message you the link on Etsy or Facebook, usually within 2 working days.<br><br>It has a PREVIEW stamp, stays online for 7 days and ends on a cliffhanger. If you don't love it, there's nothing to pay.<br><br><b>This is just a taster.</b> If you order the full game, you'll fill in a much more detailed form, with more people, places, jokes and your own storyline. The full game can carry on from this scene or be a completely different story. It's up to you.<br><br>We can only make a few each week, so it's one per person.</div>
 <form id="f" novalidate>
   <input type="checkbox" name="botcheck" class="botcheck" id="bot" tabindex="-1" autocomplete="off">
   <section class="card">
     <h2><span class="n">1</span>You</h2>
-    <label for="etsy">Your name on Etsy <span class="req">*</span>
-      <span class="hint">So we can send your scene in an Etsy message. Please message us there too, so we can find you.</span></label>
+    <label for="etsy">Your name on Etsy or Facebook <span class="req">*</span>
+      <span class="hint">Tell us which one, e.g. "Facebook, Jo Smith". Please send us a quick message there too, so we can reply with your link.</span></label>
     <input type="text" id="etsy" maxlength="60" required autocomplete="off">
     </section>
 <section class="card">
@@ -122,17 +122,17 @@
     <p class="note">Your answers are emailed to us and used only to make your scene.</p>
     <button type="submit" class="submit" id="send">Send my details</button>
     <div class="saved" id="note" role="status">&nbsp;</div>
-    <div class="errorbox" id="err"><b>Sorry, that didn't send.</b> Please check your signal and try again. If it still won't go, copy your answers and paste them into an Etsy message to us.<button type="button" class="addbtn" id="copy">Copy my answers</button></div>
+    <div class="errorbox" id="err"><b>Sorry, that didn't send.</b> Please check your signal and try again. If it still won't go, copy your answers and paste them into a message to us on Etsy or Facebook.<button type="button" class="addbtn" id="copy">Copy my answers</button></div>
   </section>
 </form>
 </div>
-<div class="done" id="done"><div class="tick">🎬</div><h2>Got it, thank you!</h2><p>We'll start work on the first scene.</p><p>Remember, it's only a taster. If you order the full game, you can tell us far more and choose a completely different story if you like.</p><p><b>One last thing:</b> please send us a quick message on Etsy saying "I've sent my free scene form", so we know where to send your link.</p><p><a class="submit" style="text-decoration:none" href="https://etsy.me/4lzIJ0T">Go to our Etsy page</a></p></div>
+<div class="done" id="done"><div class="tick">🎬</div><h2>Got it, thank you!</h2><p>We'll start work on the first scene.</p><p>Remember, it's only a taster. If you order the full game, you can tell us far more and choose a completely different story if you like.</p><p><b>One last thing:</b> please send us a quick message on Etsy or Facebook saying "I've sent my free scene form", so we know where to send your link.</p><p><a class="submit" style="text-decoration:none" href="https://etsy.me/4lzIJ0T">Message us on Etsy</a></p><p><a class="submit" style="text-decoration:none;background:var(--navy)" href="https://www.facebook.com/profile.php?id=61597641391009">Message us on Facebook</a></p></div>
 </main>
 <footer>Sybursoft personalised games · <a href="../">Play our sample games</a></footer>
 <script>
 (function(){
   var KEY="fad64519-929d-4fb5-9ad5-71d2d578f48a",STORE="sybursoft-free-scene-v1",$=function(i){return document.getElementById(i)},f=$('f'),
-  Q=[['etsy','Etsy name'],['star','Star'],['age','Age group'],['occ','Occasion'],['look','Looks'],['p1','Character 1'],['p2','Character 2'],['place','Place'],['joke','Funniest thing / always says'],['leave','LEAVE OUT']],
+  Q=[['etsy','Etsy or Facebook name'],['star','Star'],['age','Age group'],['occ','Occasion'],['look','Looks'],['p1','Character 1'],['p2','Character 2'],['place','Place'],['joke','Funniest thing / always says'],['leave','LEAVE OUT']],
   v=function(i){return $(i).value.trim()},occ=function(){return v('occ')==='Something else'?(v('occ2')||'Something else'):v('occ')};
   function other(){var s=$('occ').value==='Something else';$('oo').style.display=s?'':'none';$('occ2').required=s}
   function text(){return 'FREE FIRST SCENE REQUEST\n\n'+Q.map(function(q){var x=q[0]==='occ'?occ():v(q[0]);return q[1]+': '+(x||'(nothing)')}).join('\n\n')+'\n\nConsent given: '+($('consent').checked?'Yes':'No')}
@@ -147,7 +147,7 @@
     var c=$('consent').checked;$('chc').classList.toggle('invalid',!c);if(!c)bad.push($('consent'));
     if(bad.length){$('note').innerHTML='<span style="color:var(--red)">Please fill in the boxes marked in red</span>';bad[0].scrollIntoView({block:'center'});bad[0].focus({preventScroll:true});return}
     var b=$('send');b.disabled=true;b.textContent='Sending…';$('err').style.display='none';
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:KEY,subject:'FREE FIRST SCENE – '+v('star')+' ('+occ()+') – Etsy: '+v('etsy'),from_name:'Sybursoft free scene form',Request:text()})})
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:KEY,subject:'FREE FIRST SCENE – '+v('star')+' ('+occ()+') – from '+v('etsy'),from_name:'Sybursoft free scene form',Request:text()})})
     .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw 0})})
     .then(function(){try{localStorage.removeItem(STORE)}catch(x){}$('formWrap').style.display='none';$('done').style.display='block';scrollTo(0,0)})
     .catch(function(){b.disabled=false;b.textContent='Try again';$('err').style.display='block'});

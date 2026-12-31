@@ -43,6 +43,7 @@
   .sec-title{text-align:center;font-size:clamp(28px,4vw,40px);margin-bottom:10px}
   .sec-sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 34px}
   .games{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:900px;margin:0 auto}
+  @media(min-width:721px){.games .card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}}
   .card{background:linear-gradient(180deg,#1f3156,#16243f);border:2px solid #34497a;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
   .card:hover{transform:translateY(-4px);border-color:var(--gold)}
   .card .pic{aspect-ratio:4/3;overflow:hidden;background:#000}
@@ -104,7 +105,7 @@
           <li>Real places they know</li>
           <li>Music, sound effects and hints</li>
           <li>Your own message at the end</li>
-          <li>Perfect for birthdays, anniversaries, proposals, thank yous, retirements and leaving dos, and Christmas too</li>
+          <li>Perfect for baby news and other big surprises, birthdays, anniversaries, proposals, thank yous, retirements and leaving dos, and Christmas too</li>
         </ul>
         <div class="btns" style="justify-content:flex-start">
           <a class="btn red etsy-link" id="etsyBtn" href="https://etsy.me/4lzIJ0T" target="_blank" rel="noopener">Order yours on Etsy</a>
@@ -118,6 +119,15 @@
       <h2 class="sec-title">Try a sample game</h2>
       <p class="sec-sub">Sample games we've made, with made-up names and places. Tap a character to talk, pick things up, solve the puzzles. Best with the sound on.</p>
       <div class="games">
+        <article class="card">
+          <div class="pic"><img src="img/nana-reveal.jpg" alt="Nana Sue and Grandad Ken get a big surprise from Emma and Josh"></div>
+          <div class="body">
+            <span class="tag">Big news · surprise reveal</span>
+            <h3>Nana Sue's Golden Puzzle</h3>
+            <p>A mystery parcel arrives from Nana Sue's daughter. Follow the clues, find three golden puzzle pieces, and play to the end for some very big news.</p>
+            <a class="btn red" href="nanas-golden-puzzle/">▶ Play</a>
+          </div>
+        </article>
         <article class="card">
           <div class="pic"><img src="img/maisie7.jpg" alt="Maisie and her friends at the zoo, with a giraffe, a monkey and a penguin"></div>
           <div class="body">

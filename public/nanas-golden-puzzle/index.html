@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b4c">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Nana Sue's Golden Puzzle · A Sybursoft Production</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f3b4c;color:#f4efe6;font-family:Verdana,Geneva,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;padding:6px 8px 16px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 2px 6px}
+#top b{color:#ffd166}
+#stage{width:100%;display:block;border-radius:10px;background:#000;touch-action:manipulation}
+.hot{cursor:pointer}
+.hot:active{opacity:.7}
+.lbl{font-size:9px;fill:#fff;stroke:#000;stroke-opacity:.75;stroke-width:3px;paint-order:stroke;pointer-events:none;font-weight:bold}
+.ring{animation:ring .5s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes ring{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.twinkle{animation:tw 1.6s infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.bob{animation:bob 1.4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+.spin{animation:spin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dance{animation:dnc .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+@keyframes dnc{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#msg{background:#fffaf0;color:#222;border-radius:10px;padding:10px 12px;margin-top:8px;min-height:120px;font-size:14px;line-height:1.45}
+#msg p{margin:0 0 6px}
+#msg p:last-child{margin-bottom:0}
+.okb{background:#ffd166;color:#0f3b4c;border:0;border-radius:8px;padding:8px 22px;font-weight:bold;font-size:14px;cursor:pointer;font-family:inherit}
+#msg .n{font-style:italic;color:#444}
+#msg b.who{color:#0f3b4c}
+#inv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;min-height:44px}
+#inv .t{font-size:12px;color:#c9d6d2;margin-right:2px}
+.item{background:#17556b;border:2px solid #2f7a91;color:#fff;border-radius:8px;padding:6px 9px;font-size:13px;cursor:pointer}
+.item.sel{border-color:#ffd166;background:#21708a}
+#btns{display:flex;gap:6px;margin-top:8px}
+#btns button,.big{flex:1;background:#ffd166;color:#0f3b4c;border:0;border-radius:8px;padding:10px 6px;font-weight:bold;font-size:14px;cursor:pointer;font-family:inherit}
+#btns button.alt{background:#1d5f74;color:#fff;flex:0 0 auto;padding:10px 12px}
+.ov{position:fixed;inset:0;background:rgba(8,36,48,.96);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px;overflow:auto}
+.card{max-width:440px;width:100%;text-align:center}
+.card h1{color:#ffd166;font-size:26px;margin:6px 0 4px;line-height:1.15}
+.card h2{font-size:15px;font-weight:normal;margin:0 0 12px;color:#d4e2de}
+.card p{font-size:14px;line-height:1.5;color:#eaf1ee}
+.card .big{display:block;width:100%;margin:8px 0}
+.card .sm{font-size:11px;letter-spacing:2px;color:#9cc7d4;margin-top:14px}
+.xcard{background:#fffaf0;color:#222;border-radius:14px;padding:18px 16px;border:6px solid #e91e63;box-shadow:0 0 0 4px #ffd54f}
+.xcard h1{color:#e91e63}
+.xcard p{color:#222}
+.xcard .msgtxt{font-size:19px;line-height:1.4;font-family:Georgia,serif;color:#0f3b4c;margin:12px 0}
+.hide{display:none!important}
+.wobble{animation:wob .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+@keyframes wob{from{transform:scaleX(1.06) scaleY(.94)}to{transform:scaleX(.95) scaleY(1.05)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"><span id="where">Sue&#39;s kitchen</span><span>Score <b id="score">0</b>/100</span></div>
+  <svg id="stage" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="msg"></div>
+  <div id="inv"></div>
+  <div id="btns">
+    <button class="alt" id="backBtn" onclick="goBack()" title="Go back">◀ Back</button>
+    <button class="alt" id="fwdBtn" onclick="goFwd()" title="Go forward again">▶</button>
+    <button id="hintBtn" onclick="hint()">💬 Ask Ken</button>
+    <button class="alt" id="musBtn" onclick="toggleMusic()">🎵 Music on</button>
+    <button class="alt" onclick="restart()">↺</button>
+  </div>
+</div>
+
+<div class="ov" id="title">
+  <div class="card">
+    <svg viewBox="0 0 300 150" width="100%" style="max-width:300px">
+      <rect width="300" height="150" rx="12" fill="#fff3c4"/>
+      <rect y="112" width="300" height="38" fill="#bcaaa4"/>
+      <g id="tLa"></g><g id="tDa"></g><g id="tCake"></g>
+    </svg>
+    <h1>Nana Sue's Golden Puzzle</h1>
+    <h2>A mystery parcel adventure</h2>
+    <p>A mystery parcel has arrived from your daughter Emma. Inside: an empty frame, a note, and a trail of clues. What is she up to?</p>
+    <p style="font-size:12.5px;color:#c9d6d2">Tap people and things to look or talk. Tap something in your pockets, then tap where to use it. Stuck? Tap "Ask Ken".</p>
+    <button class="big" id="contBtn" onclick="startGame(true)">▶ Carry on where you left off</button>
+    <button class="big" id="newBtn" onclick="startGame(false)">🧩 Start the game</button>
+    <div class="sm">A SYBURSOFT PRODUCTION</div>
+    <a href="../" style="display:inline-block;margin-top:12px;color:#ffd166;font-size:13px">🏠 More sample games</a>
+  </div>
+</div>
+
+<div class="ov hide" id="end">
+  <div class="card xcard">
+    <svg viewBox="0 0 160 90" width="170" style="display:block;margin:0 auto 4px"><rect width="160" height="90" rx="8" fill="#111"/><path d="M80,12 L20,84 A80,80 0 0 0 140,84Z" fill="#2b2b2b"/><ellipse cx="80" cy="58" rx="30" ry="20" fill="#3a3a3a"/><ellipse cx="80" cy="58" rx="26" ry="16" fill="#151515"/><circle cx="68" cy="56" r="8" fill="#cfcfcf"/><ellipse cx="86" cy="62" rx="13" ry="8" fill="#bdbdbd"/><path d="M95,58 q6,-4 4,4" stroke="#bdbdbd" stroke-width="3" fill="none"/><circle cx="66" cy="55" r="1.2" fill="#555"/><text x="8" y="12" font-size="7" fill="#ccc" font-family="Verdana">BABY · 12 WEEKS</text></svg>
+    <h1>You're going to be a NANA!</h1>
+    <div class="msgtxt">Mum, Dad… we're having a baby! 💛<br>Arriving July 2027.<br><br>We wanted you to be the very first to know.<br>Love Emma, Josh &amp; Bump xx</div>
+    <p id="endScore" style="font-weight:bold"></p>
+    <p style="font-size:12.5px">Starring Nana Sue, with Grandad Ken, Emma, Josh, Gerald the gnome, a cross robin and Biscuit the dog.</p>
+    <button class="big" onclick="playEnd()">🎶 Play Twinkle Twinkle</button>
+    <button class="big" style="background:#1d5f74;color:#fff" onclick="restart(true);startMusic()">↺ Play again</button>
+    <div class="sm" style="color:#7a6a55">A SYBURSOFT PRODUCTION · Example game: every name and place is made up</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- state ---------- */
+const KEY="sybursoft-sue-reveal-v1";
+const fresh=()=>({scene:"kitchen",inv:[],sel:null,f:{},got:{},score:0,n:{}});
+let S=fresh();
+let started=false;
+function save(){if(!started)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.scene)return s}catch(e){}return null}
+
+const ITEMS={
+  note:{e:"📜",n:"Emma's note"},
+  frame:{e:"🖼️",n:"Little wooden frame"},
+  pieces:{e:"🧩",n:"Golden puzzle pieces"},
+  custard:{e:"🍪",n:"Custard cream"},
+  ladder:{e:"🪜",n:"Step ladder"}
+};
+const has=i=>S.inv.includes(i);
+function give(i){if(!has(i))S.inv.push(i);blip(660)}
+function drop(i){S.inv=S.inv.filter(x=>x!==i)}
+function award(k){if(!S.got[k]){S.got[k]=1;S.score+=10;setTimeout(()=>ding(),120)}}
+function cyc(k,arr){const i=(S.n[k]||0)%arr.length;S.n[k]=(S.n[k]||0)+1;return arr[i]}
+
+const L=(w,x)=>`<p><b class="who">${w}:</b> ${x}</p>`;
+const N=x=>`<p class="n">${x}</p>`;
+
+/* ---------- sound ---------- */
+let AC=null,soundOn=true;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,t0=0,type="triangle",v=.15){if(!soundOn)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const tt=a.currentTime+t0;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(v,tt+.01);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(a.destination);o.start(tt);o.stop(tt+d+.05)}
+function blip(f=520){tone(f,.12,0,"square",.05)}
+function ding(){[784,988,1319].forEach((f,i)=>tone(f,.35,i*.09,"triangle",.12))}
+function ringtone(){[0,.18,.5,.68].forEach(x=>tone(1320,.12,x,"square",.04))}
+function bong(){tone(110,.6,0,"sine",.25);tone(165,.4,0,"triangle",.1)}
+function sniffSfx(){[400,520,700,950].forEach((f,i)=>tone(f,.12,i*.07,"sawtooth",.05))}
+/* ---------- tunes (all public domain, each copied from one published transcription) ---------- */
+const KEYS={D:{F:1,C:1},G:{F:1},C:{}};
+function parseABC(str,key,unit){
+  const out=[];const re=/([\^_=]?)([A-Ga-gz])(\d*)(\/?)(\d*)|([<>])/g;let m,pend=null;
+  while((m=re.exec(str))){
+    if(m[6]){pend=m[6];continue}
+    let len=m[3]?+m[3]:1;if(m[4])len=len/(m[5]?+m[5]:2);
+    let d=len*unit;
+    if(pend&&out.length){const pr=out[out.length-1];if(pend===">"){pr.d*=1.5;d*=.5}else{pr.d*=.5;d*=1.5}}pend=null;
+    let f=0;
+    if(m[2]!=="z"){const U=m[2].toUpperCase(),oct=m[2]===U?4:5,semi={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[U];
+      const acc=m[1]==="^"?1:m[1]==="_"?-1:m[1]==="="?0:(key[U]||0);f=440*Math.pow(2,(12*(oct+1)+semi+acc-69)/12)}
+    out.push({f,d});
+  }
+  return out;
+}
+const TUNES={
+  /* Polly Put the Kettle On: Fiddler's Companion transcription (Traditional Tune Archive), repeats written out */
+  polly:{key:KEYS.D,beat:.19,
+    abc:"abag | fd d2 | Beed | cA A2 | abag | fd d2 | Bdce | d2z2 | abag | fd d2 | Beed | cA A2 | abag | fd d2 | Bdce | d2z2 | fdge | fddc | Beed | cA A2 | fdge | fdge | Bdce | d2 z2 | fdge | fddc | Beed | cA A2 | fdge | fdge | Bdce | d2 z2"},
+  /* Oh Dear! What Can the Matter Be: O'Neill-style air transcription X:620 (folktunefinder) */
+  ohdear:{key:KEYS.G,beat:.17,
+    abc:"d | dBc dBc | dBg dBG | cAB cAB | cAB cBA | dBc dBc | dBg dBG | DGc BcA | G3 z2 | B | d3 d3 | dBg dBG | c3 ccc | cAB cBA | d3 ddd | dBg dBG | DGc BcA | G3 z2"},
+  /* Happy Birthday (Good Morning to All, Mildred & Patty Hill, 1893): easy piano transcription, L:1/4 */
+  bday:{key:KEYS.G,beat:.36,
+    abc:"D3/4 D/4 E D | G F2 | D3/4 D/4 E D | A G2 | D3/4 D/4 d B | G F E | c3/4 c/4 B G | A G2"},
+  /* Twinkle Twinkle Little Star: latex4musicians twinkle.abc (CTAN), L:1/4, K:C, played twice */
+  twinkle:{key:KEYS.C,beat:.34,
+    abc:"CCGG|AAG2|FFEE|DDC2|GGFF|EED2|GGFF|EED2|CCGG|AAG2|FFEE|DDC2|z2 CCGG|AAG2|FFEE|DDC2|GGFF|EED2|GGFF|EED2|CCGG|AAG2|FFEE|DDC2"}
+};
+let musicNodes=[],musicTimer=null,musicIdx=0;
+function stopMusic(){clearTimeout(musicTimer);musicTimer=null;musicNodes.forEach(o=>{try{o.stop()}catch(e){}});musicNodes=[]}
+function playTune(id,vol){
+  const a=ac();if(!a)return 0;const T=TUNES[id];const notes=parseABC(T.abc,T.key,.5);
+  const t0=a.currentTime+.15;let tt=t0;
+  const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1800;lp.connect(a.destination);
+  for(const n of notes){const dur=n.d*T.beat*2;
+    if(n.f){const o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=n.f;
+      g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(vol,tt+.02);g.gain.exponentialRampToValueAtTime(vol*.3,tt+Math.max(.05,dur-.03));g.gain.linearRampToValueAtTime(0,tt+dur);
+      o.connect(g);g.connect(lp);o.start(tt);o.stop(tt+dur+.02);musicNodes.push(o);
+      const b=a.createOscillator(),bg=a.createGain();b.type="sine";b.frequency.value=n.f*2;bg.gain.setValueAtTime(0,tt);bg.gain.linearRampToValueAtTime(vol*.25,tt+.01);bg.gain.exponentialRampToValueAtTime(.0005,tt+dur);b.connect(bg);bg.connect(lp);b.start(tt);b.stop(tt+dur+.02);musicNodes.push(b)}
+    tt+=dur}
+  return tt-a.currentTime;
+}
+const SCENE_TUNE={kitchen:"polly",garden:"ohdear",lounge:"twinkle"};let curTune="";
+let musicOn=true;try{musicOn=localStorage.getItem("sybursoft-sue-reveal-music")!=="off"}catch(e){}
+function showMusBtn(){const b=document.getElementById("musBtn");b.textContent=musicOn?"🎵 Music on":"🎵 Music off";b.style.opacity=musicOn?1:.6}
+function toggleMusic(){musicOn=!musicOn;try{localStorage.setItem("sybursoft-sue-reveal-music",musicOn?"on":"off")}catch(e){}showMusBtn();if(musicOn)startMusic();else stopMusic()}
+function startMusic(){stopMusic();if(!soundOn||!musicOn)return;const id=SCENE_TUNE[S.scene]||"polly";curTune=id;const len=playTune(id,.04);if(len)musicTimer=setTimeout(startMusic,(len+2)*1000)}
+function playEnd(){stopMusic();soundOn=true;playTune("twinkle",.1)}
+
+/* ---------- drawing ---------- */
+const SKP="#f6dac6", SKL="#f2cfae", SKB="#8a5a3a", SKT="#c99468";
+const DEFS=`<defs>
+<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa7dc"/><stop offset="1" stop-color="#bfe6f7"/></linearGradient>
+<pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f3e3c3"/><circle cx="10" cy="10" r="1.6" fill="#e2c999"/></pattern>
+<pattern id="lilac" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#eadcf5"/><path d="M12,6 l1.5,3 3.3,.5 -2.4,2.3 .6,3.3 -3,-1.6 -3,1.6 .6,-3.3 -2.4,-2.3 3.3,-.5z" fill="#d9c3ee"/></pattern>
+<pattern id="paper2" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#e9e1f3"/><path d="M0,11 h22" stroke="#d9cdea" stroke-width="2"/></pattern>
+</defs>`;
+function bdHair(st,c){
+  switch(st){
+    case"short":return `<path d="M-10,-90 Q-11,-102 0,-102 Q11,-102 10,-90 Q9,-96 0,-96.5 Q-9,-96 -10,-90Z" fill="${c}"/>`;
+    case"spiky":return `<path d="M-10,-90 L-9,-99 L-6,-96 L-4,-103 L-1,-98 L2,-104 L4,-98 L7,-102 L8,-96 L10,-90 Q9,-95 0,-95.5 Q-9,-95 -10,-90Z" fill="${c}"/>`;
+    case"bob":return `<path d="M-12,-80 Q-14,-98 0,-103 Q14,-98 12,-80 L9,-80 L9,-91 Q6,-96 0,-96 Q-6,-96 -9,-91 L-9,-80Z" fill="${c}"/>`;
+    case"bun":return `<circle cx="0" cy="-104" r="5.5" fill="${c}"/><path d="M-10,-89 Q-11,-102 0,-102 Q11,-102 10,-89 Q9,-96 0,-96.5 Q-9,-96 -10,-89Z" fill="${c}"/>`;
+    case"curly":{let h="";for(const [a,b] of [[-9,-92],[-7,-98],[-2,-101],[3,-101],[8,-97],[10,-91],[-10,-86],[10,-85]])h+=`<circle cx="${a}" cy="${b}" r="4.2" fill="${c}"/>`;return h}
+    case"bald":return `<path d="M-10,-88 Q-10.5,-84 -9,-82 M10,-88 Q10.5,-84 9,-82" stroke="${c}" stroke-width="3" fill="none"/>`;
+    case"perm":{let h="";for(const [a,b] of [[-9,-93],[-6,-99],[-1,-102],[4,-101],[8,-97],[10,-92],[-10,-87],[10,-87],[-3,-97],[3,-97]])h+=`<circle cx="${a}" cy="${b}" r="3.6" fill="${c}"/>`;return h}
+    case"pigtails":return `<path d="M-10,-89 Q-11,-102 0,-102 Q11,-102 10,-89 Q9,-96 0,-96.5 Q-9,-96 -10,-89Z" fill="${c}"/><circle cx="-12" cy="-90" r="4" fill="${c}"/><circle cx="12" cy="-90" r="4" fill="${c}"/><circle cx="-10" cy="-93" r="1.6" fill="#e91e63"/><circle cx="10" cy="-93" r="1.6" fill="#e91e63"/>`;
+    case"ponytail":return `<path d="M8,-96 Q19,-92 15,-74 Q13,-84 9,-90Z" fill="${c}"/><path d="M-10,-89 Q-11,-102 0,-102 Q11,-102 10,-89 Q9,-96 0,-96.5 Q-9,-96 -10,-89Z" fill="${c}"/>`;
+  }return""}
+function person(x,y,s,o){
+  const k=o.skin||SKL, top=o.top||"#3b82c4", bot=o.bot||"#334", shoe=o.shoe||"#222";
+  const hands={down:[[-14,-50],[14,-50]],up:[[-21,-99],[21,-99]],wave:[[-14,-50],[21,-98]],hold:[[-8,-58],[8,-58]],hips:[[-6,-54],[6,-54]],point:[[-14,-50],[24,-80]],behind:[[-8,-52],[8,-52]],clap:[[-3,-74],[3,-74]],dab:[[-14,-50],[18,-62]]}[o.arms||"down"];
+  let g=`<g transform="translate(${x},${y}) scale(${s})${o.flip?' scale(-1,1)':''}"><g ${o.cls?`class="${o.cls}"`:''}>`;
+  g+=`<rect x="-11" y="-5" width="10" height="5" rx="2" fill="${shoe}"/><rect x="1" y="-5" width="10" height="5" rx="2" fill="${shoe}"/>`;
+  if(o.dress) g+=`<rect x="-7.5" y="-22" width="4" height="17" fill="${o.tights||k}"/><rect x="3.5" y="-22" width="4" height="17" fill="${o.tights||k}"/>`;
+  else g+=`<rect x="-8" y="-37" width="5" height="32" fill="${bot}"/><rect x="3" y="-37" width="5" height="32" fill="${bot}"/>`;
+  if(o.dress) g+=`<path d="M-11,-52 L11,-52 L16,-19 L-16,-19Z" fill="${o.dress}"/>`;
+  else g+=`<path d="M-10,-52 h20 l1,16 h-22z" fill="${bot}"/>`;
+  if(o.behindItem) g+=o.behindItem;
+  g+=`<path d="M-11,-78 h22 l1,27 h-24z" fill="${top}"/>`;
+  if(o.cardi) g+=`<path d="M-11,-78 h6 l-1,27 h-6z M11,-78 h-6 l1,27 h6z" fill="${o.cardi}"/>${[-70,-64,-58].map(yy=>`<circle cx="-4.6" cy="${yy}" r=".9" fill="#fff"/>`).join("")}`;
+  if(o.apron) g+=`<path d="M-8,-70 h16 v34 h-16z" fill="${o.apron}"/>`;
+  if(o.tie) g+=`<path d="M0,-77 l2.5,3 l-1.5,14 l-1,2 l-1,-2 l-1.5,-14z" fill="${o.tie}"/>`;
+  const slv=o.cardi||top;
+  for(const [hx,hy] of hands){const sx=hx<0?-11:11;g+=`<path d="M${sx},-74 L${hx},${hy}" stroke="${slv}" stroke-width="5" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="2.8" fill="${k}"/>`}
+  if(o.hold) g+=`<g transform="translate(${hands[1][0]},${hands[1][1]})">${o.hold}</g>`;
+  if(o.beads) g+=`<path d="M-6,-78 Q0,-70 6,-78" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="1.5 1.2"/>`;
+  g+=`<rect x="-2.5" y="-82" width="5" height="5" fill="${k}"/><circle cx="0" cy="-90" r="9.5" fill="${k}"/>`;
+  g+=bdHair(o.hair||"short",o.hc||"#5a3a22");
+  if(o.hat) g+=o.hat;
+  const ey=o.eyes||"open";
+  if(ey==="sleep") g+=`<path d="M-5.2,-90 Q-3.4,-88.5 -1.6,-90 M1.6,-90 Q3.4,-88.5 5.2,-90" stroke="#3a2414" stroke-width="1.1" fill="none"/>`;
+  else if(ey==="wide") g+=`<circle cx="-3.4" cy="-90.5" r="2.2" fill="#fff" stroke="#3a2414" stroke-width=".6"/><circle cx="3.4" cy="-90.5" r="2.2" fill="#fff" stroke="#3a2414" stroke-width=".6"/><circle cx="-3.4" cy="-90.5" r="1" fill="#3a2414"/><circle cx="3.4" cy="-90.5" r="1" fill="#3a2414"/>`;
+  else if(ey==="side") g+=`<circle cx="-2.4" cy="-90" r="1.35" fill="#3a2414"/><circle cx="4.4" cy="-90" r="1.35" fill="#3a2414"/>`;
+  else g+=`<circle cx="-3.4" cy="-90" r="1.35" fill="#3a2414"/><circle cx="3.4" cy="-90" r="1.35" fill="#3a2414"/>`;
+  if(o.glasses) g+=`<circle cx="-3.6" cy="-90" r="3" fill="none" stroke="#7b1fa2" stroke-width="1"/><circle cx="3.6" cy="-90" r="3" fill="none" stroke="#7b1fa2" stroke-width="1"/><path d="M-.6,-90 h1.2" stroke="#7b1fa2" stroke-width="1"/>`;
+  if(o.blush) g+=`<circle cx="-6" cy="-86.5" r="1.8" fill="#f28b9b" opacity=".7"/><circle cx="6" cy="-86.5" r="1.8" fill="#f28b9b" opacity=".7"/>`;
+  if(o.tache) g+=`<path d="M-5,-85.5 Q0,-88 5,-85.5 Q0,-86.5 -5,-85.5Z" fill="${o.tache}" stroke="${o.tache}" stroke-width="1.3"/>`;
+  if(o.lips) g+=`<path d="M-3.2,-85 Q0,-83 3.2,-85 Q0,-84 -3.2,-85Z" fill="${o.lips}" stroke="${o.lips}"/>`;
+  const m=o.mouth||"smile";
+  if(m==="smile") g+=`<path d="M-3.6,-85 Q0,-82 3.6,-85" stroke="#7a3f2a" stroke-width="1.1" fill="none"/>`;
+  if(m==="grin") g+=`<path d="M-4.2,-86 Q0,-81 4.2,-86Z" fill="#fff" stroke="#7a3f2a" stroke-width=".7"/>`;
+  if(m==="o") g+=`<ellipse cx="0" cy="-84.5" rx="1.8" ry="2.3" fill="#5a2a1a"/>`;
+  if(m==="worry") g+=`<path d="M-3.6,-83.5 Q0,-86 3.6,-83.5" stroke="#7a3f2a" stroke-width="1.1" fill="none"/>`;
+  if(m==="flat") g+=`<path d="M-3,-84.5 h6" stroke="#7a3f2a" stroke-width="1.1"/>`;
+  g+=`</g></g>`;return g}
+
+const sparkle=(x,y,r=6)=>`<g class="twinkle" transform="translate(${x},${y})"><path d="M0,-${r} L${r*.28},-${r*.28} L${r},0 L${r*.28},${r*.28} L0,${r} L-${r*.28},${r*.28} L-${r},0 L-${r*.28},-${r*.28}Z" fill="#fff3a6"/></g>`;
+/* the cast (all made up) */
+const nana=(x,y,o={})=>person(x,y,1,{skin:SKL,hair:"perm",hc:"#d5d9dc",top:"#f48fb1",cardi:"#7e57c2",dress:"#5c6bc0",tights:"#d7ccc8",shoe:"#4a148c",glasses:true,arms:o.arms||"down",mouth:o.mouth||"smile",eyes:o.eyes,blush:true,hold:o.hold});
+const ken=(x,y,o={})=>person(x,y,1,{skin:SKL,hair:"bald",hc:"#bdbdbd",top:"#8d6e63",cardi:"#5d4037",bot:"#455a64",tache:"#e0e0e0",arms:o.arms||"down",mouth:o.mouth||"smile",eyes:o.eyes,
+  hat:S.got.read?`<g><circle cx="-3.6" cy="-90" r="3" fill="none" stroke="#333" stroke-width="1"/><circle cx="3.6" cy="-90" r="3" fill="none" stroke="#333" stroke-width="1"/><path d="M-.6,-90 h1.2" stroke="#333" stroke-width="1"/></g>`:`<g><circle cx="-3.6" cy="-101" r="3" fill="none" stroke="#333" stroke-width="1"/><circle cx="3.6" cy="-101" r="3" fill="none" stroke="#333" stroke-width="1"/><path d="M-.6,-101 h1.2" stroke="#333" stroke-width="1"/></g>`,hold:o.hold});
+const emma=(x,y,o={})=>person(x,y,1,{skin:SKL,hair:"ponytail",hc:"#a1662f",top:"#ffca28",dress:"#ff8f00",tights:SKL,shoe:"#6d4c41",arms:o.arms||"behind",mouth:o.mouth||"grin",eyes:o.eyes,blush:true});
+const josh=(x,y,o={})=>person(x,y,1,{skin:SKT,hair:"short",hc:"#3e2723",top:"#26a69a",bot:"#37474f",arms:o.arms||"down",mouth:o.mouth||"grin",eyes:o.eyes});
+function biscuit(x,y,s=1,o={}){const B="#e0b062",D="#a0662a";return `<g transform="translate(${x},${y}) scale(${s})">
+${o.sleep?`<ellipse cx="0" cy="-8" rx="20" ry="8" fill="${B}"/><circle cx="16" cy="-10" r="7.5" fill="${B}"/><ellipse cx="11" cy="-8" rx="3.5" ry="6" fill="${D}"/><path d="M14,-11 q1.5,1.2 3,0 M18.5,-11 q1.5,1.2 3,0" stroke="#222" fill="none"/><ellipse cx="23" cy="-8" rx="2" ry="1.5" fill="#111"/><text x="22" y="-22" font-size="9" fill="#5c6bc0" font-family="Verdana" font-weight="bold">z z</text>`:
+`<rect x="-12" y="-9" width="4" height="9" rx="2" fill="${B}"/><rect x="-5" y="-9" width="4" height="9" rx="2" fill="${B}"/><rect x="5" y="-9" width="4" height="9" rx="2" fill="${B}"/><rect x="11" y="-9" width="4" height="9" rx="2" fill="${B}"/>
+<ellipse cx="0" cy="-13" rx="16" ry="8" fill="${B}"/><path d="M-16,-15 Q-24,-24 -20,-30" stroke="${B}" stroke-width="3.5" fill="none" stroke-linecap="round" class="dance"/>
+<circle cx="17" cy="-22" r="8" fill="${B}"/><ellipse cx="11" cy="-20" rx="3.5" ry="6.5" fill="${D}"/>
+<path d="M14,-24 q1.5,-1.5 3,0 M19.5,-24 q1.5,-1.5 3,0" stroke="#222" fill="none"/><ellipse cx="24" cy="-19" rx="2.2" ry="1.7" fill="#111"/><path d="M21,-15 q2,5 4,0" fill="#ef5350"/>`}</g>`}
+const goldPiece=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-7,-7 h4 a3,3 0 1 1 6,0 h4 v4 a3,3 0 1 1 0,6 v4 h-14z" fill="#ffd54f" stroke="#f57f17" stroke-width="1.2"/></g>`;
+
+/* ---------- scenes ---------- */
+const SC={};
+SC.kitchen={name:"Sue's kitchen",
+bg:()=>`<rect width="400" height="232" fill="#fff3c4"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${i*44},150 v50" stroke="#f3e0a0" stroke-width="1"/>`).join("")}<path d="M0,150 h300 M0,175 h300" stroke="#f3e0a0"/>
+<rect x="0" y="230" width="400" height="70" fill="#bcaaa4"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${i*44},230 v70" stroke="#a1887f"/>`).join("")}
+<rect x="0" y="40" width="300" height="70" fill="#a5d6a7" stroke="#81c784" stroke-width="3"/>${[0,1,2,3].map(i=>`<path d="M${75*i+75},40 v70" stroke="#81c784" stroke-width="2"/><circle cx="${75*i+66}" cy="96" r="2.5" fill="#fff"/>`).join("")}
+<rect x="110" y="118" width="80" height="30" fill="#b3e5fc" stroke="#fff" stroke-width="4"/><path d="M150,118 v30" stroke="#fff" stroke-width="3"/>
+<rect x="0" y="196" width="300" height="10" fill="#8d6e63"/><rect x="0" y="206" width="300" height="26" fill="#a5d6a7" stroke="#81c784"/>
+<rect x="318" y="80" width="70" height="152" rx="3" fill="#6d4c41"/><rect x="326" y="90" width="54" height="56" fill="#b3e5fc"/><path d="M353,90 v56 M326,118 h54" stroke="#6d4c41" stroke-width="3"/><circle cx="374" cy="166" r="3.5" fill="#ffd54f"/>
+<rect x="300" y="232" width="100" height="10" rx="3" fill="#ef9a9a"/>
+<rect x="120" y="226" width="150" height="8" rx="2" fill="#a1887f"/><rect x="128" y="234" width="6" height="56" fill="#8d6e63"/><rect x="256" y="234" width="6" height="56" fill="#8d6e63"/>`,
+objs:()=>[
+ {id:"kettle",d:`<g transform="translate(40,196)"><path d="M-12,0 h24 l-3,-22 q-9,-6 -18,0z" fill="#e53935"/><path d="M12,-16 q8,0 6,10" stroke="#e53935" stroke-width="3" fill="none"/><path d="M-12,-14 l-8,-6" stroke="#e53935" stroke-width="3"/><rect x="-4" y="-27" width="8" height="4" rx="2" fill="#333"/></g>`,h:[18,166,44,32],l:"Kettle",ly:162},
+ {id:"tin",d:`<g transform="translate(250,196)"><rect x="-17" y="-20" width="34" height="20" rx="3" fill="#1565c0"/><rect x="-18" y="-24" width="36" height="6" rx="2" fill="#0d47a1"/><text x="0" y="-7" text-anchor="middle" font-size="6" font-weight="bold" fill="#ffd54f" font-family="Verdana">BISCUITS</text></g>`+(S.got.piece1?"":sparkle(270,170,5)),h:[230,168,40,30],l:"Biscuit tin",ly:164},
+ {id:"parcel",d:S.got.parcel?`<g transform="translate(195,226)"><path d="M-18,0 h36 v-10 h-36z" fill="#d7a35d"/><path d="M-18,-10 l-6,-8 M18,-10 l6,-8" stroke="#b07a3a" stroke-width="2"/></g>`:`<g transform="translate(195,226)"><rect x="-18" y="-26" width="36" height="26" fill="#d7a35d"/><path d="M0,-26 v26 M-18,-13 h36" stroke="#e91e63" stroke-width="3"/><path d="M-6,-30 q6,-6 6,4 q0,-10 6,-4" stroke="#e91e63" stroke-width="2.5" fill="none"/></g>`+sparkle(218,198,5),h:[172,192,46,36],l:S.got.parcel?"Empty box":"Mystery parcel",ly:188},
+ {id:"ken",d:ken(96,290,{arms:S.got.read?"hold":"hips",mouth:S.got.read?"grin":"smile"}),h:[80,186,34,104],l:"Grandad Ken",ly:182},
+ {id:"nana",d:nana(150,290,{arms:S.got.piece1?"up":"down"}),h:[134,186,34,104],l:"Nana Sue (you)",ly:298},
+ {id:"dog",d:S.got.dog?biscuit(250,292,1,{}):biscuit(352,248,1,{sleep:true}),h:S.got.dog?[228,262,48,30]:[326,226,52,24],l:"Biscuit the dog",ly:S.got.dog?258:222},
+ {id:"door",h:[318,80,70,140],l:"Back door",ly:76}
+]};
+SC.garden={name:"The back garden",
+bg:()=>`<rect width="400" height="300" fill="url(#skyDay)"/><circle cx="360" cy="34" r="15" fill="#ffe082"/>
+<rect x="0" y="130" width="400" height="44" fill="#a1887f"/>${[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(i=>`<path d="M${i*25},130 v44" stroke="#8d6e63" stroke-width="2"/>`).join("")}
+<rect x="0" y="172" width="400" height="128" fill="#8bc34a"/><path d="M0,172 h400" stroke="#689f38" stroke-width="3"/>
+${[[30,176,"#f06292"],[56,182,"#ffd54f"],[300,178,"#ba68c8"],[326,184,"#f06292"],[352,176,"#ffd54f"]].map(([a,b,c])=>`<path d="M${a},${b+16} v-12" stroke="#33691e" stroke-width="2"/><circle cx="${a}" cy="${b}" r="5" fill="${c}"/>`).join("")}
+<rect x="228" y="70" width="14" height="140" fill="#6d4c41"/><circle cx="235" cy="64" r="44" fill="#558b2f"/><circle cx="205" cy="84" r="24" fill="#689f38"/><circle cx="266" cy="84" r="26" fill="#689f38"/>`,
+objs:()=>[
+ {id:"shed",d:`<g><path d="M8,112 L52,86 L96,112Z" fill="#5d4037"/><rect x="14" y="112" width="76" height="98" fill="#8d6e63"/>${[0,1,2,3,4,5].map(i=>`<path d="M14,${124+i*15} h76" stroke="#6d4c41"/>`).join("")}<rect x="38" y="140" width="28" height="70" fill="#6d4c41"/><circle cx="60" cy="176" r="2.5" fill="#ffd54f"/><text x="52" y="106" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff" font-family="Verdana">KEN'S SHED</text></g>`,h:[14,96,76,114],l:"Ken's shed",ly:92},
+ {id:"birdbox",d:(S.got.piece2?`<g transform="translate(270,210)"><path d="M-8,0 L-2,-80 M8,0 L14,-80" stroke="#90a4ae" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<path d="M${-7+i*1.3},${-12-i*15} h15" stroke="#90a4ae" stroke-width="2.5"/>`).join("")}</g>`:"")+`<g transform="translate(252,126)"><path d="M-12,-18 L0,-28 L12,-18Z" fill="#c62828"/><rect x="-10" y="-18" width="20" height="22" fill="#ffcc80"/><circle cx="0" cy="-8" r="4" fill="#4e342e"/>${S.got.piece2?`<g transform="translate(18,-30)"><circle r="5" fill="#8d6e63"/><circle cx="2" cy="2" r="3.2" fill="#ef6c00"/><circle cx="-1.5" cy="-1.5" r=".9" fill="#111"/><path d="M-5,-1 l-3,1 l3,1z" fill="#ffb300"/></g>`:sparkle(0,-8,4)}</g>`,h:[232,94,40,40],l:"Bird box",ly:90},
+ {id:"gnome",d:`<g transform="translate(150,232)"><path d="M-9,-22 L0,-48 L9,-22Z" fill="#e53935"/><circle cx="0" cy="-20" r="7" fill="#ffccbc"/><path d="M-7,-16 q7,14 14,0" fill="#fff"/><rect x="-8" y="-12" width="16" height="12" rx="3" fill="#1e88e5"/><rect x="-9" y="0" width="18" height="4" fill="#795548"/><circle cx="-2.5" cy="-21" r="1" fill="#111"/><circle cx="2.5" cy="-21" r="1" fill="#111"/>${S.got.gnome?"":`<rect x="8" y="-14" width="12" height="9" fill="#fff" stroke="#999" transform="rotate(10 8 -14)"/>`}</g>`,h:[134,182,32,56],l:"Gerald the gnome",ly:172},
+ {id:"ken",d:ken(96,296,{arms:S.got.gnome?"wave":"point",mouth:"grin"}),h:[80,192,34,104],l:"Grandad Ken",ly:188},
+ {id:"nana",d:nana(196,296,{arms:S.got.piece2?"up":"down"}),h:[180,192,34,104],l:"Nana Sue (you)",ly:298},
+ {id:"dog",d:biscuit(322,292,1,{}),h:[300,262,48,30],l:"Biscuit",ly:258},
+ {id:"gate",d:`<g><rect x="362" y="130" width="34" height="84" fill="#795548"/>${[0,1,2,3].map(i=>`<path d="M${366+i*9},132 v80" stroke="#5d4037" stroke-width="2"/>`).join("")}<path d="M362,150 h34 M362,194 h34" stroke="#5d4037" stroke-width="3"/></g>`,h:[358,126,42,90],l:"Garden gate",ly:122}
+]};
+SC.lounge={name:"Emma & Josh's house",
+bg:()=>`<rect width="400" height="232" fill="url(#paper2)"/>
+<rect x="0" y="230" width="400" height="70" fill="#8d6e63"/><ellipse cx="200" cy="266" rx="150" ry="18" fill="#d7ccc8" opacity=".6"/>
+<rect x="24" y="44" width="90" height="70" fill="#b3e5fc" stroke="#fff" stroke-width="5"/><path d="M69,44 v70" stroke="#fff" stroke-width="3"/>
+<rect x="300" y="140" width="80" height="62" rx="4" fill="#263238"/><rect x="305" y="145" width="70" height="50" fill="#37474f"/><rect x="330" y="202" width="20" height="30" fill="#5d4037"/>
+<path d="M140,150 q0,-20 20,-20 h110 q20,0 20,20 v50 h-150z" fill="#7986cb"/><rect x="132" y="180" width="168" height="40" rx="10" fill="#5c6bc0"/><rect x="140" y="218" width="8" height="14" fill="#3949ab"/><rect x="284" y="218" width="8" height="14" fill="#3949ab"/>
+<rect x="180" y="40" width="70" height="52" fill="#fff" stroke="#8d6e63" stroke-width="4"/><path d="M186,86 L204,62 L216,74 L228,58 L244,86Z" fill="#81c784"/><circle cx="234" cy="54" r="5" fill="#ffd54f"/>`,
+objs:()=>{const done=!!S.got.puzzle;return [
+ {id:"table",d:`<g transform="translate(212,262)"><rect x="-40" y="-14" width="80" height="8" rx="3" fill="#a1887f"/><rect x="-34" y="-6" width="5" height="20" fill="#8d6e63"/><rect x="29" y="-6" width="5" height="20" fill="#8d6e63"/>${done?`<g transform="translate(0,-26)"><rect x="-22" y="-12" width="44" height="22" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>${goldPiece(-13,0,1)}${goldPiece(0,0,1)}${goldPiece(13,0,1)}</g>`:""}</g>`+(done||!S.got.piece3?"":sparkle(250,240,5)),h:[170,232,84,30],l:done?"The finished puzzle!":"Coffee table",ly:done?218:276},
+ {id:"emma",d:emma(96,290,{arms:done?"up":"behind",mouth:done?"grin":"flat",eyes:done?"open":"side"}),h:[80,186,34,104],l:"Emma",ly:182},
+ {id:"josh",d:josh(138,290,{arms:done?"clap":"down",mouth:done?"grin":"worry"})+(S.got.piece3?"":goldPiece(144,262,.8)),h:[122,186,34,104],l:"Josh",ly:182},
+ {id:"nana",d:nana(292,290,{arms:done?"up":"down",mouth:done?"o":"smile",eyes:done?"wide":"open"}),h:[276,186,34,104],l:"Nana Sue (you)",ly:298},
+ {id:"ken",d:ken(336,290,{arms:done?"up":"hips",mouth:done?"o":"smile",eyes:done?"wide":"open"}),h:[320,186,34,104],l:"Grandad Ken",ly:182},
+ {id:"dog",d:biscuit(40,292,1,{}),h:[18,262,48,30],l:"Biscuit",ly:258},
+ {id:"card",e:"🎁",s:24,h:[195,96,40,40],l:"Open your surprise!",ly:146,hide:!S.f.done}
+]}};
+
+/* ---------- render ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function render(){
+  const sc=SC[S.scene];
+  let svg=DEFS+sc.bg();
+  const objs=sc.objs().filter(o=>!o.hide);
+  for(const o of objs)if(o.d)svg+=o.d;
+  let labels="";
+  for(const o of objs){
+    const [x,y,w,h]=o.h;
+    svg+=`<g class="hot" onclick="act('${o.id}')"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity="0"/>${o.e?`<text class="${o.cls||""}" x="${x+w/2}" y="${y+h/2+o.s*.36}" font-size="${o.s}" text-anchor="middle">${o.e}</text>`:""}</g>`;
+    if(o.l){const tw=o.l.length*5.3;const lx=clamp(x+w/2,tw/2+3,400-tw/2-3);const ly=o.ly||(y+h+10);labels+=`<text class="lbl" x="${lx}" y="${clamp(ly,10,297)}" text-anchor="middle">${o.l}</text>`}
+  }
+  document.getElementById("stage").innerHTML=svg+labels;
+  document.getElementById("where").textContent=sc.name;
+  document.getElementById("score").textContent=S.score;
+  const inv=document.getElementById("inv");
+  inv.innerHTML=`<span class="t">Your pockets:</span>`+(S.inv.length?S.inv.map(i=>`<span class="item${S.sel===i?" sel":""}" onclick="pick('${i}')">${ITEMS[i].e} ${ITEMS[i].n}</span>`).join(""):`<span class="t" style="font-style:italic">empty for now. Things you pick up go here.</span>`);
+  save();
+}
+/* back / forward */
+let UNDO=[],REDO=[],PRE=null;
+function mark(){PRE=snap()}
+function snap(){return {s:JSON.stringify(S),m:document.getElementById("msg").innerHTML}}
+function say(h,noRec){
+  if(!noRec&&S){UNDO.push(PRE||snap());PRE=null;if(UNDO.length>200)UNDO.shift();REDO=[]}
+  document.getElementById("msg").innerHTML=h;showNav();
+}
+function restoreSnap(x){const was=S.scene;S=JSON.parse(x.s);if(S.scene!==was&&musicOn)setTimeout(startMusic,200);render();document.getElementById("msg").innerHTML=x.m;showNav()}
+function goBack(){if(!UNDO.length)return;REDO.push(snap());restoreSnap(UNDO.pop());blip(380)}
+function goFwd(){if(!REDO.length)return;UNDO.push(snap());restoreSnap(REDO.pop());blip(520)}
+function clearNav(){UNDO=[];REDO=[];showNav()}
+function showNav(){const b=document.getElementById("backBtn"),f=document.getElementById("fwdBtn");if(!b)return;b.disabled=!UNDO.length;f.disabled=!REDO.length;b.style.opacity=UNDO.length?1:.4;f.style.opacity=REDO.length?1:.4}
+function pick(i){mark();blip(440);if(S.sel===i){S.sel=null;say(N("You put it back in your pocket."))}else{S.sel=i;say(N(`You're holding the <b>${ITEMS[i].n.toLowerCase()}</b>. Now tap who or what to use it on.`))}render()}
+function go(sc,h){S.scene=sc;S.sel=null;render();say(h);blip(330);if(musicOn&&SCENE_TUNE[sc]!==curTune)setTimeout(startMusic,400)}
+
+/* ---------- logic ---------- */
+const H={};
+const nope=it=>cyc("nope",[
+  N(`You wave the ${ITEMS[it].n.toLowerCase()} about. Nothing happens.`),
+  N(`That's not going to help here, Sue.`),
+  N(`You try the ${ITEMS[it].n.toLowerCase()}. No luck. Ask Ken if you're stuck!`)]);
+const okBtn=()=>`<p style="text-align:right;margin-top:8px"><button class="okb" onclick="afterReveal()">OK</button></p>`;
+const pcs=()=>S.f.pc||0;
+function addPiece(){S.f.pc=pcs()+1;give("pieces")}
+
+/* ----- you ----- */
+H.nana=it=>{
+  if(it)return nope(it);
+  if(S.scene==="kitchen")return cyc("nk",[N("You. Nana Sue. Best roast potatoes in the family, and everybody knows it."),N(`You've got ${pcs()} golden puzzle piece${pcs()===1?"":"s"} so far.`)]);
+  if(S.scene==="garden")return cyc("ng",[N("Your roses are looking lovely. Ken's tomatoes, less so."),N(`${pcs()} golden piece${pcs()===1?"":"s"} found. Where on earth is this going?`)]);
+  return S.got.puzzle?L("Sue","I… I'm going to be a… oh my goodness!"):N("Emma keeps grinning at you. Josh looks like he's about to burst.");
+};
+/* ----- kitchen ----- */
+H.ken=it=>{
+  if(it==="note"){award("read");drop("note");return L("Ken","Right, let's have a look. Now where are my glasses?")+N("He pats every pocket. Twice.")+L("Sue","They're on your HEAD, Ken.")+L("Ken","…I knew that.")+N("He reads it out:")+L("Ken","<i>“Dear Mum, there are THREE golden puzzle pieces to find. Clue one: look where the custard creams live. Love, Emma xx”</i>")}
+  if(it)return nope(it);
+  if(S.scene==="kitchen"){
+    if(!S.f.ken){S.f.ken=1;return L("Ken","Morning, love. Postman brought a parcel for you. It's got Emma's writing on it.")+L("Sue","Emma? It's not my birthday.")+L("Ken","Well, don't look at me. Open it!")}
+    if(has("note"))return L("Ken","What does the note say? Give it here, I'll read it.");
+    if(S.got.dog)return L("Ken","Back door's clear. Clue two must be outside!");
+    return cyc("pk",[L("Ken","Custard creams. You hide them from me in that blue tin. Don't think I don't know."),L("Ken","Put the kettle on while you're up, love?")]);
+  }
+  if(S.scene==="garden"){
+    if(!S.f.ken2){S.f.ken2=1;return L("Ken","Found this taped to the back door!")+L("Ken","<i>“Clue two: look where the robin lives. You'll need to go up high!”</i>")+L("Sue","The bird box! But it's ever so high up.")+L("Ken","My step ladder's in the shed.")}
+    if(S.got.gnome)return L("Ken","Emma's house it is! Through the gate. I'll bring the dog.");
+    return cyc("pg",[L("Ken","Mind my tomatoes."),L("Ken","Gerald's watching you. He's always watching.")]);
+  }
+  if(S.got.puzzle)return L("Ken","A GRANDAD? Me? …I need a sit down.")+N("He doesn't sit down. He does a little dance instead.");
+  return cyc("pl",[L("Ken","Why's everyone looking at us funny?"),L("Ken","Josh, are you alright? You've gone a bit pink.")]);
+};
+H.parcel=it=>{
+  if(it)return nope(it);
+  if(!S.got.parcel){award("parcel");give("note");give("frame");return N("You untie the ribbon. Inside there's a little <b>wooden frame</b> with three empty spaces… and a <b>note</b> in Emma's handwriting.")+L("Sue","Ken, I haven't got my reading glasses. Can you read it?")}
+  return N("An empty box and a lot of shredded paper. Biscuit has already eaten some.");
+};
+H.tin=it=>{
+  if(it)return nope(it);
+  if(!S.got.piece1){award("piece1");addPiece();give("custard");return N("You open the biscuit tin. Under the custard creams there's something shiny: a <b>golden puzzle piece</b>!")+N("You take a custard cream too. For energy.")+L("Ken","Oi! I thought there weren't any left!")}
+  return N("Custard creams, bourbons and one sad rich tea.");
+};
+H.kettle=it=>{if(it)return nope(it);return cyc("ke",[N("You put the kettle on. Obviously. Nothing happens in this house without a cup of tea."),N("Polly put the kettle on, and Sue put the kettle on, and Ken said where are my glasses.")])};
+H.dog=it=>{
+  if(S.scene==="kitchen"){
+    if(it==="custard"){award("dog");drop("custard");return N("You waggle the custard cream. One eye opens. Then the other.")+N("Biscuit leaps off the door mat, gobbles the custard cream and does three happy laps of the kitchen.")+L("Ken","Back door's clear!")}
+    if(it)return nope(it);
+    return S.got.dog?N("Biscuit is wagging so hard his whole bottom is wagging."):N("Biscuit is fast asleep on the door mat, right in front of the back door. He won't budge for anything… except maybe food.");
+  }
+  if(it)return nope(it);
+  return cyc("dg",[N("Biscuit is very excited. He doesn't know why. Neither do you, yet."),N("Woof!")]);
+};
+H.door=()=>go("garden",N("You open the back door and step out into the garden. Biscuit charges past you after a pigeon.")+N("There's another note taped to the door. Ken has already found it."));
+/* ----- garden ----- */
+H.shed=it=>{
+  if(it)return nope(it);
+  if(!has("ladder")&&!S.got.ladder){award("ladder");give("ladder");return N("Ken's shed. Fourteen tins of paint, a broken lawnmower, and his famous <b>step ladder</b>. You take the ladder.")+L("Ken","Careful! That ladder's older than our wedding.")}
+  return N("You'd rather not look in there again. Something moved behind the paint tins.");
+};
+H.birdbox=it=>{
+  if(it==="ladder"){award("piece2");drop("ladder");addPiece();return N("You set up the ladder and climb, very carefully. Inside the bird box, tucked behind some moss, is the <b>second golden piece</b>!")+N("A robin lands on the roof and gives you a very cross look.")+L("Sue","Sorry, love. Just borrowing it.")}
+  if(it)return nope(it);
+  return S.got.piece2?N("The robin is back in its box. It's still annoyed with you."):N("The bird box is on the tree, way up high. Something shiny is glinting inside.");
+};
+H.gnome=it=>{
+  if(it)return nope(it);
+  if(!S.got.gnome){award("gnome");return N("Gerald the gnome is holding a little card. You take it.")+L("Sue","<i>“Clue three: come to our house. And bring Dad! Love, Emma &amp; Josh xx”</i>")+L("Ken","Emma's house? What are they up to?")}
+  return N("Gerald the gnome has been in this garden for thirty years. He's seen things.");
+};
+H.gate=()=>go("lounge",N("You pop your coat on, Ken grabs the dog's lead, and five minutes later you're knocking on Emma and Josh's front door.")+N("Emma opens it before you've even finished knocking.")+L("Emma","MUM! DAD! Come in, come in!"));
+/* ----- lounge ----- */
+H.emma=it=>{
+  if(it)return nope(it);
+  if(!S.got.emma){award("emma");return L("Emma","Did you find the pieces? How many have you got?")+L("Sue","Two! But the note said three.")+L("Emma","Ooh… I wonder where the last one could be. JOSH?")+N("Emma looks at Josh. Josh looks at the ceiling.")}
+  if(S.got.puzzle)return L("Emma","Surprise, Mum! We wanted you two to be the first to know.")+N("She's crying. You're crying. Ken's pretending he's got something in his eye.");
+  return cyc("em",[L("Emma","Go on, Mum. Finish the puzzle!"),L("Emma","I'm not saying ANYTHING. My lips are sealed.")]);
+};
+H.josh=it=>{
+  if(it)return nope(it);
+  if(!S.got.piece3){award("piece3");addPiece();return L("Josh","Last piece? Erm… I had it a minute ago…")+N("Josh stands up. The <b>third golden piece</b> is stuck to the back of his jeans.")+L("Josh","Ah. Found it.")+L("Emma","JOSH!")+N("You've got all three! Put them in the little frame on the coffee table.")}
+  if(S.got.puzzle)return L("Josh","I've been bursting to tell you for WEEKS.");
+  return L("Josh","Don't look at me, Sue. I'm just here for the biscuits.");
+};
+H.table=it=>{
+  if((it==="frame"||it==="pieces")&&pcs()>=3&&!S.got.puzzle){award("puzzle");drop("frame");drop("pieces");return N("You lay the little frame on the coffee table and press in the three golden pieces. <i>Click. Click. Click.</i>")+N("Each piece has a word on it. Together they say…")+okBtn()}
+  if(it)return nope(it);
+  if(S.got.puzzle)return N("The finished puzzle. You'll be keeping this forever.");
+  return pcs()>=3?N("A nice coffee table. Perfect for doing a puzzle on. Tap the frame in your pockets, then tap the table."):N("Emma's coffee table. Not a coaster in sight.");
+};
+function afterReveal(){if(S.f.done)return;mark();S.f.done=1;render();say(N("<b>“YOU'RE GOING TO BE A NANA!”</b>")+L("Sue","…A NANA? EMMA!")+L("Emma","We're having a baby, Mum!")+L("Ken","I'm going to be a GRANDAD?!")+N("Tap the 🎁 to open your surprise."))}
+H.card=()=>{showEnd();return""};
+
+/* ---------- dispatch ---------- */
+function act(id){
+  mark();
+  const it=S.sel;S.sel=null;
+  const h=H[id];
+  let out=tooSoon(id,it);
+  if(out){render();say(out);blip(300);return}
+  out=h?h(it):"";
+  if(out==null)out="";
+  render();
+  if(out)say(out);
+  if(id!=="phone")blip(500);
+}
+
+/* ---------- the order things must happen in ---------- */
+const STEPS={
+ kitchen:[
+  {d:()=>S.f.ken, a:["ken"], h:"Morning, love! Come and have a word with me first."},
+  {d:()=>S.got.parcel, a:["parcel"], h:"That parcel on the table is from Emma. Open it!"},
+  {d:()=>S.got.read, a:["ken+note"], h:"Give me the note and I'll read it out. Tap it in your pockets, then tap me."},
+  {d:()=>S.got.piece1, a:["tin"], h:"Custard creams live in the blue biscuit tin. Have a look in there."},
+  {d:()=>S.got.dog, a:["dog+custard"], h:"Biscuit's asleep on the door mat. Wake him up with that custard cream!"},
+  {d:()=>S.scene!=="kitchen", a:["door"], h:"The back door's clear now. Let's see what's outside."}],
+ garden:[
+  {d:()=>S.f.ken2, a:["ken"], h:"Come here, I've found another clue!"},
+  {d:()=>has("ladder")||S.got.piece2, a:["shed"], h:"You'll need my step ladder for the bird box. It's in my shed."},
+  {d:()=>S.got.piece2, a:["birdbox+ladder"], h:"Use the step ladder on the bird box. Tap it, then tap the bird box."},
+  {d:()=>S.got.gnome, a:["gnome"], h:"Gerald the gnome is holding something. Have a look!"},
+  {d:()=>S.scene!=="garden", a:["gate"], h:"To Emma's house! Out through the garden gate."}],
+ lounge:[
+  {d:()=>S.got.emma, a:["emma"], h:"Say hello to Emma. She's looking very pleased with herself."},
+  {d:()=>S.got.piece3, a:["josh"], h:"Josh is acting a bit shifty. Ask him about that last piece."},
+  {d:()=>S.got.puzzle, a:["table+frame","table+pieces"], h:"Put the frame on the coffee table. Tap it in your pockets, then tap the table."},
+  {d:()=>S.f.done, a:[], h:"Tap OK."},
+  {d:()=>false, a:["card"], h:"Tap the 🎁 to open your surprise, love!"}]
+};
+function curStep(){const st=STEPS[S.scene]||[];const i=st.findIndex(x=>!x.d());return i<0?st.length:i}
+const helper=()=>"Ken";
+function tooSoon(id,it){
+  const st=STEPS[S.scene]||[];const k=it?id+"+"+it:id;const cur=curStep();
+  const j=st.findIndex(x=>!x.d()&&x.a.includes(k));
+  if(j<0||j<=cur)return null;
+  return cyc("soon",[N("Not yet."),N("Hang on, not just yet."),N("One thing at a time, Sue.")])+L(helper(),st[cur].h);
+}
+function hint(){
+  mark();
+  const st=STEPS[S.scene]||[];const c=curStep();
+  blip(600);say(L(helper(),c<st.length?st[c].h:"You're doing brilliantly, love!"));
+}
+/* ---------- flow ---------- */
+function intro(){return N("You are <b>Nana Sue</b>, and it's an ordinary Tuesday morning.")+N("The kettle's on, Biscuit the dog is snoring on the door mat, and there's a <b>mystery parcel</b> on the kitchen table.")+L("Ken","Sue! Come and look at this!")}
+function startGame(cont){
+  ac();startMusic();
+  if(cont){const s=load();if(s)S=s;if(S.got.puzzle&&S.n.rev)S.f.done=1}else{S=fresh()}
+  started=true;
+  document.getElementById("title").classList.add("hide");
+  render();
+  if(S.f.done)say(N("Tap the 🎁 to open your surprise."),true);
+  else say(cont?N("Welcome back! You're at "+SC[S.scene].name+".")+L(helper(),"Stuck? Tap Ask for help."):intro(),true);
+  clearNav();
+}
+function showEnd(){document.getElementById("endScore").textContent=`You scored ${S.score} out of 100`;document.getElementById("end").classList.remove("hide");setTimeout(()=>{if(musicOn)playEnd()},300)}
+function restart(fromEnd){
+  if(!fromEnd&&!confirmRestart())return;
+  S=fresh();document.getElementById("end").classList.add("hide");render();say(intro(),true);clearNav();
+}
+let rTap=0;function confirmRestart(){const now=Date.now();if(now-rTap<3000)return true;rTap=now;say(N("Tap ↺ again to start the game from the beginning."),true);return false}
+
+/* title art */
+document.getElementById("tLa").innerHTML=nana(110,140,{arms:"up",mouth:"grin"})+ken(160,140,{arms:"point"});
+document.getElementById("tDa").innerHTML=biscuit(60,142,1,{});
+document.getElementById("tCake").innerHTML=`<g transform="translate(230,136)"><rect x="-22" y="-32" width="44" height="32" fill="#d7a35d"/><path d="M0,-32 v32 M-22,-16 h44" stroke="#e91e63" stroke-width="3"/><path d="M-7,-36 q7,-7 7,4 q0,-11 7,-4" stroke="#e91e63" stroke-width="2.5" fill="none"/></g>`+goldPiece(262,98,1.3);
+if(!load()||load().score===0)document.getElementById("contBtn").classList.add("hide");
+showMusBtn();render();
+</script>
+</body>
+</html>

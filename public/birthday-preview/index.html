@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b4c">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Your free preview · Sybursoft</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f3b4c;color:#f4efe6;font-family:Verdana,Geneva,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;padding:6px 8px 16px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 2px 6px}
+#top b{color:#ffd166}
+#stage{width:100%;display:block;border-radius:10px;background:#000;touch-action:manipulation}
+.hot{cursor:pointer}
+.hot:active{opacity:.7}
+.lbl{font-size:9px;fill:#fff;stroke:#000;stroke-opacity:.75;stroke-width:3px;paint-order:stroke;pointer-events:none;font-weight:bold}
+.ring{animation:ring .5s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes ring{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.twinkle{animation:tw 1.6s infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.bob{animation:bob 1.4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+.spin{animation:spin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dance{animation:dnc .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+@keyframes dnc{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#msg{background:#fffaf0;color:#222;border-radius:10px;padding:10px 12px;margin-top:8px;min-height:120px;font-size:14px;line-height:1.45}
+#msg p{margin:0 0 6px}
+#msg p:last-child{margin-bottom:0}
+.okb{background:#ffd166;color:#0f3b4c;border:0;border-radius:8px;padding:8px 22px;font-weight:bold;font-size:14px;cursor:pointer;font-family:inherit}
+#msg .n{font-style:italic;color:#444}
+#msg b.who{color:#0f3b4c}
+#inv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;min-height:44px}
+#inv .t{font-size:12px;color:#c9d6d2;margin-right:2px}
+.item{background:#17556b;border:2px solid #2f7a91;color:#fff;border-radius:8px;padding:6px 9px;font-size:13px;cursor:pointer}
+.item.sel{border-color:#ffd166;background:#21708a}
+#btns{display:flex;gap:6px;margin-top:8px}
+#btns button,.big{flex:1;background:#ffd166;color:#0f3b4c;border:0;border-radius:8px;padding:10px 6px;font-weight:bold;font-size:14px;cursor:pointer;font-family:inherit}
+#btns button.alt{background:#1d5f74;color:#fff;flex:0 0 auto;padding:10px 12px}
+.ov{position:fixed;inset:0;background:rgba(8,36,48,.96);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px;overflow:auto}
+.card{max-width:440px;width:100%;text-align:center}
+.card h1{color:#ffd166;font-size:26px;margin:6px 0 4px;line-height:1.15}
+.card h2{font-size:15px;font-weight:normal;margin:0 0 12px;color:#d4e2de}
+.card p{font-size:14px;line-height:1.5;color:#eaf1ee}
+.card .big{display:block;width:100%;margin:8px 0}
+.card .sm{font-size:11px;letter-spacing:2px;color:#9cc7d4;margin-top:14px}
+.xcard{background:#fffaf0;color:#222;border-radius:14px;padding:18px 16px;border:6px solid #e91e63;box-shadow:0 0 0 4px #ffd54f}
+.xcard h1{color:#e91e63}
+.xcard p{color:#222}
+.xcard .msgtxt{font-size:19px;line-height:1.4;font-family:Georgia,serif;color:#0f3b4c;margin:12px 0}
+.rv{background:radial-gradient(circle at 50% 40%,#1a5a70,#061c26 75%);overflow:hidden auto}
+.rvin{position:relative;z-index:2;width:100%;max-width:460px;margin:auto;text-align:center}
+.rvtop{font-size:19px;line-height:1.4;min-height:54px;margin-bottom:18px}
+.tiles{display:grid;gap:12px;margin-bottom:24px}
+.tile{height:104px;border-radius:16px;background:linear-gradient(135deg,#a9791c,#d9a62e);border:4px solid #ffe082;display:flex;align-items:center;justify-content:center;color:#fff3c4;font:bold 54px Georgia,serif}
+.tile.up{background:linear-gradient(135deg,#ffe082,#ffc107);color:#7a1140}
+.tile.last{background:linear-gradient(135deg,#ff80ab,#e91e63);color:#fff;font-size:72px;height:130px}
+.tile.next{animation:pls .5s infinite alternate}@keyframes pls{to{transform:scale(1.04);box-shadow:0 0 26px #ffd54f}}
+.tile.flip{animation:flp .7s}@keyframes flp{0%{transform:rotateX(90deg) scale(.8)}60%{transform:rotateX(0) scale(1.12)}100%{transform:none}}
+.rvb{display:block;width:100%;padding:16px 8px!important;font-size:18px!important}
+.huge{white-space:nowrap;font:bold 40px/1.05 Georgia,serif;margin:0 0 6px;color:#fff;animation:flp .8s}.huge em{display:block;font-style:normal;font-size:104px;color:#ff80ab;text-shadow:0 0 30px #e91e63}
+.rvsvg{width:100%;display:block;overflow:visible}.hop{animation:hop .38s infinite alternate ease-out}.hop.b{animation-delay:-.2s}@keyframes hop{to{transform:translateY(-12px)}}
+.rvsub{font-size:24px;margin:10px 0}.rvsub b{color:#ffd54f;font-size:30px}
+.rvsay{background:#fffaf0;color:#222;border-radius:12px;padding:10px 14px;text-align:left;font-size:15px;line-height:1.4;margin-bottom:12px}.rvsay p{margin:0 0 5px}
+.cf{position:fixed;top:-20px;width:10px;height:16px;z-index:1;animation:cff 3s linear infinite}@keyframes cff{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-height:700px){.huge{font-size:34px}.huge em{font-size:80px}.rvsub{font-size:20px;margin:4px 0}.rvsay{font-size:13.5px;padding:7px 12px;margin-bottom:8px}.rv{padding:8px 16px}}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;animation:fl .7s forwards}@keyframes fl{to{opacity:0}}
+.dark{background:radial-gradient(circle at 50% 25%,#23586b,#04161e 75%)}.cta{background:#e91e63!important;color:#fff!important;text-decoration:none;font-size:18px!important;padding:15px 8px!important}.full{text-align:left;font-size:14px;line-height:1.7;margin:10px auto;max-width:330px}.tag{display:inline-block;background:#ffd166;color:#0f3b4c;font-weight:bold;font-size:12px;letter-spacing:1px;border-radius:20px;padding:4px 12px}
+.hide{display:none!important}
+.wobble{animation:wob .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+@keyframes wob{from{transform:scaleX(1.06) scaleY(.94)}to{transform:scaleX(.95) scaleY(1.05)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"><span id="where">Birthday morning</span><span>Score <b id="score">0</b>/100</span></div>
+  <svg id="stage" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="msg"></div>
+  <div id="inv"></div>
+  <div id="btns">
+    <button class="alt" id="backBtn" onclick="goBack()" title="Go back">◀ Back</button>
+    <button class="alt" id="fwdBtn" onclick="goFwd()" title="Go forward again">▶</button>
+    <button id="hintBtn" onclick="hint()">💬 Ask for help</button>
+    <button class="alt" id="musBtn" onclick="toggleMusic()">🎵 Music on</button>
+    <button class="alt" onclick="restart()">↺</button>
+  </div>
+</div>
+
+<div class="ov" id="title"><div class="card">
+  <span class="tag">FREE PREVIEW</span>
+  <svg viewBox="0 0 300 150" width="100%" style="max-width:300px;margin-top:8px"><rect width="300" height="150" rx="12" fill="#fde7c8"/><rect y="118" width="300" height="32" fill="#b08968"/><g id="tArt"></g></svg>
+  <h1 id="tName"></h1><h2 id="tSub"></h2>
+  <p>It's your birthday. There should be cake. There is NO cake.</p>
+  <p style="font-size:12.5px;color:#c9d6d2">Tap people and things to look or talk. Tap something in your pockets, then tap where to use it.</p>
+  <button class="big" id="contBtn" onclick="startGame(true)">▶ Carry on where you left off</button>
+  <button class="big" id="newBtn" onclick="startGame(false)">🎂 Start the preview</button>
+  <div class="sm">A SYBURSOFT PRODUCTION</div></div></div>
+
+<div class="ov dark hide" id="end"><div class="card">
+  <svg viewBox="0 0 300 170" width="100%" style="max-width:340px"><rect width="300" height="170" rx="10" fill="#0b2530"/><path d="M95,170 V20 H205 V170Z" fill="#ffe9a8"/><path d="M95,170 L30,170 L95,120 M205,170 L270,170 L205,120" fill="#ffe9a8" opacity=".25"/><g fill="#0a1a22"><path d="M122,170 V108 Q122,88 150,88 Q178,88 178,108 V170Z"/><circle cx="150" cy="70" r="20"/><circle cx="131" cy="72" r="5"/><circle cx="169" cy="72" r="5"/><path d="M126,104 L104,120 L112,128 L130,118 M174,104 L196,120 L188,128 L170,118"/></g><circle cx="150" cy="70" r="20" fill="#5b4a6b"/><g transform="rotate(14 150 52)"><path d="M136,54 L150,30 L164,54Z" fill="#26c6da"/><path d="M141,46 h18 M145,38 h10" stroke="#ffeb3b" stroke-width="4"/><circle cx="150" cy="29" r="5" fill="#ff4081"/></g><circle cx="143" cy="67" r="4.5" fill="#fff"/><circle cx="157" cy="67" r="4.5" fill="#fff"/><circle cx="144" cy="68" r="2" fill="#111"/><circle cx="158" cy="68" r="2" fill="#111"/><path d="M150,76 q-8,-5 -17,3 q9,5 17,0 q8,5 17,0 q-9,-8 -17,-3z" fill="#111"/><path d="M150,95 l-11,-6 v12z M150,95 l11,-6 v12z" fill="#ff4081"/><g class="bob"><rect x="116" y="118" width="68" height="20" rx="3" fill="#f48fb1"/><rect x="124" y="104" width="52" height="15" rx="3" fill="#fff"/><path d="M137,104 v-9 M150,104 v-9 M163,104 v-9" stroke="#42a5f5" stroke-width="3"/><g class="twinkle" fill="#ff9800"><circle cx="137" cy="92" r="3"/><circle cx="150" cy="92" r="3"/><circle cx="163" cy="92" r="3"/></g></g></svg>
+  <p id="cl" style="font-size:18px;font-family:Georgia,serif"></p>
+  <h1 style="font-size:30px;letter-spacing:2px">TO BE CONTINUED…</h1>
+  <div class="full"><b>Your full game has:</b><br>✔ Up to 4 scenes, built around your story<br>✔ More of your people, places and in-jokes<br>✔ A big finish with your own message<br>✔ No PREVIEW stamp, and it's yours to keep</div>
+  <a class="big cta" id="buy" target="_blank" rel="noopener">🎁 Order the full game on Etsy</a>
+  <button class="big" style="background:#1d5f74;color:#fff" onclick="restart(true);startMusic()">↺ Play again</button>
+  <p style="font-size:12px" id="exp"></p></div></div>
+
+<div class="ov hide" id="gone"><div class="card"><h1>This preview has finished</h1><p>Previews last for 7 days. Loved it, or missed it? Message us on Etsy and we'll sort you out.</p><a class="big cta" id="buy2">🎁 See it on Etsy</a><div class="sm">A SYBURSOFT PRODUCTION</div></div></div>
+
+<script>
+"use strict";
+/* ---------- state ---------- */
+const KEY="sybursoft-preview-"+location.hash.slice(1,400);
+const fresh=()=>({scene:"kitchen",inv:[],sel:null,f:{},got:{},score:0,n:{}});
+let S=fresh();
+let started=false;
+function save(){if(!started)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.scene)return s}catch(e){}return null}
+
+const ITEMS={glass:{e:"🔍",n:"Magnifying glass"},note:{e:"📜",n:"Ransom note"},custard:{e:"🥣",n:"Carton of custard"}};
+const has=i=>S.inv.includes(i);
+function give(i){if(!has(i))S.inv.push(i);blip(660)}
+function drop(i){S.inv=S.inv.filter(x=>x!==i)}
+function award(k){if(!S.got[k]){S.got[k]=1;S.score+=10;setTimeout(()=>ding(),120)}}
+function cyc(k,arr){const i=(S.n[k]||0)%arr.length;S.n[k]=(S.n[k]||0)+1;return arr[i]}
+
+const L=(w,x)=>`<p><b class="who">${w}:</b> ${x}</p>`;
+const N=x=>`<p class="n">${x}</p>`;
+
+/* ---------- sound ---------- */
+let AC=null,soundOn=true;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,t0=0,type="triangle",v=.15){if(!soundOn)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const tt=a.currentTime+t0;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(v,tt+.01);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(a.destination);o.start(tt);o.stop(tt+d+.05)}
+function blip(f=520){tone(f,.12,0,"square",.05)}
+function ding(){[784,988,1319].forEach((f,i)=>tone(f,.35,i*.09,"triangle",.12))}
+function ringtone(){[0,.18,.5,.68].forEach(x=>tone(1320,.12,x,"square",.04))}
+function bong(){tone(110,.6,0,"sine",.25);tone(165,.4,0,"triangle",.1)}
+function sniffSfx(){[400,520,700,950].forEach((f,i)=>tone(f,.12,i*.07,"sawtooth",.05))}
+/* ---------- tunes (all public domain, each copied from one published transcription) ---------- */
+const KEYS={D:{F:1,C:1},G:{F:1},C:{}};
+function parseABC(str,key,unit){
+  const out=[];const re=/([\^_=]?)([A-Ga-gz])(\d*)(\/?)(\d*)|([<>])/g;let m,pend=null;
+  while((m=re.exec(str))){
+    if(m[6]){pend=m[6];continue}
+    let len=m[3]?+m[3]:1;if(m[4])len=len/(m[5]?+m[5]:2);
+    let d=len*unit;
+    if(pend&&out.length){const pr=out[out.length-1];if(pend===">"){pr.d*=1.5;d*=.5}else{pr.d*=.5;d*=1.5}}pend=null;
+    let f=0;
+    if(m[2]!=="z"){const U=m[2].toUpperCase(),oct=m[2]===U?4:5,semi={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[U];
+      const acc=m[1]==="^"?1:m[1]==="_"?-1:m[1]==="="?0:(key[U]||0);f=440*Math.pow(2,(12*(oct+1)+semi+acc-69)/12)}
+    out.push({f,d});
+  }
+  return out;
+}
+const TUNES={
+  /* Polly Put the Kettle On: Fiddler's Companion transcription (Traditional Tune Archive), repeats written out */
+  polly:{key:KEYS.D,beat:.19,
+    abc:"abag | fd d2 | Beed | cA A2 | abag | fd d2 | Bdce | d2z2 | abag | fd d2 | Beed | cA A2 | abag | fd d2 | Bdce | d2z2 | fdge | fddc | Beed | cA A2 | fdge | fdge | Bdce | d2 z2 | fdge | fddc | Beed | cA A2 | fdge | fdge | Bdce | d2 z2"},
+  /* Oh Dear! What Can the Matter Be: O'Neill-style air transcription X:620 (folktunefinder) */
+  ohdear:{key:KEYS.G,beat:.17,
+    abc:"d | dBc dBc | dBg dBG | cAB cAB | cAB cBA | dBc dBc | dBg dBG | DGc BcA | G3 z2 | B | d3 d3 | dBg dBG | c3 ccc | cAB cBA | d3 ddd | dBg dBG | DGc BcA | G3 z2"},
+  /* Happy Birthday (Good Morning to All, Mildred & Patty Hill, 1893): easy piano transcription, L:1/4 */
+  bday:{key:KEYS.G,beat:.36,
+    abc:"D3/4 D/4 E D | G F2 | D3/4 D/4 E D | A G2 | D3/4 D/4 d B | G F E | c3/4 c/4 B G | A G2"},
+  /* Twinkle Twinkle Little Star: latex4musicians twinkle.abc (CTAN), L:1/4, K:C, played twice */
+  twinkle:{key:KEYS.C,beat:.34,
+    abc:"CCGG|AAG2|FFEE|DDC2|GGFF|EED2|GGFF|EED2|CCGG|AAG2|FFEE|DDC2|z2 CCGG|AAG2|FFEE|DDC2|GGFF|EED2|GGFF|EED2|CCGG|AAG2|FFEE|DDC2"}
+};
+let musicNodes=[],musicTimer=null,musicIdx=0;
+function stopMusic(){clearTimeout(musicTimer);musicTimer=null;musicNodes.forEach(o=>{try{o.stop()}catch(e){}});musicNodes=[]}
+function playTune(id,vol){
+  const a=ac();if(!a)return 0;const T=TUNES[id];const notes=parseABC(T.abc,T.key,.5);
+  const t0=a.currentTime+.15;let tt=t0;
+  const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1800;lp.connect(a.destination);
+  for(const n of notes){const dur=n.d*T.beat*2;
+    if(n.f){const o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=n.f;
+      g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(vol,tt+.02);g.gain.exponentialRampToValueAtTime(vol*.3,tt+Math.max(.05,dur-.03));g.gain.linearRampToValueAtTime(0,tt+dur);
+      o.connect(g);g.connect(lp);o.start(tt);o.stop(tt+dur+.02);musicNodes.push(o);
+      const b=a.createOscillator(),bg=a.createGain();b.type="sine";b.frequency.value=n.f*2;bg.gain.setValueAtTime(0,tt);bg.gain.linearRampToValueAtTime(vol*.25,tt+.01);bg.gain.exponentialRampToValueAtTime(.0005,tt+dur);b.connect(bg);bg.connect(lp);b.start(tt);b.stop(tt+dur+.02);musicNodes.push(b)}
+    tt+=dur}
+  return tt-a.currentTime;
+}
+const SCENE_TUNE={kitchen:"ohdear"};let curTune="";
+let musicOn=true;try{musicOn=localStorage.getItem("sybursoft-preview-music")!=="off"}catch(e){}
+function showMusBtn(){const b=document.getElementById("musBtn");b.textContent=musicOn?"🎵 Music on":"🎵 Music off";b.style.opacity=musicOn?1:.6}
+function toggleMusic(){musicOn=!musicOn;try{localStorage.setItem("sybursoft-preview-music",musicOn?"on":"off")}catch(e){}showMusBtn();if(musicOn)startMusic();else stopMusic()}
+function startMusic(){stopMusic();if(!soundOn||!musicOn)return;const id=SCENE_TUNE[S.scene]||"polly";curTune=id;const len=playTune(id,.04);if(len)musicTimer=setTimeout(startMusic,(len+2)*1000)}
+function playEnd(){stopMusic();soundOn=true;playTune("twinkle",.1)}
+
+/* ---------- drawing ---------- */
+const SKP="#f6dac6", SKL="#f2cfae", SKB="#8a5a3a", SKT="#c99468";
+const DEFS=`<defs>
+<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa7dc"/><stop offset="1" stop-color="#bfe6f7"/></linearGradient>
+<pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f3e3c3"/><circle cx="10" cy="10" r="1.6" fill="#e2c999"/></pattern>
+<pattern id="lilac" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#eadcf5"/><path d="M12,6 l1.5,3 3.3,.5 -2.4,2.3 .6,3.3 -3,-1.6 -3,1.6 .6,-3.3 -2.4,-2.3 3.3,-.5z" fill="#d9c3ee"/></pattern>
+<pattern id="paper2" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#e9e1f3"/><path d="M0,11 h22" stroke="#d9cdea" stroke-width="2"/></pattern>
+</defs>`;
+function bdHair(st,c){
+  switch(st){
+    case"short":return `<path d="M-10,-90 Q-11,-102 0,-102 Q11,-102 10,-90 Q9,-96 0,-96.5 Q-9,-96 -10,-90Z" fill="${c}"/>`;
+    case"spiky":return `<path d="M-10,-90 L-9,-99 L-6,-96 L-4,-103 L-1,-98 L2,-104 L4,-98 L7,-102 L8,-96 L10,-90 Q9,-95 0,-95.5 Q-9,-95 -10,-90Z" fill="${c}"/>`;
+    case"bob":return `<path d="M-12,-80 Q-14,-98 0,-103 Q14,-98 12,-80 L9,-80 L9,-91 Q6,-96 0,-96 Q-6,-96 -9,-91 L-9,-80Z" fill="${c}"/>`;
+    case"bun":return `<circle cx="0" cy="-104" r="5.5" fill="${c}"/><path d="M-10,-89 Q-11,-102 0,-102 Q11,-102 10,-89 Q9,-96 0,-96.5 Q-9,-96 -10,-89Z" fill="${c}"/>`;
+    case"curly":{let h="";for(const [a,b] of [[-9,-92],[-7,-98],[-2,-101],[3,-101],[8,-97],[10,-91],[-10,-86],[10,-85]])h+=`<circle cx="${a}" cy="${b}" r="4.2" fill="${c}"/>`;return h}
+    case"bald":return `<path d="M-10,-88 Q-10.5,-84 -9,-82 M10,-88 Q10.5,-84 9,-82" stroke="${c}" stroke-width="3" fill="none"/>`;
+    case"perm":{let h="";for(const [a,b] of [[-9,-93],[-6,-99],[-1,-102],[4,-101],[8,-97],[10,-92],[-10,-87],[10,-87],[-3,-97],[3,-97]])h+=`<circle cx="${a}" cy="${b}" r="3.6" fill="${c}"/>`;return h}
+    case"pigtails":return `<path d="M-10,-89 Q-11,-102 0,-102 Q11,-102 10,-89 Q9,-96 0,-96.5 Q-9,-96 -10,-89Z" fill="${c}"/><circle cx="-12" cy="-90" r="4" fill="${c}"/><circle cx="12" cy="-90" r="4" fill="${c}"/><circle cx="-10" cy="-93" r="1.6" fill="#e91e63"/><circle cx="10" cy="-93" r="1.6" fill="#e91e63"/>`;
+    case"ponytail":return `<path d="M8,-96 Q19,-92 15,-74 Q13,-84 9,-90Z" fill="${c}"/><path d="M-10,-89 Q-11,-102 0,-102 Q11,-102 10,-89 Q9,-96 0,-96.5 Q-9,-96 -10,-89Z" fill="${c}"/>`;
+  }return""}
+function person(x,y,s,o){
+  const k=o.skin||SKL, top=o.top||"#3b82c4", bot=o.bot||"#334", shoe=o.shoe||"#222";
+  const hands={down:[[-14,-50],[14,-50]],up:[[-21,-99],[21,-99]],wave:[[-14,-50],[21,-98]],hold:[[-8,-58],[8,-58]],hips:[[-6,-54],[6,-54]],point:[[-14,-50],[24,-80]],behind:[[-8,-52],[8,-52]],clap:[[-3,-74],[3,-74]],dab:[[-14,-50],[18,-62]]}[o.arms||"down"];
+  let g=`<g transform="translate(${x},${y}) scale(${s})${o.flip?' scale(-1,1)':''}"><g ${o.cls?`class="${o.cls}"`:''}>`;
+  g+=`<rect x="-11" y="-5" width="10" height="5" rx="2" fill="${shoe}"/><rect x="1" y="-5" width="10" height="5" rx="2" fill="${shoe}"/>`;
+  if(o.dress) g+=`<rect x="-7.5" y="-22" width="4" height="17" fill="${o.tights||k}"/><rect x="3.5" y="-22" width="4" height="17" fill="${o.tights||k}"/>`;
+  else g+=`<rect x="-8" y="-37" width="5" height="32" fill="${bot}"/><rect x="3" y="-37" width="5" height="32" fill="${bot}"/>`;
+  if(o.dress) g+=`<path d="M-11,-52 L11,-52 L16,-19 L-16,-19Z" fill="${o.dress}"/>`;
+  else g+=`<path d="M-10,-52 h20 l1,16 h-22z" fill="${bot}"/>`;
+  if(o.behindItem) g+=o.behindItem;
+  g+=`<path d="M-11,-78 h22 l1,27 h-24z" fill="${top}"/>`;
+  if(o.cardi) g+=`<path d="M-11,-78 h6 l-1,27 h-6z M11,-78 h-6 l1,27 h6z" fill="${o.cardi}"/>${[-70,-64,-58].map(yy=>`<circle cx="-4.6" cy="${yy}" r=".9" fill="#fff"/>`).join("")}`;
+  if(o.apron) g+=`<path d="M-8,-70 h16 v34 h-16z" fill="${o.apron}"/>`;
+  if(o.tie) g+=`<path d="M0,-77 l2.5,3 l-1.5,14 l-1,2 l-1,-2 l-1.5,-14z" fill="${o.tie}"/>`;
+  const slv=o.cardi||top;
+  for(const [hx,hy] of hands){const sx=hx<0?-11:11;g+=`<path d="M${sx},-74 L${hx},${hy}" stroke="${slv}" stroke-width="5" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="2.8" fill="${k}"/>`}
+  if(o.hold) g+=`<g transform="translate(${hands[1][0]},${hands[1][1]})">${o.hold}</g>`;
+  if(o.beads) g+=`<path d="M-6,-78 Q0,-70 6,-78" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="1.5 1.2"/>`;
+  g+=`<rect x="-2.5" y="-82" width="5" height="5" fill="${k}"/><circle cx="0" cy="-90" r="9.5" fill="${k}"/>`;
+  g+=bdHair(o.hair||"short",o.hc||"#5a3a22");
+  if(o.hat) g+=o.hat;
+  const ey=o.eyes||"open";
+  if(ey==="sleep") g+=`<path d="M-5.2,-90 Q-3.4,-88.5 -1.6,-90 M1.6,-90 Q3.4,-88.5 5.2,-90" stroke="#3a2414" stroke-width="1.1" fill="none"/>`;
+  else if(ey==="wide") g+=`<circle cx="-3.4" cy="-90.5" r="2.2" fill="#fff" stroke="#3a2414" stroke-width=".6"/><circle cx="3.4" cy="-90.5" r="2.2" fill="#fff" stroke="#3a2414" stroke-width=".6"/><circle cx="-3.4" cy="-90.5" r="1" fill="#3a2414"/><circle cx="3.4" cy="-90.5" r="1" fill="#3a2414"/>`;
+  else if(ey==="side") g+=`<circle cx="-2.4" cy="-90" r="1.35" fill="#3a2414"/><circle cx="4.4" cy="-90" r="1.35" fill="#3a2414"/>`;
+  else g+=`<circle cx="-3.4" cy="-90" r="1.35" fill="#3a2414"/><circle cx="3.4" cy="-90" r="1.35" fill="#3a2414"/>`;
+  if(o.glasses) g+=`<circle cx="-3.6" cy="-90" r="3" fill="none" stroke="#7b1fa2" stroke-width="1"/><circle cx="3.6" cy="-90" r="3" fill="none" stroke="#7b1fa2" stroke-width="1"/><path d="M-.6,-90 h1.2" stroke="#7b1fa2" stroke-width="1"/>`;
+  if(o.blush) g+=`<circle cx="-6" cy="-86.5" r="1.8" fill="#f28b9b" opacity=".7"/><circle cx="6" cy="-86.5" r="1.8" fill="#f28b9b" opacity=".7"/>`;
+  if(o.tache) g+=`<path d="M-5,-85.5 Q0,-88 5,-85.5 Q0,-86.5 -5,-85.5Z" fill="${o.tache}" stroke="${o.tache}" stroke-width="1.3"/>`;
+  if(o.lips) g+=`<path d="M-3.2,-85 Q0,-83 3.2,-85 Q0,-84 -3.2,-85Z" fill="${o.lips}" stroke="${o.lips}"/>`;
+  const m=o.mouth||"smile";
+  if(m==="smile") g+=`<path d="M-3.6,-85 Q0,-82 3.6,-85" stroke="#7a3f2a" stroke-width="1.1" fill="none"/>`;
+  if(m==="grin") g+=`<path d="M-4.2,-86 Q0,-81 4.2,-86Z" fill="#fff" stroke="#7a3f2a" stroke-width=".7"/>`;
+  if(m==="o") g+=`<ellipse cx="0" cy="-84.5" rx="1.8" ry="2.3" fill="#5a2a1a"/>`;
+  if(m==="worry") g+=`<path d="M-3.6,-83.5 Q0,-86 3.6,-83.5" stroke="#7a3f2a" stroke-width="1.1" fill="none"/>`;
+  if(m==="flat") g+=`<path d="M-3,-84.5 h6" stroke="#7a3f2a" stroke-width="1.1"/>`;
+  g+=`</g></g>`;return g}
+
+function bunting(y,w=52){return [0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*w},${y} L${i*w+w/2},${y+18} L${i*w+w},${y}" fill="${["#e53935","#fdd835","#43a047","#1e88e5"][i%4]}"/>`).join("")+`<path d="M0,${y} Q200,${y+14} 400,${y}" stroke="#7a5a3a" stroke-width="1.2" fill="none"/>`}
+const sparkle=(x,y,r=6)=>`<g class="twinkle" transform="translate(${x},${y})"><path d="M0,-${r} L${r*.28},-${r*.28} L${r},0 L${r*.28},${r*.28} L0,${r} L-${r*.28},${r*.28} L-${r},0 L-${r*.28},-${r*.28}Z" fill="#fff3a6"/></g>`;
+/* the cast (all made up) */
+/* ---------- who it's for (carried in the link after the #) ---------- */
+const ETSY="https://etsy.me/4lzIJ0T";
+const DEMO={n:"Dave",a:"50",sl:"man",sh:"brown",ss:"light",sg:0,h:"Carol",hl:"woman",hh:"blonde",hs:"light",p:"Biscuit",pt:"dog",f:"Fishing",c:"I'll do it tomorrow",t:"Lichfield"};
+const esc=s=>String(s==null?"":s).replace(/[&<>"'`]/g,m=>"&#"+m.charCodeAt(0)+";");
+const RAW=(()=>{try{const h=location.hash.slice(1);if(!h)return DEMO;const b=atob(h.replace(/-/g,"+").replace(/_/g,"/"));const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));return o&&typeof o==="object"&&!Array.isArray(o)?o:DEMO}catch(e){return DEMO}})();
+const LIM={n:14,a:3,h:14,p:14,f:22,c:60,t:22};
+const C={};for(const k in LIM)C[k]=esc(String(RAW[k]||"").trim().slice(0,LIM[k]));
+if(!C.n)C.n=DEMO.n;if(!C.h)C.h="Your helper";
+const raw=k=>String(RAW[k]||"").trim().slice(0,LIM[k]);
+const hasPet=!!C.p, PET=hasPet?C.p:"Next door's cat", CAT=!hasPet||RAW.pt==="cat";
+const EXPIRED=RAW.x&&Date.now()/864e5>RAW.x;
+const HC={blonde:"#e6c15a",brown:"#6b4423",black:"#1f1a17",ginger:"#c8602a",grey:"#c9ced2",white:"#eeeeee"},SKN={light:SKL,medium:SKT,dark:SKB};
+const own=(o,k,d)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:d;
+const LOOK={
+ man:{hair:"short",bot:"#37474f"},woman:{hair:"bob",dress:"#5c6bc0"},oldman:{hair:"bald",bot:"#455a64",cardi:"#5d4037"},oldwoman:{hair:"perm",dress:"#5c6bc0",cardi:"#7e57c2"},
+ boy:{hair:"spiky",bot:"#1e88e5",kid:1},girl:{hair:"pigtails",dress:"#ff8f00",kid:1}};
+const guy=(x,y,lk,hc,sk,top,o)=>{const l=own(LOOK,lk,LOOK.man);return person(x,y,l.kid?.76:1,Object.assign({top,blush:true,skin:own(SKN,sk,SKL),hc:own(HC,hc,"#6b4423")},l,l.dress?{tights:own(SKN,sk,SKL)}:{},o))};
+const kid=lk=>!!own(LOOK,lk,LOOK.man).kid;
+const phat=`<path d="M-7,-98 L1,-120 L8,-99Z" fill="#e91e63"/><path d="M-4,-107 L5,-106" stroke="#ffd54f" stroke-width="2.5"/><circle cx="1" cy="-120" r="3" fill="#ffd54f"/>`;
+const star=(x,y,o={})=>guy(x,y,RAW.sl,RAW.sh,RAW.ss,"#26a69a",Object.assign({hat:phat,glasses:!!RAW.sg},o));
+const mate=(x,y,o={})=>guy(x,y,RAW.hl,RAW.hh,RAW.hs,"#ef6c00",o);
+function dog(x,y,s,o){const B="#e0b062",D="#a0662a";return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-12" y="-9" width="4" height="9" rx="2" fill="${B}"/><rect x="-5" y="-9" width="4" height="9" rx="2" fill="${B}"/><rect x="5" y="-9" width="4" height="9" rx="2" fill="${B}"/><rect x="11" y="-9" width="4" height="9" rx="2" fill="${B}"/><ellipse cx="0" cy="-13" rx="16" ry="8" fill="${B}"/><path d="M-16,-15 Q-24,-24 -20,-30" stroke="${B}" stroke-width="3.5" fill="none" stroke-linecap="round" class="dance"/><circle cx="17" cy="-22" r="8" fill="${B}"/><ellipse cx="11" cy="-20" rx="3.5" ry="6.5" fill="${D}"/><circle cx="16" cy="-24" r="1.3" fill="#222"/><circle cx="21" cy="-24" r="1.3" fill="#222"/><ellipse cx="24" cy="-19" rx="2.2" ry="1.7" fill="#111"/>${o?`<path d="M18,-16 q4,4 8,0 q0,-3 -4,-2 q-3,-2 -4,2" fill="#fff"/>`:""}</g>`}
+function cat(x,y,s,o){const B="#78909c";return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-10,-4 Q-24,-6 -20,-22" stroke="${B}" stroke-width="4" fill="none" stroke-linecap="round" class="dance"/><ellipse cx="0" cy="-10" rx="11" ry="11" fill="${B}"/><rect x="-8" y="-6" width="5" height="6" rx="2" fill="#fff"/><rect x="3" y="-6" width="5" height="6" rx="2" fill="#fff"/><path d="M-8,-28 l-1,-10 l7,5 M8,-28 l1,-10 l-7,5" fill="${B}"/><circle cx="0" cy="-26" r="9" fill="${B}"/><circle cx="-3.4" cy="-27" r="1.7" fill="#c6ff00"/><circle cx="3.4" cy="-27" r="1.7" fill="#c6ff00"/><circle cx="-3.4" cy="-27" r=".8"/><circle cx="3.4" cy="-27" r=".8"/><path d="M-1.3,-23.5 h2.6 l-1.3,1.6z" fill="#f48fb1"/>${o?`<path d="M-5,-21 q5,5 10,0 q0,-2 -5,-1 q-5,-1 -5,1" fill="#fff"/>`:""}</g>`}
+const pet=(x,y,s,o)=>(CAT?cat:dog)(x,y,s,o);
+/* fit any length of wording in a box */
+const fit=(x,y,w,size,t,plain,fill,extra="")=>{const est=plain.length*size*.68;return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="bold" fill="${fill}" font-family="Verdana,Arial" ${est>w?`textLength="${w}" lengthAdjust="spacingAndGlyphs"`:""} ${extra}>${t}</text>`};
+const WM=`<g pointer-events="none" opacity=".2" fill="#fff" stroke="#000" stroke-width=".5" font-family="Verdana,Arial" font-weight="bold" font-size="34">${[[-20,120],[120,215],[60,320]].map(([x,y])=>`<text x="${x}" y="${y}" transform="rotate(-20 ${x} ${y})">PREVIEW · SYBURSOFT</text>`).join("")}</g>`;
+/* ---------- the scene ---------- */
+const SC={};
+SC.kitchen={name:"Birthday morning",
+bg:()=>`<rect width="400" height="232" fill="#fde7c8"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${i*44+20},0 v232" stroke="#f8d9ab" stroke-width="10"/>`).join("")}
+<rect y="230" width="400" height="70" fill="#b08968"/>${[0,1,2,3].map(i=>`<path d="M0,${246+i*16} h400" stroke="#9c7657"/>`).join("")}${bunting(0)}
+<rect x="84" y="24" width="222" height="26" rx="3" fill="#fff" stroke="#e91e63" stroke-width="3"/>${fit(195,42,206,14,"HAPPY "+(C.a?C.a+(+raw("a")%100>10&&+raw("a")%100<14?"TH":["TH","ST","ND","RD"][+raw("a")%10]||"TH")+" ":"")+"BIRTHDAY "+C.n.toUpperCase().replace(/&#(\d+);/g,"&#$1;")+"!","HAPPY 50TH BIRTHDAY "+raw("n"),"#e91e63")}
+<rect x="80" y="64" width="78" height="56" fill="#8ed0f2" stroke="#fff" stroke-width="5"/><path d="M119,64 v56 M80,92 h78" stroke="#fff" stroke-width="3"/>
+<rect x="72" y="168" width="104" height="7" fill="#8d6e63"/><rect x="74" y="175" width="100" height="57" fill="#81c784"/><rect x="128" y="196" width="40" height="34" fill="#a5d6a7" stroke="#66bb6a"/>
+<rect x="196" y="208" width="104" height="7" rx="2" fill="#8d6e63"/><rect x="204" y="215" width="6" height="58" fill="#795548"/><rect x="286" y="215" width="6" height="58" fill="#795548"/>`,
+objs:()=>[
+ {id:"poster",d:`<rect x="190" y="66" width="106" height="66" fill="#1565c0" stroke="#ffd54f" stroke-width="4"/>${fit(243,84,92,9,C.n.toUpperCase(),raw("n"),"#fff")}<text x="243" y="98" text-anchor="middle" font-size="7.5" fill="#ffd54f" font-family="Verdana">WORLD CHAMPION AT</text>${fit(243,117,94,13,C.f||"Being Brilliant",raw("f")||"Being Brilliant","#fff")}`,h:[188,64,110,70],l:"Poster",ly:144},
+ {id:"fridge",d:`<rect x="10" y="98" width="54" height="134" rx="5" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/><path d="M10,142 h54" stroke="#b0bec5" stroke-width="2"/><rect x="54" y="116" width="4" height="18" rx="2" fill="#78909c"/><rect x="54" y="152" width="4" height="30" rx="2" fill="#78909c"/><rect x="18" y="108" width="14" height="12" fill="#ffd54f"/><circle cx="24" cy="160" r="4" fill="#e53935"/>`,h:[8,96,58,136],l:"Fridge",ly:92},
+ {id:"drawer",d:`<rect x="80" y="180" width="42" height="17" fill="#a5d6a7" stroke="#66bb6a"/><circle cx="101" cy="189" r="2.5" fill="#ffd54f"/>`+(S.got.glass?"":sparkle(120,178,5)),h:[74,172,54,30],l:"Drawer",ly:164},
+ {id:"stand",d:`<g transform="translate(248,208)"><rect x="-3" y="-16" width="6" height="16" fill="#cfd8dc"/><ellipse cx="0" cy="-1" rx="14" ry="3" fill="#cfd8dc"/><ellipse cx="0" cy="-18" rx="30" ry="5" fill="#fff" stroke="#b0bec5"/>${[-18,-9,2,11,19].map((a,i)=>`<circle cx="${a}" cy="${-19-(i%2)*2}" r="${1.4+i%3*.5}" fill="#8d5a2b"/>`).join("")}<path d="M4,-22 q5,-4 9,0z" fill="#f48fb1"/>${S.got.clue?"":`<text x="0" y="-32" text-anchor="middle" font-size="20" font-weight="bold" fill="#e53935" class="bob" font-family="Verdana">?</text>`}</g>`,h:[214,164,68,46],l:"Empty cake stand",ly:226},
+ {id:"door",d:`<rect x="326" y="82" width="62" height="150" rx="3" fill="#6d4c41"/><rect x="334" y="92" width="46" height="50" fill="#b3e5fc"/>${S.got.custard?`<path d="M342,142 v-18 q0,-9 9,-9 l3,-13 l4,13 q9,0 9,9 v18z" fill="#26323a" opacity=".8" class="bob"/>`:""}<path d="M357,92 v50 M334,117 h46" stroke="#6d4c41" stroke-width="3"/><circle cx="376" cy="164" r="3.5" fill="#ffd54f"/>`,h:[324,80,66,146],l:"Back door",ly:76},
+ {id:"mate",d:mate(148,292,{arms:S.f.told?"hips":"up",mouth:S.f.told?"worry":"o",eyes:S.f.told?"open":"wide"}),h:kid(RAW.hl)?[132,208,34,86]:[132,186,34,106],l:raw("h")||"Your helper",ly:kid(RAW.hl)?208:182},
+ {id:"star",d:star(200,292,{arms:S.f.told?"down":"wave",mouth:S.f.told?"flat":"grin"}),h:kid(RAW.sl)?[184,202,34,92]:[184,178,30,114],l:raw("n")+" (you)",ly:298},
+ {id:"pet",d:pet(262,292,1.15,true),h:[232,250,62,44],l:hasPet?raw("p"):"Next door's cat",ly:246}
+]};
+/* ---------- render ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function render(){
+  const sc=SC[S.scene];
+  let svg=DEFS+sc.bg();
+  const objs=sc.objs().filter(o=>!o.hide);
+  for(const o of objs)if(o.d)svg+=o.d;
+  let labels="";
+  for(const o of objs){
+    const [x,y,w,h]=o.h;
+    svg+=`<g class="hot" onclick="act('${o.id}')"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity="0"/>${o.e?`<text class="${o.cls||""}" x="${x+w/2}" y="${y+h/2+o.s*.36}" font-size="${o.s}" text-anchor="middle">${o.e}</text>`:""}</g>`;
+    if(o.l){const tw=o.l.length*5.3;const lx=clamp(x+w/2,tw/2+3,400-tw/2-3);const ly=o.ly||(y+h+10);labels+=`<text class="lbl" x="${lx}" y="${clamp(ly,10,297)}" text-anchor="middle">${esc(o.l)}</text>`}
+  }
+  document.getElementById("stage").innerHTML=svg+WM+labels;
+  document.getElementById("where").textContent=sc.name;
+  document.getElementById("score").textContent=S.score;
+  const inv=document.getElementById("inv");
+  inv.innerHTML=`<span class="t">Your pockets:</span>`+(S.inv.length?S.inv.map(i=>`<span class="item${S.sel===i?" sel":""}" onclick="pick('${i}')">${ITEMS[i].e} ${ITEMS[i].n}</span>`).join(""):`<span class="t" style="font-style:italic">empty for now. Things you pick up go here.</span>`);
+  save();
+}
+/* back / forward */
+let UNDO=[],REDO=[],PRE=null;
+function mark(){PRE=snap()}
+function snap(){return {s:JSON.stringify(S),m:document.getElementById("msg").innerHTML}}
+function say(h,noRec){
+  if(!noRec&&S){UNDO.push(PRE||snap());PRE=null;if(UNDO.length>200)UNDO.shift();REDO=[]}
+  document.getElementById("msg").innerHTML=h;showNav();
+}
+function restoreSnap(x){const was=S.scene;S=JSON.parse(x.s);if(S.scene!==was&&musicOn)setTimeout(startMusic,200);render();document.getElementById("msg").innerHTML=x.m;showNav()}
+function goBack(){if(!UNDO.length)return;REDO.push(snap());restoreSnap(UNDO.pop());blip(380)}
+function goFwd(){if(!REDO.length)return;UNDO.push(snap());restoreSnap(REDO.pop());blip(520)}
+function clearNav(){UNDO=[];REDO=[];showNav()}
+function showNav(){const b=document.getElementById("backBtn"),f=document.getElementById("fwdBtn");if(!b)return;b.disabled=!UNDO.length;f.disabled=!REDO.length;b.style.opacity=UNDO.length?1:.4;f.style.opacity=REDO.length?1:.4}
+function pick(i){mark();blip(440);if(S.sel===i){S.sel=null;say(N("You put it back in your pocket."))}else{S.sel=i;say(N(`You're holding the <b>${ITEMS[i].n.toLowerCase()}</b>. Now tap who or what to use it on.`))}render()}
+function go(sc,h){S.scene=sc;S.sel=null;render();say(h);blip(330);if(musicOn&&SCENE_TUNE[sc]!==curTune)setTimeout(startMusic,400)}
+
+/* ---------- logic ---------- */
+const H={};
+const nope=it=>cyc("nope",[N(`You wave the ${ITEMS[it].n.toLowerCase()} about. Nothing happens.`),N("That's not going to help here."),N(`No luck. Ask ${C.h} if you're stuck!`)]);
+H.mate=it=>{if(it)return nope(it);
+  if(!S.f.told){S.f.told=1;return L(C.h,`${C.n}! It's a disaster! Your birthday cake… it's GONE!`)+L(C.n,"Gone? Gone WHERE?")+L(C.h,`If I knew that, it wouldn't be gone!${C.t?` I screamed so loud they heard me all over ${C.t}.`:""} We need clues. There's a magnifying glass in that drawer.`)}
+  return cyc("m",[L(C.h,"Three layers, that cake. THREE. And your name on it in blue icing."),L(C.h,`Don't look at me. I only licked the spoon.`),L(C.h,`Birthdays with you are never quiet, are they, ${C.n}?`)])};
+H.star=it=>{if(it)return nope(it);return cyc("s",[C.c?N("What would you normally say at a time like this?")+L(C.n,`“${C.c}”`)+L(C.h,"Every. Single. Time."):N(`You. ${C.n}. Birthday star and, as of this morning, detective.`),N("You straighten your party hat. It makes you look 40% more official.")])};
+H.poster=it=>{if(it)return nope(it);return N(`<b>${C.n}, World Champion at ${C.f||"Being Brilliant"}.</b>`)+L(C.h,`Who gave you that title?`)+L(C.n,"I did.")};
+H.drawer=it=>{if(it)return nope(it);if(!S.got.glass){award("glass");give("glass");return N("Takeaway menus, dead batteries, a key that fits nothing… and a <b>magnifying glass</b>! You're officially a detective.")}return N("Just the menus and the mystery key. Every house has one.")};
+H.stand=it=>{
+  if(it==="glass"){award("clue");drop("glass");give("note");return N("You peer closely at the crumbs. Chocolate. Still warm. And tucked underneath, a <b>note</b> in wobbly handwriting:")+N("<b>“I HAVE YOUR CAKE. Bring CUSTARD to the back door. Come alone. Tell no one.”</b>")+L(C.h,"I'm standing right here. I can read it.")}
+  if(it)return nope(it);return S.got.clue?N("Crumbs. Sad, lonely crumbs."):N("The cake stand is empty. Nothing but crumbs. You'd need to look a lot closer to spot a clue.")};
+H.pet=it=>{
+  if(it==="note"){award("alibi");drop("note");return N(`You show ${PET} the note. ${PET} sniffs it, looks very guilty about the icing round ${hasPet?"that furry little face":"its whiskers"}… and then points a paw at the <b>fridge</b>.`)+L(C.h,`${PET} only had a lick. It's the custard we need. Check the fridge!`)}
+  if(it)return nope(it);return S.got.alibi?N(`${PET} is keeping one eye on the back door. What's out there?`):N(`${PET} has icing round the mouth. Suspicious. VERY suspicious. Perhaps show ${PET} some evidence?`)};
+H.fridge=it=>{if(it)return nope(it);if(!S.got.custard){award("custard");give("custard");[1.0,1.35,1.7].forEach(t=>tone(95,.22,t,"triangle",.3));return N("Half a lemon, something in foil nobody dares open, and a carton of <b>custard</b>. You take the custard.")+N("<b>KNOCK. KNOCK. KNOCK.</b>")+L(C.h,`${C.n}… there's somebody at the back door!`)}return N("The thing in the foil just moved.")};
+H.door=it=>{if(it&&it!=="custard")return nope(it);S.f.done=1;setTimeout(cliff,900);return N("Custard in hand, you turn the handle. The door creaks open…")};
+function drum(s){for(let i=0;i<s*16;i++)tone(85+(i%2)*12,.09,i/16,"triangle",.05+.12*i/(s*16))}
+function cliff(){
+  stopMusic();drum(1.4);[[196,1.5],[185,1.7],[131,1.9]].forEach(([f,t])=>{tone(f,1.3,t,"sawtooth",.07);tone(f/2,1.3,t,"triangle",.2)});
+  document.getElementById("end").classList.remove("hide");document.getElementById("end").scrollTop=0;
+}
+function act(id){
+  if(S.f.done){cliff();return}
+  mark();
+  const it=S.sel;S.sel=null;
+  const h=H[id];
+  let out=tooSoon(id,it);
+  if(out){render();say(out);blip(300);return}
+  out=h?h(it):"";
+  if(out==null)out="";
+  render();
+  if(out)say(out);
+  if(id!=="phone")blip(500);
+}
+
+/* ---------- the order things must happen in ---------- */
+const STEPS={kitchen:[
+ {d:()=>S.f.told,a:["mate"],h:"Over here! Come and talk to me!"},
+ {d:()=>S.got.glass,a:["drawer"],h:"There's a magnifying glass in the drawer."},
+ {d:()=>S.got.clue,a:["stand+glass"],h:"Look at the cake stand with the magnifying glass. Tap it in your pockets, then tap the stand."},
+ {d:()=>S.got.alibi,a:["pet+note"],h:`Show the note to ${PET}. Tap the note, then ${PET}.`},
+ {d:()=>S.got.custard,a:["fridge"],h:"Custard! Look in the fridge."},
+ {d:()=>S.f.done,a:["door","door+custard"],h:"Go on then. Open the back door. I'll be right behind you. Well behind you."}]};
+function curStep(){const st=STEPS[S.scene]||[];const i=st.findIndex(x=>!x.d());return i<0?st.length:i}
+const helper=()=>C.h;
+function tooSoon(id,it){
+  const st=STEPS[S.scene]||[];const k=it?id+"+"+it:id;const cur=curStep();
+  const j=st.findIndex(x=>!x.d()&&x.a.includes(k));
+  if(j<0||j<=cur)return null;
+  return cyc("soon",[N("Not yet."),N("Hang on, not just yet."),N("One thing at a time, detective.")])+L(helper(),st[cur].h);
+}
+function hint(){
+  mark();
+  const st=STEPS[S.scene]||[];const c=curStep();
+  blip(600);say(L(helper(),c<st.length?st[c].h:"You're doing brilliantly!"));
+}
+/* ---------- flow ---------- */
+function intro(){return N(`Good morning, <b>${C.n}</b>. It's your birthday!`)+N("You bounce down to the kitchen in your best party hat, ready for a great big slice of cake…")+L(C.h,"AAAAARGH!")}
+function startGame(cont){
+  ac();startMusic();
+  if(cont){const s=load();if(s)S=s;}else{S=fresh()}
+  started=true;
+  document.getElementById("title").classList.add("hide");
+  render();
+  if(S.f.done){cliff();return}
+  say(cont?N("Welcome back! You're at "+SC[S.scene].name+".")+L(helper(),"Stuck? Tap Ask for help."):intro(),true);
+  clearNav();
+}
+function restart(fromEnd){
+  if(!fromEnd&&!confirmRestart())return;
+  S=fresh();document.getElementById("end").classList.add("hide");render();say(intro(),true);clearNav();
+}
+let rTap=0;function confirmRestart(){const now=Date.now();if(now-rTap<3000)return true;rTap=now;say(N("Tap ↺ again to start the game from the beginning."),true);return false}
+
+/* title art and names */
+const $=id=>document.getElementById(id);
+$("tArt").innerHTML=bunting(2)+star(120,142,{arms:"up",mouth:"o",eyes:"wide"})+mate(180,142,{arms:"up",mouth:"o",eyes:"wide"})+pet(240,144,1,true)+`<ellipse cx="50" cy="126" rx="28" ry="5" fill="#fff"/><rect x="47" y="126" width="6" height="18" fill="#cfd8dc"/><text x="50" y="118" text-anchor="middle" font-size="26" font-weight="bold" fill="#e53935">?</text>`;
+$("tName").innerHTML=C.n+" and the Stolen Cake";$("tSub").innerHTML="A birthday mystery starring "+C.n+" and "+C.h;
+$("cl").innerHTML="<b>“Hello, "+C.n+"… we've been expecting you.”</b>";
+$("buy").href=$("buy2").href=ETSY;
+if(RAW.x)$("exp").textContent="This preview works until "+new Date(RAW.x*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long"})+".";
+if(EXPIRED){$("title").classList.add("hide");$("gone").classList.remove("hide")}
+if(!load()||load().score===0)document.getElementById("contBtn").classList.add("hide");
+showMusBtn();render();
+</script>
+</body>
+</html>

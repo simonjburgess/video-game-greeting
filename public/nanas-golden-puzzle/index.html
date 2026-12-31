@@ -53,6 +53,23 @@ html,body{margin:0;background:#0f3b4c;color:#f4efe6;font-family:Verdana,Geneva,s
 .xcard h1{color:#e91e63}
 .xcard p{color:#222}
 .xcard .msgtxt{font-size:19px;line-height:1.4;font-family:Georgia,serif;color:#0f3b4c;margin:12px 0}
+.rv{background:radial-gradient(circle at 50% 40%,#1a5a70,#061c26 75%);overflow:hidden auto}
+.rvin{position:relative;z-index:2;width:100%;max-width:460px;margin:auto;text-align:center}
+.rvtop{font-size:19px;line-height:1.4;min-height:54px;margin-bottom:18px}
+.tiles{display:grid;gap:12px;margin-bottom:24px}
+.tile{height:104px;border-radius:16px;background:linear-gradient(135deg,#a9791c,#d9a62e);border:4px solid #ffe082;display:flex;align-items:center;justify-content:center;color:#fff3c4;font:bold 54px Georgia,serif}
+.tile.up{background:linear-gradient(135deg,#ffe082,#ffc107);color:#7a1140}
+.tile.last{background:linear-gradient(135deg,#ff80ab,#e91e63);color:#fff;font-size:72px;height:130px}
+.tile.next{animation:pls .5s infinite alternate}@keyframes pls{to{transform:scale(1.04);box-shadow:0 0 26px #ffd54f}}
+.tile.flip{animation:flp .7s}@keyframes flp{0%{transform:rotateX(90deg) scale(.8)}60%{transform:rotateX(0) scale(1.12)}100%{transform:none}}
+.rvb{display:block;width:100%;padding:16px 8px!important;font-size:18px!important}
+.huge{white-space:nowrap;font:bold 40px/1.05 Georgia,serif;margin:0 0 6px;color:#fff;animation:flp .8s}.huge em{display:block;font-style:normal;font-size:104px;color:#ff80ab;text-shadow:0 0 30px #e91e63}
+.rvsvg{width:100%;display:block;overflow:visible}.hop{animation:hop .38s infinite alternate ease-out}.hop.b{animation-delay:-.2s}@keyframes hop{to{transform:translateY(-12px)}}
+.rvsub{font-size:24px;margin:10px 0}.rvsub b{color:#ffd54f;font-size:30px}
+.rvsay{background:#fffaf0;color:#222;border-radius:12px;padding:10px 14px;text-align:left;font-size:15px;line-height:1.4;margin-bottom:12px}.rvsay p{margin:0 0 5px}
+.cf{position:fixed;top:-20px;width:10px;height:16px;z-index:1;animation:cff 3s linear infinite}@keyframes cff{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-height:700px){.huge{font-size:34px}.huge em{font-size:80px}.rvsub{font-size:20px;margin:4px 0}.rvsay{font-size:13.5px;padding:7px 12px;margin-bottom:8px}.rv{padding:8px 16px}}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;animation:fl .7s forwards}@keyframes fl{to{opacity:0}}
 .hide{display:none!important}
 .wobble{animation:wob .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
 @keyframes wob{from{transform:scaleX(1.06) scaleY(.94)}to{transform:scaleX(.95) scaleY(1.05)}}
@@ -90,6 +107,8 @@ html,body{margin:0;background:#0f3b4c;color:#f4efe6;font-family:Verdana,Geneva,s
     <a href="../" style="display:inline-block;margin-top:12px;color:#ffd166;font-size:13px">🏠 More sample games</a>
   </div>
 </div>
+
+<div class="ov hide" id="reveal"></div>
 
 <div class="ov hide" id="end">
   <div class="card xcard">
@@ -248,6 +267,7 @@ function person(x,y,s,o){
   if(m==="flat") g+=`<path d="M-3,-84.5 h6" stroke="#7a3f2a" stroke-width="1.1"/>`;
   g+=`</g></g>`;return g}
 
+function bunting(y,w=52){return [0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*w},${y} L${i*w+w/2},${y+18} L${i*w+w},${y}" fill="${["#e53935","#fdd835","#43a047","#1e88e5"][i%4]}"/>`).join("")+`<path d="M0,${y} Q200,${y+14} 400,${y}" stroke="#7a5a3a" stroke-width="1.2" fill="none"/>`}
 const sparkle=(x,y,r=6)=>`<g class="twinkle" transform="translate(${x},${y})"><path d="M0,-${r} L${r*.28},-${r*.28} L${r},0 L${r*.28},${r*.28} L0,${r} L-${r*.28},${r*.28} L-${r},0 L-${r*.28},-${r*.28}Z" fill="#fff3a6"/></g>`;
 /* the cast (all made up) */
 const nana=(x,y,o={})=>person(x,y,1,{skin:SKL,hair:"perm",hc:"#d5d9dc",top:"#f48fb1",cardi:"#7e57c2",dress:"#5c6bc0",tights:"#d7ccc8",shoe:"#4a148c",glasses:true,arms:o.arms||"down",mouth:o.mouth||"smile",eyes:o.eyes,blush:true,hold:o.hold});
@@ -306,6 +326,7 @@ bg:()=>`<rect width="400" height="232" fill="url(#paper2)"/>
 <path d="M140,150 q0,-20 20,-20 h110 q20,0 20,20 v50 h-150z" fill="#7986cb"/><rect x="132" y="180" width="168" height="40" rx="10" fill="#5c6bc0"/><rect x="140" y="218" width="8" height="14" fill="#3949ab"/><rect x="284" y="218" width="8" height="14" fill="#3949ab"/>
 <rect x="180" y="40" width="70" height="52" fill="#fff" stroke="#8d6e63" stroke-width="4"/><path d="M186,86 L204,62 L216,74 L228,58 L244,86Z" fill="#81c784"/><circle cx="234" cy="54" r="5" fill="#ffd54f"/>`,
 objs:()=>{const done=!!S.got.puzzle;return [
+ {id:"banner",h:[0,0,1,1],l:"",d:done?`${bunting(4,46)}<rect x="96" y="22" width="224" height="30" fill="#fff" stroke="#e91e63" stroke-width="3"/><text x="208" y="42" text-anchor="middle" font-size="14" font-weight="bold" fill="#e91e63" textLength="206" lengthAdjust="spacingAndGlyphs">WE'RE HAVING A BABY!</text>`:""},
  {id:"table",d:`<g transform="translate(212,262)"><rect x="-40" y="-14" width="80" height="8" rx="3" fill="#a1887f"/><rect x="-34" y="-6" width="5" height="20" fill="#8d6e63"/><rect x="29" y="-6" width="5" height="20" fill="#8d6e63"/>${done?`<g transform="translate(0,-26)"><rect x="-22" y="-12" width="44" height="22" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>${goldPiece(-13,0,1)}${goldPiece(0,0,1)}${goldPiece(13,0,1)}</g>`:""}</g>`+(done||!S.got.piece3?"":sparkle(250,240,5)),h:[170,232,84,30],l:done?"The finished puzzle!":"Coffee table",ly:done?218:276},
  {id:"emma",d:emma(96,290,{arms:done?"up":"behind",mouth:done?"grin":"flat",eyes:done?"open":"side"}),h:[80,186,34,104],l:"Emma",ly:182},
  {id:"josh",d:josh(138,290,{arms:done?"clap":"down",mouth:done?"grin":"worry"})+(S.got.piece3?"":goldPiece(144,262,.8)),h:[122,186,34,104],l:"Josh",ly:182},
@@ -393,7 +414,7 @@ H.parcel=it=>{
 };
 H.tin=it=>{
   if(it)return nope(it);
-  if(!S.got.piece1){award("piece1");addPiece();give("custard");return N("You open the biscuit tin. Under the custard creams there's something shiny: a <b>golden puzzle piece</b>!")+N("You take a custard cream too. For energy.")+L("Ken","Oi! I thought there weren't any left!")}
+  if(!S.got.piece1){award("piece1");addPiece();give("custard");return N("You open the biscuit tin. Under the custard creams there's something shiny: a <b>golden puzzle piece</b>!")+N("There's a sticker on the back: <b>“NO PEEKING! Don't turn me over yet. E x”</b>")+N("You take a custard cream too. For energy.")+L("Ken","Oi! I thought there weren't any left!")}
   return N("Custard creams, bourbons and one sad rich tea.");
 };
 H.kettle=it=>{if(it)return nope(it);return cyc("ke",[N("You put the kettle on. Obviously. Nothing happens in this house without a cup of tea."),N("Polly put the kettle on, and Sue put the kettle on, and Ken said where are my glasses.")])};
@@ -414,7 +435,7 @@ H.shed=it=>{
   return N("You'd rather not look in there again. Something moved behind the paint tins.");
 };
 H.birdbox=it=>{
-  if(it==="ladder"){award("piece2");drop("ladder");addPiece();return N("You set up the ladder and climb, very carefully. Inside the bird box, tucked behind some moss, is the <b>second golden piece</b>!")+N("A robin lands on the roof and gives you a very cross look.")+L("Sue","Sorry, love. Just borrowing it.")}
+  if(it==="ladder"){award("piece2");drop("ladder");addPiece();return N("You set up the ladder and climb, very carefully. Inside the bird box, tucked behind some moss, is the <b>second golden piece</b>! Another sticker: <b>“STILL no peeking, Mum!”</b>")+N("A robin lands on the roof and gives you a very cross look.")+L("Sue","Sorry, love. Just borrowing it.")}
   if(it)return nope(it);
   return S.got.piece2?N("The robin is back in its box. It's still annoyed with you."):N("The bird box is on the tree, way up high. Something shiny is glinting inside.");
 };
@@ -438,16 +459,58 @@ H.josh=it=>{
   return L("Josh","Don't look at me, Sue. I'm just here for the biscuits.");
 };
 H.table=it=>{
-  if((it==="frame"||it==="pieces")&&pcs()>=3&&!S.got.puzzle){award("puzzle");drop("frame");drop("pieces");return N("You lay the little frame on the coffee table and press in the three golden pieces. <i>Click. Click. Click.</i>")+N("Each piece has a word on it. Together they say…")+okBtn()}
+  if((it==="frame"||it==="pieces")&&pcs()>=3&&!S.got.puzzle){award("puzzle");drop("frame");drop("pieces");setTimeout(startReveal,60);return pending()}
   if(it)return nope(it);
-  if(S.got.puzzle)return N("The finished puzzle. You'll be keeping this forever.");
+  if(S.got.puzzle)return N("“We're having a baby!” You'll be keeping this forever.");
   return pcs()>=3?N("A nice coffee table. Perfect for doing a puzzle on. Tap the frame in your pockets, then tap the table."):N("Emma's coffee table. Not a coaster in sight.");
 };
-function afterReveal(){if(S.f.done)return;mark();S.f.done=1;render();say(N("<b>“YOU'RE GOING TO BE A NANA!”</b>")+L("Sue","…A NANA? EMMA!")+L("Emma","We're having a baby, Mum!")+L("Ken","I'm going to be a GRANDAD?!")+N("Tap the 🎁 to open your surprise."))}
+const pending=()=>N("The three golden pieces are in the frame, face down. Everybody has gone very quiet…")+`<p style="text-align:right;margin-top:8px"><button class="big" style="width:100%" onclick="startReveal()">Turn them over!</button></p>`;
+/* ---------- the big reveal: full screen, nothing else to tap ---------- */
+let rvStep=0;
+const RV=["WE'RE","HAVING A","BABY!"];
+const rvBtn=(t,f)=>`<button class="big okb rvb" onclick="${f}">${t}</button>`;
+function rvDraw(){
+  const el=document.getElementById("reveal");
+  el.innerHTML=`<div class="rvin"><div class="rvtop">${["Emma takes Josh's hand. Ken stops chewing.","Your heart is thumping…","Hang on. HAVING a… having a WHAT?"][rvStep]}</div>
+  <div class="tiles">${RV.map((w,i)=>`<div class="tile ${i<rvStep?"up":""} ${i===rvStep-1?"flip":""} ${i===rvStep?"next":""}"><span>${i<rvStep?w:"?"}</span></div>`).join("")}</div>
+  ${rvBtn(["Turn over the first piece","Turn over the second piece","Turn over the LAST piece"][rvStep],"rvFlip()")}</div>`;
+}
+function drum(s){for(let i=0;i<s*16;i++)tone(85+(i%2)*12,.09,i/16,"triangle",.05+.12*i/(s*16))}
+function startReveal(){
+  if(S.f.done)return;
+  stopMusic();rvStep=0;const el=document.getElementById("reveal");el.className="ov rv";el.scrollTop=0;rvDraw();drum(1.5);
+}
+function rvFlip(){
+  rvStep++;
+  if(rvStep<3){tone(392+rvStep*130,.5,0,"triangle",.2);rvDraw();drum(1+rvStep*.6);return}
+  const el=document.getElementById("reveal");
+  el.innerHTML=`<div class="rvin"><div class="tiles"><div class="tile up"><span>WE'RE</span></div><div class="tile up"><span>HAVING A</span></div><div class="tile up last flip"><span>BABY!</span></div></div></div>`;
+  tone(784,.6,0,"triangle",.22);
+  setTimeout(rvBoom,900);
+}
+const FANF=[[523,0],[523,.16],[523,.32],[659,.5],[784,.75],[659,1],[784,1.2],[1047,1.45]];
+function rvBoom(){
+  const cols=["#ffd54f","#f48fb1","#81d4fa","#a5d6a7","#fff"];
+  let c="";for(let i=0;i<80;i++)c+=`<i class="cf" style="left:${(i*37)%100}%;background:${cols[i%5]};animation-delay:${-(i*.13)%4}s;animation-duration:${2.6+(i%7)*.35}s"></i>`;
+  FANF.forEach(([f,t])=>{tone(f,t>1.4?1.6:.3,t,"triangle",.2);tone(f/2,t>1.4?1.6:.3,t,"square",.04)});
+  const el=document.getElementById("reveal");el.className="ov rv boom";
+  el.innerHTML=c+`<div class="rvin"><div class="flash"></div>
+  <h1 class="huge">WE'RE HAVING A <em>BABY!</em></h1>
+  <svg viewBox="0 0 400 190" class="rvsvg">${DEFS}
+   <g class="hop">${emma(60,180,{arms:"up"})}</g><g class="hop b">${josh(104,180,{arms:"up"})}</g>
+   <g class="scan"><rect x="142" y="18" width="116" height="104" rx="6" fill="#fff"/><rect x="150" y="26" width="100" height="74" fill="#151515"/><path d="M200,24 L158,98 h84Z" fill="#333"/><ellipse cx="200" cy="70" rx="33" ry="22" fill="#111"/><circle cx="187" cy="67" r="10" fill="#ddd"/><ellipse cx="207" cy="74" rx="15" ry="10" fill="#c8c8c8"/><path d="M190,79 q3,8 9,5 M216,80 q9,3 8,-6" stroke="#c8c8c8" stroke-width="4" fill="none" stroke-linecap="round"/><text x="200" y="115" text-anchor="middle" font-size="11" font-weight="bold" fill="#e91e63">BABY, JULY 2027</text></g>
+   <g class="hop b">${nana(298,180,{arms:"up",mouth:"o",eyes:"wide"})}</g><g class="hop">${ken(344,180,{arms:"up",mouth:"o",eyes:"wide"})}</g>
+   ${biscuit(200,184,1,{})}</svg>
+  <div class="rvsub">Sue, you're going to be a <b>NANA!</b></div>
+  <div class="rvsay"><p><b>Sue:</b> A baby? A BABY! Oh, come here, both of you!</p><p><b>Ken:</b> I'm going to be a GRANDAD! I'm not crying. There's something in my eye.</p><p><b>Sue:</b> What, BOTH of them?</p></div>
+  ${rvBtn("💛 Read their message","rvEnd()")}</div>`;
+}
+function rvEnd(){S.f.done=1;render();say(N("<b>You're going to be a Nana!</b> Tap the 🎁 to read their message again."),true);clearNav();document.getElementById("reveal").className="ov hide";showEnd()}
 H.card=()=>{showEnd();return""};
 
 /* ---------- dispatch ---------- */
 function act(id){
+  if(S.got.puzzle&&!S.f.done){startReveal();return}
   mark();
   const it=S.sel;S.sel=null;
   const h=H[id];
@@ -479,7 +542,7 @@ const STEPS={
   {d:()=>S.got.emma, a:["emma"], h:"Say hello to Emma. She's looking very pleased with herself."},
   {d:()=>S.got.piece3, a:["josh"], h:"Josh is acting a bit shifty. Ask him about that last piece."},
   {d:()=>S.got.puzzle, a:["table+frame","table+pieces"], h:"Put the frame on the coffee table. Tap it in your pockets, then tap the table."},
-  {d:()=>S.f.done, a:[], h:"Tap OK."},
+  {d:()=>S.f.done, a:[], h:"Go on, love, turn those pieces over!"},
   {d:()=>false, a:["card"], h:"Tap the 🎁 to open your surprise, love!"}]
 };
 function curStep(){const st=STEPS[S.scene]||[];const i=st.findIndex(x=>!x.d());return i<0?st.length:i}
@@ -493,16 +556,17 @@ function tooSoon(id,it){
 function hint(){
   mark();
   const st=STEPS[S.scene]||[];const c=curStep();
-  blip(600);say(L(helper(),c<st.length?st[c].h:"You're doing brilliantly, love!"));
+  blip(600);say((S.got.puzzle&&!S.f.done?pending():"")+L(helper(),c<st.length?st[c].h:"You're doing brilliantly, love!"));
 }
 /* ---------- flow ---------- */
 function intro(){return N("You are <b>Nana Sue</b>, and it's an ordinary Tuesday morning.")+N("The kettle's on, Biscuit the dog is snoring on the door mat, and there's a <b>mystery parcel</b> on the kitchen table.")+L("Ken","Sue! Come and look at this!")}
 function startGame(cont){
   ac();startMusic();
-  if(cont){const s=load();if(s)S=s;if(S.got.puzzle&&S.n.rev)S.f.done=1}else{S=fresh()}
+  if(cont){const s=load();if(s)S=s;}else{S=fresh()}
   started=true;
   document.getElementById("title").classList.add("hide");
   render();
+  if(S.got.puzzle&&!S.f.done){say(pending(),true);clearNav();startReveal();return}
   if(S.f.done)say(N("Tap the 🎁 to open your surprise."),true);
   else say(cont?N("Welcome back! You're at "+SC[S.scene].name+".")+L(helper(),"Stuck? Tap Ask for help."):intro(),true);
   clearNav();

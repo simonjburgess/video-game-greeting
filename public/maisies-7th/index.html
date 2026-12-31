@@ -502,6 +502,7 @@ H.card=()=>{showEnd();return""};
 
 /* ---------- dispatch ---------- */
 function act(id){
+  if(S.got.candles&&!S.f.done){say(N("The candles are out and everyone is cheering!")+okBtn(),true);return}
   mark();
   const it=S.sel;S.sel=null;
   const h=H[id];
@@ -552,16 +553,17 @@ function tooSoon(id,it){
 function hint(){
   mark();
   const st=STEPS[S.scene]||[];const c=curStep();
-  blip(600);say(L(helper(),c<st.length?st[c].h:"You're doing brilliantly, Maisie!"));
+  blip(600);say(L(helper(),c<st.length?st[c].h:"You're doing brilliantly, Maisie!")+(S.got.candles&&!S.f.done?okBtn():""));
 }
 /* ---------- flow ---------- */
 function intro(){return N("It's your <b>7th birthday</b>, and you are <b>Maisie</b>!")+N("Your best friends are coming round, you're all going to the <b>ZOO</b>, and later there's a party with a giant wobbly jelly.")+N("But first… you're still in your pyjamas.")+L("Mum","<i>(from the landing)</i> MAISIE! Are you up, birthday girl?")}
 function startGame(cont){
   ac();startMusic();
-  if(cont){const s=load();if(s)S=s;if(S.got.wish)S.f.done=1}else{S=fresh()}
+  if(cont){const s=load();if(s)S=s;}else{S=fresh()}
   started=true;
   document.getElementById("title").classList.add("hide");
   render();
+  if(S.got.candles&&!S.f.done){say(N("The candles are out and everyone is cheering!")+okBtn(),true);clearNav();return}
   if(S.f.done)say(N("Tap the 🎁 to open your birthday card."),true);
   else say(cont?N("Welcome back! You're at "+SC[S.scene].name+".")+L(helper(),"Stuck? Tap Ask for help."):intro(),true);
   clearNav();

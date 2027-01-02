@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3b4c">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-<title>Nana Sue's Golden Puzzle · A Sybursoft Production</title>
+<title>Sue's Golden Puzzle · A Sybursoft Production</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -97,7 +97,7 @@ html,body{margin:0;background:#0f3b4c;color:#f4efe6;font-family:Verdana,Geneva,s
       <rect y="112" width="300" height="38" fill="#bcaaa4"/>
       <g id="tLa"></g><g id="tDa"></g><g id="tCake"></g>
     </svg>
-    <h1>Nana Sue's Golden Puzzle</h1>
+    <h1>Sue's Golden Puzzle</h1>
     <h2>A mystery parcel adventure</h2>
     <p>A mystery parcel has arrived from your daughter Emma. Inside: an empty frame, a note, and a trail of clues. What is she up to?</p>
     <p style="font-size:12.5px;color:#c9d6d2">Tap people and things to look or talk. Tap something in your pockets, then tap where to use it. Stuck? Tap "Ask Ken".</p>
@@ -298,8 +298,8 @@ objs:()=>[
  {id:"kettle",d:`<g transform="translate(40,196)"><path d="M-12,0 h24 l-3,-22 q-9,-6 -18,0z" fill="#e53935"/><path d="M12,-16 q8,0 6,10" stroke="#e53935" stroke-width="3" fill="none"/><path d="M-12,-14 l-8,-6" stroke="#e53935" stroke-width="3"/><rect x="-4" y="-27" width="8" height="4" rx="2" fill="#333"/></g>`,h:[18,166,44,32],l:"Kettle",ly:162},
  {id:"tin",d:`<g transform="translate(250,196)"><rect x="-17" y="-20" width="34" height="20" rx="3" fill="#1565c0"/><rect x="-18" y="-24" width="36" height="6" rx="2" fill="#0d47a1"/><text x="0" y="-7" text-anchor="middle" font-size="6" font-weight="bold" fill="#ffd54f" font-family="Verdana">BISCUITS</text></g>`+(S.got.piece1?"":sparkle(270,170,5)),h:[230,168,40,30],l:"Biscuit tin",ly:164},
  {id:"parcel",d:S.got.parcel?`<g transform="translate(195,226)"><path d="M-18,0 h36 v-10 h-36z" fill="#d7a35d"/><path d="M-18,-10 l-6,-8 M18,-10 l6,-8" stroke="#b07a3a" stroke-width="2"/></g>`:`<g transform="translate(195,226)"><rect x="-18" y="-26" width="36" height="26" fill="#d7a35d"/><path d="M0,-26 v26 M-18,-13 h36" stroke="#e91e63" stroke-width="3"/><path d="M-6,-30 q6,-6 6,4 q0,-10 6,-4" stroke="#e91e63" stroke-width="2.5" fill="none"/></g>`+sparkle(218,198,5),h:[172,192,46,36],l:S.got.parcel?"Empty box":"Mystery parcel",ly:188},
- {id:"ken",d:ken(96,290,{arms:S.got.read?"hold":"hips",mouth:S.got.read?"grin":"smile"}),h:[80,186,34,104],l:"Grandad Ken",ly:182},
- {id:"nana",d:nana(150,290,{arms:S.got.piece1?"up":"down"}),h:[134,186,34,104],l:"Nana Sue (you)",ly:298},
+ {id:"ken",d:ken(96,290,{arms:S.got.read?"hold":"hips",mouth:S.got.read?"grin":"smile"}),h:[80,186,34,104],l:S.f.done?"Grandad Ken":"Ken",ly:182},
+ {id:"nana",d:nana(150,290,{arms:S.got.piece1?"up":"down"}),h:[134,186,34,104],l:S.f.done?"Nana Sue (you)":"Sue (you)",ly:298},
  {id:"dog",d:S.got.dog?biscuit(250,292,1,{}):biscuit(352,248,1,{sleep:true}),h:S.got.dog?[228,262,48,30]:[326,226,52,24],l:"Biscuit the dog",ly:S.got.dog?258:222},
  {id:"door",h:[318,80,70,140],l:"Back door",ly:76}
 ]};
@@ -313,8 +313,8 @@ objs:()=>[
  {id:"shed",d:`<g><path d="M8,112 L52,86 L96,112Z" fill="#5d4037"/><rect x="14" y="112" width="76" height="98" fill="#8d6e63"/>${[0,1,2,3,4,5].map(i=>`<path d="M14,${124+i*15} h76" stroke="#6d4c41"/>`).join("")}<rect x="38" y="140" width="28" height="70" fill="#6d4c41"/><circle cx="60" cy="176" r="2.5" fill="#ffd54f"/><text x="52" y="106" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff" font-family="Verdana">KEN'S SHED</text></g>`,h:[14,96,76,114],l:"Ken's shed",ly:92},
  {id:"birdbox",d:(S.got.piece2?`<g transform="translate(270,210)"><path d="M-8,0 L-2,-80 M8,0 L14,-80" stroke="#90a4ae" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<path d="M${-7+i*1.3},${-12-i*15} h15" stroke="#90a4ae" stroke-width="2.5"/>`).join("")}</g>`:"")+`<g transform="translate(252,126)"><path d="M-12,-18 L0,-28 L12,-18Z" fill="#c62828"/><rect x="-10" y="-18" width="20" height="22" fill="#ffcc80"/><circle cx="0" cy="-8" r="4" fill="#4e342e"/>${S.got.piece2?`<g transform="translate(18,-30)"><circle r="5" fill="#8d6e63"/><circle cx="2" cy="2" r="3.2" fill="#ef6c00"/><circle cx="-1.5" cy="-1.5" r=".9" fill="#111"/><path d="M-5,-1 l-3,1 l3,1z" fill="#ffb300"/></g>`:sparkle(0,-8,4)}</g>`,h:[232,94,40,40],l:"Bird box",ly:90},
  {id:"gnome",d:`<g transform="translate(150,232)"><path d="M-9,-22 L0,-48 L9,-22Z" fill="#e53935"/><circle cx="0" cy="-20" r="7" fill="#ffccbc"/><path d="M-7,-16 q7,14 14,0" fill="#fff"/><rect x="-8" y="-12" width="16" height="12" rx="3" fill="#1e88e5"/><rect x="-9" y="0" width="18" height="4" fill="#795548"/><circle cx="-2.5" cy="-21" r="1" fill="#111"/><circle cx="2.5" cy="-21" r="1" fill="#111"/>${S.got.gnome?"":`<rect x="8" y="-14" width="12" height="9" fill="#fff" stroke="#999" transform="rotate(10 8 -14)"/>`}</g>`,h:[134,182,32,56],l:"Gerald the gnome",ly:172},
- {id:"ken",d:ken(96,296,{arms:S.got.gnome?"wave":"point",mouth:"grin"}),h:[80,192,34,104],l:"Grandad Ken",ly:188},
- {id:"nana",d:nana(196,296,{arms:S.got.piece2?"up":"down"}),h:[180,192,34,104],l:"Nana Sue (you)",ly:298},
+ {id:"ken",d:ken(96,296,{arms:S.got.gnome?"wave":"point",mouth:"grin"}),h:[80,192,34,104],l:S.f.done?"Grandad Ken":"Ken",ly:188},
+ {id:"nana",d:nana(196,296,{arms:S.got.piece2?"up":"down"}),h:[180,192,34,104],l:S.f.done?"Nana Sue (you)":"Sue (you)",ly:298},
  {id:"dog",d:biscuit(322,292,1,{}),h:[300,262,48,30],l:"Biscuit",ly:258},
  {id:"gate",d:`<g><rect x="362" y="130" width="34" height="84" fill="#795548"/>${[0,1,2,3].map(i=>`<path d="M${366+i*9},132 v80" stroke="#5d4037" stroke-width="2"/>`).join("")}<path d="M362,150 h34 M362,194 h34" stroke="#5d4037" stroke-width="3"/></g>`,h:[358,126,42,90],l:"Garden gate",ly:122}
 ]};
@@ -330,8 +330,8 @@ objs:()=>{const done=!!S.got.puzzle;return [
  {id:"table",d:`<g transform="translate(212,262)"><rect x="-40" y="-14" width="80" height="8" rx="3" fill="#a1887f"/><rect x="-34" y="-6" width="5" height="20" fill="#8d6e63"/><rect x="29" y="-6" width="5" height="20" fill="#8d6e63"/>${done?`<g transform="translate(0,-26)"><rect x="-22" y="-12" width="44" height="22" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/>${goldPiece(-13,0,1)}${goldPiece(0,0,1)}${goldPiece(13,0,1)}</g>`:""}</g>`+(done||!S.got.piece3?"":sparkle(250,240,5)),h:[170,232,84,30],l:done?"The finished puzzle!":"Coffee table",ly:done?218:276},
  {id:"emma",d:emma(96,290,{arms:done?"up":"behind",mouth:done?"grin":"flat",eyes:done?"open":"side"}),h:[80,186,34,104],l:"Emma",ly:182},
  {id:"josh",d:josh(138,290,{arms:done?"clap":"down",mouth:done?"grin":"worry"})+(S.got.piece3?"":goldPiece(144,262,.8)),h:[122,186,34,104],l:"Josh",ly:182},
- {id:"nana",d:nana(292,290,{arms:done?"up":"down",mouth:done?"o":"smile",eyes:done?"wide":"open"}),h:[276,186,34,104],l:"Nana Sue (you)",ly:298},
- {id:"ken",d:ken(336,290,{arms:done?"up":"hips",mouth:done?"o":"smile",eyes:done?"wide":"open"}),h:[320,186,34,104],l:"Grandad Ken",ly:182},
+ {id:"nana",d:nana(292,290,{arms:done?"up":"down",mouth:done?"o":"smile",eyes:done?"wide":"open"}),h:[276,186,34,104],l:S.f.done?"Nana Sue (you)":"Sue (you)",ly:298},
+ {id:"ken",d:ken(336,290,{arms:done?"up":"hips",mouth:done?"o":"smile",eyes:done?"wide":"open"}),h:[320,186,34,104],l:S.f.done?"Grandad Ken":"Ken",ly:182},
  {id:"dog",d:biscuit(40,292,1,{}),h:[18,262,48,30],l:"Biscuit",ly:258},
  {id:"card",e:"🎁",s:24,h:[195,96,40,40],l:"Open your surprise!",ly:146,hide:!S.f.done}
 ]}};
@@ -385,7 +385,7 @@ function addPiece(){S.f.pc=pcs()+1;give("pieces")}
 /* ----- you ----- */
 H.nana=it=>{
   if(it)return nope(it);
-  if(S.scene==="kitchen")return cyc("nk",[N("You. Nana Sue. Best roast potatoes in the family, and everybody knows it."),N(`You've got ${pcs()} golden puzzle piece${pcs()===1?"":"s"} so far.`)]);
+  if(S.scene==="kitchen")return cyc("nk",[N("You. Sue. Best roast potatoes in the family, and everybody knows it."),N(`You've got ${pcs()} golden puzzle piece${pcs()===1?"":"s"} so far.`)]);
   if(S.scene==="garden")return cyc("ng",[N("Your roses are looking lovely. Ken's tomatoes, less so."),N(`${pcs()} golden piece${pcs()===1?"":"s"} found. Where on earth is this going?`)]);
   return S.got.puzzle?L("Sue","I… I'm going to be a… oh my goodness!"):N("Emma keeps grinning at you. Josh looks like he's about to burst.");
 };
@@ -559,7 +559,7 @@ function hint(){
   blip(600);say((S.got.puzzle&&!S.f.done?pending():"")+L(helper(),c<st.length?st[c].h:"You're doing brilliantly, love!"));
 }
 /* ---------- flow ---------- */
-function intro(){return N("You are <b>Nana Sue</b>, and it's an ordinary Tuesday morning.")+N("The kettle's on, Biscuit the dog is snoring on the door mat, and there's a <b>mystery parcel</b> on the kitchen table.")+L("Ken","Sue! Come and look at this!")}
+function intro(){return N("You are <b>Sue</b>, and it's an ordinary Tuesday morning.")+N("The kettle's on, Biscuit the dog is snoring on the door mat, and there's a <b>mystery parcel</b> on the kitchen table.")+L("Ken","Sue! Come and look at this!")}
 function startGame(cont){
   ac();startMusic();
   if(cont){const s=load();if(s)S=s;}else{S=fresh()}

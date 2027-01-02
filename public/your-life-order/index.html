@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Life As We Know It order form</title>
+<meta name="claude:search" content="An order form for a personalised life-story comedy show. The buyer describes the star, two to four surprise guests, embarrassing photos, messages from friends, a bad video call and a final message. White cards on pale teal, saved as you type. Questionnaire, booking or commission form.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<style>
+  :root{
+    --navy:#0c5a5f; --red:#c23a1a; --gold:#ffe98a; --cream:#f1f8f7;
+    --ink:#1f2430; --muted:#5f6778; --line:#d9dce3; --ok:#2e7d4f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:22px 18px 26px;text-align:center}
+  header .brand{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+  header h1{margin:6px 0 6px;font-size:26px;line-height:1.2}
+  header p{margin:0 auto;max-width:520px;color:#dfe5f2;font-size:16px}
+  main{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+  .intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:16px}
+  .intro b{color:var(--navy)}
+  section.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+  section.card h2{margin:0 0 4px;font-size:20px;color:var(--navy);display:flex;gap:10px;align-items:center}
+  section.card h2 .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--red);color:#fff;
+    font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+  .note{color:var(--muted);font-size:15px;margin:0 0 12px}
+  .warn{color:var(--red);font-weight:600;font-size:15px;margin:10px 0 0}
+  label{display:block;font-weight:600;margin:14px 0 5px;font-size:16px}
+  label .opt{font-weight:400;color:var(--muted);font-size:14px}
+  label .req{color:var(--red)}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:1px}
+  select{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=text],input[type=email],input[type=date],textarea{
+    width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:92px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,42,74,.15)}
+  .invalid{border-color:var(--red)!important;background:#fff6f6!important}
+  .group{border:1.5px dashed var(--line);border-radius:12px;padding:4px 12px 12px;margin:12px 0;position:relative}
+  .group h3{margin:10px 0 0;font-size:17px;color:var(--navy)}
+  .remove{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--red);
+    font:inherit;font-size:15px;padding:6px;cursor:pointer}
+  .addbtn{display:block;width:100%;padding:13px;border-radius:10px;border:2px solid var(--navy);
+    background:#fff;color:var(--navy);font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px}
+  .addbtn[disabled]{opacity:.4}
+  .choice{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);
+    border-radius:10px;margin:8px 0;font-weight:500;cursor:pointer}
+  .choice input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
+  .choice.sel{border-color:var(--navy);background:#f3f5fa}
+  .submit{display:block;width:100%;padding:17px;border:none;border-radius:12px;background:var(--red);
+    color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer;margin-top:8px}
+  .submit[disabled]{opacity:.6}
+  .saved{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+  .errorbox{display:none;background:#fff2f2;border:1.5px solid var(--red);border-radius:12px;padding:14px;margin-top:14px}
+  .errorbox button{margin-top:10px}
+  .done{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 18px}
+  .done .tick{font-size:54px;line-height:1}
+  .done h2{color:var(--navy);margin:10px 0 6px}
+  .botcheck{display:none}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 14px 30px}
+  footer a{color:var(--navy)}
+
+  button:focus-visible,select:focus-visible,.choice:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+  .preview{display:none;background:#fff8dc;border:1.5px solid #d9b54a;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+  .sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+  .sizes div{background:var(--cream);border-radius:10px;padding:10px;font-size:14px;line-height:1.35}
+  .sizes b{display:block;color:var(--navy);font-size:16px}
+  #emailText{display:none;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--cream);border-radius:10px;padding:14px;font-size:14px;margin:16px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">SYBURSOFT</div>
+  <h1>Your Life As We Know It: order form</h1>
+  <p>Tell us about the star, the people who love them and the stories they'd rather forget. We'll put them on their very own show.</p>
+</header>
+
+<main>
+<div id="formWrap">
+  <div class="preview" id="previewNote"><b>Preview.</b> You can fill this in and press Send to see the order as it would arrive. Nothing is sent from here.</div>
+  <div class="intro">
+    Takes about <b>15–20 minutes</b>, and it helps to ask friends and family for stories first.
+    Your answers are <b>saved on this device as you go</b>, so you can stop and come back later.
+    Boxes marked <span style="color:var(--red)">*</span> are needed.
+    <br><br><b>The more detail you give, the funnier and more true to life the show will be.</b>
+  </div>
+
+<form id="orderForm" novalidate>
+  <input type="checkbox" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <section class="card" data-title="Your order">
+    <h2><span class="n">1</span>Your order</h2>
+    <div class="sizes"><div><b>Standard</b>Up to 4 guests</div><div><b>Premium</b>5 to 10 guests</div><div><b>Custom</b>More than 10 guests, price agreed first</div></div>
+    <p class="note">Guests are the people who walk on and tell a story. The video call, friends' messages and any pet are included in every show. Want more guests than you ordered? Message us on Etsy before we start making your show and you'll only pay the difference.</p>
+    <label for="package">Which show did you order? <span class="req">*</span></label>
+    <select id="package" required><option value="">Choose one…</option><option>Standard: up to 4 guests</option><option>Premium: 5 to 10 guests</option><option>Custom: more than 10 guests</option></select>
+    <p class="warn" id="customNote" style="display:none">Custom shows are priced individually. If we haven't agreed a price with you yet, please message us on Etsy before filling this in.</p>
+    <label for="order_no">Etsy order number <span class="req">*</span>
+      <span class="hint">In your Etsy purchase email or under Purchases in the Etsy app, e.g. 3456789012</span></label>
+    <input type="text" id="order_no" required inputmode="numeric">
+    <label for="buyer_name">Your name <span class="req">*</span></label>
+    <input type="text" id="buyer_name" required autocomplete="name">
+    <label for="buyer_email">Your email <span class="opt">(optional)</span>
+      <span class="hint">Only if you'd like us to email you as well as message you on Etsy</span></label>
+    <input type="email" id="buyer_email" autocomplete="email">
+    <label for="needed_by">When do you need it by? <span class="opt">(optional)</span></label>
+    <input type="text" id="needed_by" placeholder="e.g. 23 March">
+  </section>
+
+  <section class="card" data-title="The big occasion">
+    <h2><span class="n">2</span>The big occasion</h2>
+    <label for="occasion">What's the occasion? <span class="req">*</span></label>
+    <select id="occasion" required><option value="">Choose one…</option><option>Milestone birthday (40th, 50th, 60th…)</option><option>Birthday</option><option>Retirement</option><option>Anniversary</option><option>Leaving do / new job</option><option>Father's Day</option><option>Mother's Day</option><option>Wedding, hen or stag do</option><option>Christmas</option><option>Thank you</option><option>Something else</option></select>
+    <div id="occOtherWrap" style="display:none">
+    <label for="occ_other">What's the occasion? <span class="req">*</span></label>
+    <input type="text" id="occ_other">
+    </div>
+    <label for="occ_more">Anything more about it? <span class="opt">(optional)</span>
+      <span class="hint">e.g. "his 60th", "retiring after 32 years on the buses"</span></label>
+    <input type="text" id="occ_more">
+    <label for="town">Town or area <span class="req">*</span>
+      <span class="hint">Where they live, so the jokes feel local</span></label>
+    <input type="text" id="town" required>
+    <label for="country">Country <span class="req">*</span></label>
+    <select id="country" required><option value="">Choose one…</option><option>England</option><option>Scotland</option><option>Wales</option><option>Northern Ireland</option><option>Ireland</option><option>Australia</option><option>New Zealand</option><option>USA</option><option>Canada</option><option>South Africa</option><option>France</option><option>Spain</option><option>Germany</option><option>Netherlands</option><option>India</option><option>Somewhere else</option></select>
+    <div id="countryOtherWrap" style="display:none">
+    <label for="country_other">Which country? <span class="req">*</span></label>
+    <input type="text" id="country_other">
+    </div>
+  </section>
+
+  <section class="card" data-title="The star of the show">
+    <h2><span class="n">3</span>The star of the show</h2>
+    <p class="note">The person the gift is for. They sit on the sofa while everyone they know turns up.</p>
+    <label for="star">Name to use in the show <span class="req">*</span>
+      <span class="hint">What everyone calls them: "Dave", "Nanny Pat", "Big Steve"</span></label>
+    <input type="text" id="star" required>
+    <label for="star_he">Should the host say he, she or they? <span class="req">*</span></label>
+    <select id="star_he" required><option value="">Choose one…</option><option>He</option><option>She</option><option>They</option></select>
+    <label for="star_age">Age group <span class="req">*</span><span class="hint">So we keep the jokes right for their age</span></label>
+    <select id="star_age" required><option value="">Choose one…</option><option>Child (under 13)</option><option>Teenager (13–17)</option><option>Adult</option><option>Older adult (60+)</option></select>
+    <label for="star_look">What do they look like? <span class="req">*</span>
+      <span class="hint">Hair, beard, glasses, skin tone, build and the clothes they always wear</span></label>
+    <textarea id="star_look" required></textarea>
+    <label for="star_like">What are they like? <span class="opt">(optional)</span>
+      <span class="hint">Habits, hobbies, catchphrases, things they always do</span></label>
+    <textarea id="star_like"></textarea>
+    <label for="errand">What might they have "popped out for"? <span class="opt">(optional)</span>
+      <span class="hint">The show opens with them thinking they were on an everyday errand. In our sample, Dave only went out for milk.</span></label>
+    <input type="text" id="errand" placeholder="e.g. milk, a haircut, a trip to the tip">
+    <label for="tease">One harmless thing everyone teases them about <span class="opt">(optional)</span>
+      <span class="hint">e.g. odd socks, their singing, never finding their glasses</span></label>
+    <input type="text" id="tease">
+  </section>
+
+  <section class="card" data-title="The surprise guests">
+    <h2><span class="n">4</span>The surprise guests</h2>
+    <p class="note"><span id='guestNote'></span> They come out from behind the curtain and tell a story. Write it just as you'd tell it to a friend, and we'll turn it into something they say in the show.</p>
+    <div id="guestList"></div>
+    <button type="button" class="addbtn" id="addGuest">+ Add another guest</button>
+    <label for="last_guest">Who should come on last? <span class="opt">(optional)</span>
+      <span class="hint">The last guest gets the touching moment, so pick someone close, such as a wife, husband or best friend</span></label>
+    <input type="text" id="last_guest">
+    <label for="pet">Is there a pet who should be there? <span class="opt">(optional)</span>
+      <span class="hint">Name, what it is and what it looks like</span></label>
+    <input type="text" id="pet">
+  </section>
+
+  <section class="card" data-title="Two embarrassing photos">
+    <h2><span class="n">5</span>Two embarrassing photos</h2>
+    <p class="note">We draw these as cartoons, so you don't need a real photo. Just tell us what happened. Kind embarrassment only!</p>
+    <div class="group"><h3>Photo 1</h3>
+    <label for="ph1_year">Roughly what year? <span class="opt">(optional)</span></label>
+    <input type="text" id="ph1_year" placeholder="e.g. 1973">
+    <label for="ph1_what">What was happening? <span class="req">*</span>
+      <span class="hint">e.g. "Dressed as a sheep in the school nativity. Had one line and forgot it."</span></label>
+    <textarea id="ph1_what" required></textarea>
+    <label for="ph1_who">Which guest should bring it out? <span class="opt">(optional)</span></label>
+    <input type="text" id="ph1_who">
+    </div>
+    <div class="group"><h3>Photo 2</h3>
+    <label for="ph2_year">Roughly what year? <span class="opt">(optional)</span></label>
+    <input type="text" id="ph2_year" placeholder="e.g. 1985">
+    <label for="ph2_what">What was happening? <span class="opt">(optional)</span>
+      <span class="hint">e.g. "Tried to jump the canal on a moped. Got halfway."</span></label>
+    <textarea id="ph2_what"></textarea>
+    <label for="ph2_who">Which guest should bring it out? <span class="opt">(optional)</span></label>
+    <input type="text" id="ph2_who">
+    </div>
+  </section>
+
+  <section class="card" data-title="A few words from friends">
+    <h2><span class="n">6</span>A few words from friends</h2>
+    <p class="note">Ask two to four people for a line or two about the star. These are used <b>word for word</b>, so they can be funny, cheeky or lovely. Short ones work best: up to about 25 words.</p>
+    <div id="wordList"></div>
+    <button type="button" class="addbtn" id="addWord">+ Add another message</button>
+  </section>
+
+  <section class="card" data-title="The terrible video call">
+    <h2><span class="n">7</span>The terrible video call</h2>
+    <p class="note">One person can't make it, so they join by video call and the picture keeps going wrong.</p>
+    <label for="call_who">Who is calling? <span class="opt">(optional)</span>
+      <span class="hint">e.g. "Trev, the landlord of The Dog and Ferret", "the lads at the bowls club", "her sister in Australia"</span></label>
+    <input type="text" id="call_who">
+    <label for="call_where">Where are they calling from? <span class="opt">(optional)</span>
+      <span class="hint">e.g. their local pub, a golf club, work, a beach in Spain</span></label>
+    <input type="text" id="call_where">
+    <label for="call_look">What does the caller look like? <span class="opt">(optional)</span></label>
+    <textarea id="call_look"></textarea>
+    <label for="call_joke">What would they tease the star about? <span class="opt">(optional)</span>
+      <span class="hint">e.g. an unpaid bar tab, always losing at darts</span></label>
+    <textarea id="call_joke"></textarea>
+  </section>
+
+  <section class="card" data-title="The last page">
+    <h2><span class="n">8</span>The last page</h2>
+    <label for="message">Your message to them <span class="req">*</span>
+      <span class="hint">Read aloud at the end, with everyone on stage. Two or three sentences from the heart is perfect.</span></label>
+    <textarea id="message" required></textarea>
+    <label for="from">Who is it from? <span class="req">*</span>
+      <span class="hint">e.g. "Sue, Chloe, Mum, Kev and Biscuit the dog"</span></label>
+    <input type="text" id="from" required>
+    <label for="reader">Which guest should read it out? <span class="opt">(optional)</span></label>
+    <input type="text" id="reader">
+  </section>
+
+  <section class="card" data-title="Last few bits">
+    <h2><span class="n">9</span>Last few bits</h2>
+    <label for="humour">How cheeky can the jokes be? <span class="req">*</span></label>
+    <select id="humour" required><option value="">Choose one…</option><option>Gentle: nice and friendly</option><option>Cheeky: some good-natured teasing</option><option>Roast them! (still kind, nothing rude)</option></select>
+    <label for="say">Names that are tricky to say <span class="opt">(optional)</span>
+      <span class="hint">Everyone in the show speaks out loud, so spell them how they sound, e.g. "Siobhan = shi-VAWN"</span></label>
+    <input type="text" id="say">
+    <label for="leave_out">Anything we shouldn't mention? <span class="opt">(optional)</span>
+      <span class="hint">e.g. his hair, her ex, or someone who has died</span></label>
+    <input type="text" id="leave_out">
+    <label for="anything">Anything else we should know? <span class="opt">(optional)</span></label>
+    <textarea id="anything"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">10</span>Nearly done</h2>
+    <label class="choice" id="ch_consent"><input type="checkbox" id="consent">
+      <span>I'm happy for these details to be used to make this show. The people in it won't mind, and everyone whose words I've copied here has said yes. <span class="req">*</span></span></label>
+    <button type="submit" class="submit" id="sendBtn">Send my order</button>
+    <div class="saved" id="savedNote" role="status">&nbsp;</div>
+    <div class="errorbox" id="errorBox" role="alert">
+      <b>Sorry, that didn't send.</b> Please check your signal and try again. If it still won't go,
+      tap below to copy your answers, then paste them into an Etsy message to us.
+      <button type="button" class="addbtn" id="copyBtn">Copy my answers</button>
+    </div>
+  </section>
+</form>
+</div>
+
+<div class="done" id="doneBox">
+  <div class="tick">🎉</div>
+  <h2 id="doneTitle">Thank you, we've got it!</h2>
+  <p id="doneText">Your order is on its way to us. We'll start making your show and send you the link by Etsy message when it's ready.</p>
+  <p class="note">Thought of something else? Just send us an Etsy message.</p>
+  <div id="emailText"></div>
+  <button type="button" class="addbtn" id="backBtn" style="display:none">Back to the form</button>
+</div>
+</main>
+
+<footer>Made by Sybursoft · <a href="https://video-game-greeting.sybursoft.com/">See our sample games</a><br>Everything you tell us is used only to make your show.</footer>
+<script>
+(function(){
+  // ====== SETTINGS ======
+  var ACCESS_KEY="fad64519-929d-4fb5-9ad5-71d2d578f48a"; // Web3Forms key: emails orders to Si, same as the comedy game form
+  var STORE="sybursoft-story-draft-v1";
+  // ======================
+  // Only sends from Si's own website. Anywhere else it shows the email instead.
+  var LIVE=/(^|\.)sybursoft\.com$|\.workers\.dev$/.test(location.hostname);
+  var $=function(id){return document.getElementById(id);}, form=$('orderForm'), uid=0;
+  if(!LIVE)$('previewNote').style.display='block';
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // repeating blocks: [key, label, hint, type, needed in the first blocks]
+  var LISTS={
+    guest:{box:$('guestList'),add:$('addGuest'),title:'Guest',min:2,start:3,max:4,need:2,addText:'+ Add another guest',f:[
+      ['name','Name','What the star calls them, e.g. "Mum", "Kev"','text',1],
+      ['who','Who are they to the star?','e.g. "best mate since school", "his wife of 34 years"','text',1],
+      ['voice','Voice','',['Man','Woman','Boy','Girl'],1],
+      ['accent','Accent or where they\'re from','e.g. Manchester, Glasgow, posh','text',0],
+      ['look','What do they look like?','Hair, glasses, skin tone, build, clothes they always wear','area',0],
+      ['story','Their funny story about the star','What happened, and anything they always say about it','area',1],
+      ['travel','Have they "come a long way"?','We like to pretend we flew them in. Where from?','text',0]]},
+    word:{box:$('wordList'),add:$('addWord'),title:'Message',min:1,start:2,max:4,need:0,addText:'+ Add another message',f:[
+      ['name','Who is it from?','e.g. "Priya, from work", "Colin, next door"','text',0],
+      ['text','What did they say?','Word for word','area',0]]}};
+  // how many guests each show includes
+  var PACK={Standard:4,Premium:10,Custom:60};
+  function pack(){return $('package').value.split(':')[0];}
+  function guestMax(){return PACK[pack()]||4;}
+  function filled(){return read('guest').filter(function(o){return Object.keys(o).some(function(k){return o[k];});}).length;}
+  function showPack(){
+    var p=pack(),m=guestMax(); LISTS.guest.max=m;
+    $('customNote').style.display=p==='Custom'?'':'none';
+    $('guestNote').textContent=p==='Custom'?'Add everyone you have agreed with us.':p==='Premium'?'You can have up to 10 guests.':'You can have up to 4 guests. Premium shows have 5 to 10.';
+    number('guest');
+  }
+  function block(k,d){
+    var L=LISTS[k], g=document.createElement('div'); d=d||{}; g.className='group '+k;
+    g.innerHTML='<h3></h3><button type="button" class="remove">Remove</button>'+L.f.map(function(x){
+      var id=k+(++uid)+x[0], lab='<label for="'+id+'">'+x[1]+' <span class="mark"></span>'+(x[2]?'<span class="hint">'+x[2]+'</span>':'')+'</label>';
+      if(x[3]==='text')return lab+'<input type="text" id="'+id+'" data-k="'+x[0]+'" value="'+esc(d[x[0]])+'">';
+      if(x[3]==='area')return lab+'<textarea id="'+id+'" data-k="'+x[0]+'">'+esc(d[x[0]])+'</textarea>';
+      return lab+'<select id="'+id+'" data-k="'+x[0]+'"><option value="">Choose one…</option>'+x[3].map(function(o){return '<option'+(o===d[x[0]]?' selected':'')+'>'+o+'</option>';}).join('')+'</select>';
+    }).join('');
+    L.box.appendChild(g);
+    g.querySelector('.remove').onclick=function(){g.remove();number(k);save();};
+    number(k); return g;
+  }
+  function number(k){
+    var L=LISTS[k], a=L.box.querySelectorAll('.group');
+    a.forEach(function(g,i){
+      g.querySelector('h3').textContent=L.title+' '+(i+1);
+      g.querySelector('.remove').style.display=a.length>L.min?'':'none';
+      L.f.forEach(function(x){var e=g.querySelector('[data-k='+x[0]+']'), need=!!(x[4]&&i<L.need);
+        e.required=need; if(!need)e.classList.remove('invalid');
+        g.querySelector('label[for='+e.id+'] .mark').innerHTML=need?'<span class="req">*</span>':'<span class="opt">(optional)</span>';});
+    });
+    L.add.disabled=a.length>=L.max; L.add.textContent=a.length<L.max?L.addText:k==='guest'&&L.max===4?"That's all 4 guests in a Standard show":k==='guest'&&L.max===10?"That's all 10 guests in a Premium show":"That's the maximum of "+L.max;
+  }
+  function read(k){return [].map.call(LISTS[k].box.querySelectorAll('.group'),function(g){var o={};g.querySelectorAll('[data-k]').forEach(function(e){o[e.dataset.k]=e.value.trim();});return o;});}
+  Object.keys(LISTS).forEach(function(k){LISTS[k].add.onclick=function(){block(k).querySelector('input').focus();save();};});
+
+  function refresh(){
+    document.querySelectorAll('.choice').forEach(function(l){l.classList.toggle('sel',l.querySelector('input').checked);});
+    [['occasion','Something else','occOtherWrap','occ_other'],['country','Somewhere else','countryOtherWrap','country_other']].forEach(function(x){
+      var on=$(x[0]).value===x[1]; $(x[2]).style.display=on?'':'none'; $(x[3]).required=on;});
+  }
+  form.addEventListener('change',refresh);
+  $('package').addEventListener('change',function(){showPack();$('package').classList.remove('invalid');});
+
+  // ---- draft, kept on this device only ----
+  var FIX=form.querySelectorAll('section input[id]:not([data-k]),section textarea[id]:not([data-k]),section select[id]:not([data-k])');
+  FIX=[].filter.call(FIX,function(e){return !e.closest('#guestList,#wordList');});
+  function collect(){var d={f:{},guest:read('guest'),word:read('word')};
+    FIX.forEach(function(e){d.f[e.id]=e.type==='checkbox'?e.checked:e.value;});return d;}
+  var t;
+  function save(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(STORE,JSON.stringify(collect()));$('savedNote').textContent='✓ Your answers are saved on this device';}catch(e){}},400);}
+  form.addEventListener('input',save); form.addEventListener('change',save);
+  var d=null; try{d=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
+  if(d){FIX.forEach(function(e){if(d.f&&e.id in d.f){if(e.type==='checkbox')e.checked=!!d.f[e.id];else e.value=d.f[e.id];}});}
+  Object.keys(LISTS).forEach(function(k){var a=d&&d[k]&&d[k].length?d[k]:Array.apply(null,Array(LISTS[k].start)); a.forEach(function(x){block(k,x);});});
+  refresh(); showPack();
+
+  // ---- the email Si receives ----
+  function labelOf(e){var l=form.querySelector('label[for="'+e.id+'"]').cloneNode(true);l.querySelectorAll('span').forEach(function(s){s.remove();});return l.textContent.trim().replace(/[?…]$/,'');}
+  function buildText(){
+    var s='YOUR LIFE AS WE KNOW IT (comedy life-story show)\n';
+    form.querySelectorAll('section[data-title]').forEach(function(c){
+      var b='';
+      [['guestList','guest'],['wordList','word']].forEach(function(x){if(!c.querySelector('#'+x[0]))return; var n=0;
+        read(x[1]).forEach(function(o){if(!Object.keys(o).some(function(k){return o[k];}))return; n++; b+=LISTS[x[1]].title+' '+n+'\n';
+          LISTS[x[1]].f.forEach(function(y){if(o[y[0]])b+='   '+y[1].replace(/\?$/,'')+': '+o[y[0]]+'\n';});});});
+      c.querySelectorAll('input[id],textarea[id],select[id]').forEach(function(e){
+        if(e.dataset.k||!e.value.trim()||e.closest('[style*="none"]'))return;
+        var g=e.closest('.group');b+=(g?g.querySelector('h3').textContent+' - ':'')+labelOf(e)+': '+e.value.trim()+'\n';});
+      if(c.querySelector('#guestList'))b='Number of guests: '+filled()+'\n'+b;
+      s+='\n=== '+c.dataset.title.toUpperCase()+' ===\n'+(b||'(nothing added)\n');
+    });
+    return s+'\nConsent given: '+($('consent').checked?'Yes':'No')+'\n';
+  }
+
+  // ---- check and send ----
+  form.addEventListener('input',function(e){if(e.target.value&&e.target.value.trim())e.target.classList.remove('invalid');});
+  $('consent').addEventListener('change',function(){if(this.checked)$('ch_consent').classList.remove('invalid');});
+  function check(){
+    var bad=[];
+    form.querySelectorAll('[required]').forEach(function(e){var ok=e.value.trim()!=='';e.classList.toggle('invalid',!ok);if(!ok)bad.push(e);});
+    var c=$('consent');$('ch_consent').classList.toggle('invalid',!c.checked);if(!c.checked)bad.push(c);
+    if(bad.length){bad[0].scrollIntoView({block:'center'});bad[0].focus({preventScroll:true});
+      $('savedNote').innerHTML='<span style="color:var(--red)">Please fill in the '+(bad.length===1?'box':bad.length+' boxes')+' marked in red</span>';}
+    if(!bad.length&&filled()>guestMax()){var g=$('guestList').querySelectorAll('.group')[guestMax()];g.scrollIntoView({block:'start'});g.querySelector('input').focus({preventScroll:true});
+      $('savedNote').innerHTML='<span style="color:var(--red)">You\'ve added '+filled()+' guests, but a '+pack()+' show has up to '+guestMax()+'. Please remove some, or message us on Etsy to upgrade.</span>';$('savedNote').scrollIntoView({block:'center'});return false;}
+    return !bad.length;
+  }
+  function finish(){$('formWrap').style.display='none';$('doneBox').style.display='block';window.scrollTo(0,0);}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.querySelector('.botcheck').checked||!check())return;
+    var txt=buildText();
+    if(!LIVE){$('doneTitle').textContent='Preview only: nothing was sent';$('doneText').textContent='On your website, this is the order that would arrive in your email:';$('emailText').textContent=txt;$('emailText').style.display='block';$('backBtn').style.display='block';finish();return;}
+    var b=$('sendBtn');b.disabled=true;b.textContent='Sending…';$('errorBox').style.display='none';
+    var p={access_key:ACCESS_KEY,subject:'New YOUR LIFE AS WE KNOW IT order ('+pack()+') – Etsy #'+$('order_no').value.trim()+' – '+$('star').value.trim(),from_name:'Sybursoft story order form',
+      'Etsy order number':$('order_no').value.trim(),'Buyer':$('buyer_name').value.trim(),'Star':$('star').value.trim(),'Needed by':$('needed_by').value.trim(),'Order':txt};
+    if($('buyer_email').value.trim())p.replyto=$('buyer_email').value.trim();
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(p)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw new Error(j.message||'failed');});})
+    .then(function(){clearTimeout(t);try{localStorage.removeItem(STORE);}catch(x){}finish();})
+    .catch(function(){b.disabled=false;b.textContent='Try again';$('errorBox').style.display='block';});
+  });
+  $('backBtn').onclick=function(){$('doneBox').style.display='none';$('formWrap').style.display='';};
+  $('copyBtn').onclick=function(){
+    var txt=buildText(),b=this;function ok(){b.textContent='✓ Copied. Now paste into an Etsy message';}
+    function old(){var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}a.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,old);else old();
+  };
+})();
+</script>
+</body>
+</html>
